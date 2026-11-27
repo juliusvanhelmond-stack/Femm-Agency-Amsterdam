@@ -1,0 +1,3 @@
+# Onafhankelijke redesign-demo, niet indexeren.
+User-agent: *
+Disallow: /

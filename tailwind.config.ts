@@ -1,0 +1,23 @@
+import type { Config } from "tailwindcss";
+
+export default {
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        midnight: "rgb(var(--rgb-midnight) / <alpha-value>)",
+        night: "rgb(var(--rgb-night) / <alpha-value>)",
+        lilac: "rgb(var(--rgb-lilac) / <alpha-value>)",
+        ivory: "rgb(var(--rgb-ivory) / <alpha-value>)",
+        paper: "rgb(var(--rgb-paper) / <alpha-value>)",
+        spot: "rgb(var(--rgb-spot) / <alpha-value>)",
+        ink: "rgb(var(--rgb-midnight) / <alpha-value>)",
+      },
+      fontFamily: {
+        display: ["var(--f-display)"],
+        text: ["var(--f-text)"],
+      },
+    },
+  },
+  plugins: [],
+} satisfies Config;
