@@ -1,4 +1,6 @@
-@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/raleway/wght.css";
+@import "@fontsource-variable/raleway/wght-italic.css";
+@import "@fontsource/aboreto/latin-400.css";
 @import "@fontsource-variable/newsreader/opsz.css";
 @import "@fontsource-variable/newsreader/opsz-italic.css";
 
@@ -7,8 +9,9 @@
 @tailwind utilities;
 
 /* ───────────────────────── Design tokens ─────────────────────────
-   Brand colours measured on femmagency.nl: page ground #0A0026, logo lilac #A9A1C6.
-   Added for this demo: ivory editorial ground and one warm "spotlight" accent for actions. */
+   Brand colours measured on femmagency.nl: page ground #0A0026, logo lilac #A9A1C6, accent lilac #8C7FB5,
+   link violet #8D6DC4. Type as on femmagency.nl: Raleway (light, spaced capitals) and Aboreto.
+   Added for this demo: ivory editorial ground, Newsreader italic as the graceful accent, one warm "spotlight" accent. */
 :root {
   --c-midnight: #0a0026;
   --c-night: #160b3a; /* one tone step up from midnight, for surfaces */
@@ -16,6 +19,8 @@
   --c-ivory: #f1efec;
   --c-paper: #e4e1ea; /* one tone step down from ivory */
   --c-spot: #f2c46d;
+  --c-mauve: #8c7fb5;
+  --c-violet: #8d6dc4;
   --c-ink: #0a0026;
   --rgb-midnight: 10 0 38;
   --rgb-night: 22 11 58;
@@ -23,13 +28,15 @@
   --rgb-ivory: 241 239 236;
   --rgb-paper: 228 225 234;
   --rgb-spot: 242 196 109;
+  --rgb-mauve: 140 127 181;
 
-  --f-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --f-display: "Raleway Variable", "Raleway", system-ui, sans-serif;
+  --f-ornament: "Aboreto", "Raleway Variable", serif;
   --f-text: "Newsreader Variable", "Newsreader", Georgia, serif;
 
   /* Five type steps for the whole site */
   --t-display: clamp(64px, 12.2vw, 196px);
-  --t-head: clamp(40px, 5.4vw, 84px);
+  --t-head: clamp(34px, 5.4vw, 84px);
   --t-statement: clamp(22px, 2.3vw, 34px);
   --t-body: clamp(17px, 1.15vw, 19px);
   --t-small: 15px;
@@ -81,22 +88,39 @@ button, a, summary, label { touch-action: manipulation; }
 /* ───────────────────────── Type roles ───────────────────────── */
 .t-display {
   font-family: var(--f-display);
-  font-stretch: 64%;
-  font-weight: 760;
+  font-weight: 200;
   font-size: var(--t-display);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
+}
+/* the graceful word: Newsreader italic, as in an invitation */
+.t-grace {
+  font-family: var(--f-text);
+  font-style: italic;
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: -0.02em;
 }
 .t-head {
   font-family: var(--f-display);
-  font-stretch: 82%;
-  font-weight: 640;
+  font-weight: 300;
   font-size: var(--t-head);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
+.t-head em, .t-display em { font-family: var(--f-text); font-style: italic; font-weight: 300; letter-spacing: -0.02em; }
+/* FEMM's signature label: small spaced capitals, as in "EVENT MANAGEMENT & MARKETING" */
+.t-caps {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.t-ornament { font-family: var(--f-ornament); font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; }
 .t-statement {
   font-family: var(--f-text);
   font-size: var(--t-statement);
@@ -107,14 +131,12 @@ button, a, summary, label { touch-action: manipulation; }
 .t-body { font-size: var(--t-body); line-height: 1.55; text-wrap: pretty; }
 .t-ui {
   font-family: var(--f-display);
-  font-stretch: 92%;
-  font-weight: 520;
+  font-weight: 500;
   font-size: 16px;
   letter-spacing: 0;
 }
 .t-small {
   font-family: var(--f-display);
-  font-stretch: 92%;
   font-size: var(--t-small);
   line-height: 1.45;
 }
@@ -138,13 +160,14 @@ button, a, summary, label { touch-action: manipulation; }
   gap: 10px;
   min-height: 48px;
   padding: 0 24px;
-  border-radius: 999px;
+  border-radius: 35px;
   border: 0;
   cursor: pointer;
   font-family: var(--f-display);
-  font-stretch: 92%;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   transition: transform var(--d-ui) var(--ease-out), background-color var(--d-ui) var(--ease-out), color var(--d-ui) var(--ease-out);
 }
 .btn:active { transform: scale(0.97); }
@@ -153,7 +176,9 @@ button, a, summary, label { touch-action: manipulation; }
 .btn-ink { background: var(--c-midnight); color: var(--c-ivory); }
 .btn-ink:hover { background: var(--c-spot); color: var(--c-midnight); }
 .btn-quiet { background: var(--c-night); color: var(--c-ivory); }
-.btn-quiet:hover { background: var(--c-lilac); color: var(--c-midnight); }
+.btn-quiet:hover { background: var(--c-mauve); color: var(--c-ivory); }
+.btn-line { background: transparent; color: currentColor; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn-line:hover { background: var(--c-ivory); color: var(--c-midnight); box-shadow: inset 0 0 0 1.5px var(--c-ivory); }
 .btn .btn-arrow { transition: transform var(--d-ui) var(--ease-out); }
 .btn:hover .btn-arrow { transform: translateX(4px); }
 
@@ -223,7 +248,6 @@ button, a, summary, label { touch-action: manipulation; }
   min-height: 52px;
   padding: 12px 14px;
   font-family: var(--f-display);
-  font-stretch: 92%;
   font-size: 17px;
   background-color: var(--c-ivory);
   color: var(--c-midnight);
@@ -260,7 +284,7 @@ button, a, summary, label { touch-action: manipulation; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 767px) {
-  .t-display { font-size: 14.2vw; }
+  .t-display { font-size: 10.6vw; }
 }
 .btn svg { flex-shrink: 0; width: 20px; height: 20px; }
 h1, h2, h3 { overflow-wrap: break-word; hyphens: manual; }

@@ -15,8 +15,9 @@ export function ReviewSlider() {
     <section aria-labelledby="reviews-title" className="on-paper section">
       <div className="wrap grid12 gap-y-10">
         <div className="col-span-12 md:col-span-4">
-          <h2 id="reviews-title" className="font-display text-[clamp(26px,2.6vw,40px)] font-semibold leading-tight tracking-[-0.02em] [font-stretch:82%]">
-            Wat anderen zeggen
+          <p className="t-caps mb-5">What they say</p>
+          <h2 id="reviews-title" className="font-display text-[clamp(26px,2.6vw,40px)] font-normal leading-tight tracking-[-0.01em]">
+            Wat anderen <em>zeggen</em>
           </h2>
           <p className="t-body mt-4 max-w-[34ch]">Opdrachtgevers, leveranciers en bruidsparen. Letterlijke fragmenten uit reviews op femmagency.nl.</p>
           <div className="mt-8 flex items-center gap-3">
@@ -56,8 +57,8 @@ export function Finale() {
         <div className="absolute inset-0 bg-midnight/45" />
         <div className="wrap relative flex min-h-[100svh] flex-col justify-end pb-[10svh]">
           <Reveal>
-            <h2 id="finale-title" lang="en" className="t-head md:max-w-[13ch]">
-              Let’s create something unforgettable.
+            <h2 id="finale-title" lang="en" className="t-head hyphens-none md:max-w-[13ch]">
+              Let’s create something <em>unforgettable.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.12} className="mt-6 max-w-[40ch]">
@@ -72,7 +73,7 @@ export function Finale() {
         <div className="wrap">
           <a
             href={`mailto:${site.email}`}
-            className="block w-fit font-display font-medium leading-[0.95] tracking-[-0.04em] transition-colors duration-300 [font-stretch:72%] hover:text-[#6b5fa0] focus-visible:text-[#6b5fa0]"
+            className="block w-fit font-display font-light leading-[0.95] tracking-[-0.01em] transition-colors duration-300 hover:text-[#6b5fa0] focus-visible:text-[#6b5fa0]"
             style={{ fontSize: "clamp(44px, 10.6vw, 190px)" }}
           >
             info@<wbr />femmagency.nl

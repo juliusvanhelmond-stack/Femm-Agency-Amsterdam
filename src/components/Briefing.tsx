@@ -77,7 +77,8 @@ export function Briefing({ compact = false }: { compact?: boolean }) {
     <div id="briefing" className={`on-light ${compact ? "" : "section"} scroll-mt-24`}>
       <div className="wrap grid12 gap-y-14">
         <div className="col-span-12 lg:col-span-7">
-          <h2 className="t-head max-w-[14ch]">Begin je draaiboek.</h2>
+          <p className="t-caps mb-5">Let’s meet</p>
+          <h2 className="t-head max-w-[14ch]">Begin je <em>draaiboek.</em></h2>
           <p className="t-body mt-5 max-w-[52ch]">
             Vul in wat je al weet. Rechts zie je de eerste pagina van je draaiboek ontstaan. Een budget hoeft nog niet:
             dat bespreken we in de kennismaking.
@@ -173,7 +174,7 @@ export function Briefing({ compact = false }: { compact?: boolean }) {
         <aside aria-label="Voorbeeld van je draaiboek" className="col-span-12 lg:col-span-5">
           <div className="sticky top-28 bg-midnight p-7 text-ivory md:p-10">
             <p className="t-small text-lilac">Draaiboek · FEMM Agency</p>
-            <p className="mt-6 font-display text-[clamp(30px,3vw,44px)] font-semibold leading-[1.02] tracking-[-0.02em] [font-stretch:80%]">
+            <p className="mt-6 font-display text-[clamp(30px,3vw,44px)] font-normal leading-[1.02] tracking-[-0.01em]">
               {type || "Jouw event"}
               {first ? <> voor {first}</> : null}
             </p>

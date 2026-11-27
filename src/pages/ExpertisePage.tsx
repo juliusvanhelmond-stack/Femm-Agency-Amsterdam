@@ -10,7 +10,7 @@ export default function ExpertisePage() {
   return (
     <>
       <PageHead
-        title="Vijf werelden, één bureau."
+        title={<>Vijf werelden, <em>één bureau.</em></>}
         lede="Concept, volledige organisatie, tijdelijke ondersteuning of alleen de marketing. Hoe kunnen we jou ontzorgen?"
       >
         <nav aria-label="Diensten op deze pagina" className="mt-12">

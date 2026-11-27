@@ -90,7 +90,7 @@ export function Spotlight() {
           <div className="absolute inset-0 bg-midnight/55" />
           <div className="wrap relative flex h-full flex-col justify-end gap-3 pb-12">
             <p className="t-head text-lilac">Eerst backstage.</p>
-            <h2 id="spot-title" className="t-head">Dan gaat het licht aan.</h2>
+            <h2 id="spot-title" className="t-head">Dan gaat het <em>licht aan.</em></h2>
           </div>
         </div>
       </section>
@@ -119,7 +119,7 @@ export function Spotlight() {
           Eerst backstage.
         </p>
         <h2 id="spot-title" className="t-head wrap absolute inset-x-0 bottom-[10svh] max-w-[14ch]" style={{ opacity: "var(--l2, 0)", transform: "translateY(calc((1 - var(--l2, 0)) * 32px))" }}>
-          Dan gaat het licht aan.
+          Dan gaat het <em>licht aan.</em>
         </h2>
       </div>
     </section>
@@ -134,8 +134,9 @@ export function ExpertiseList() {
     <section aria-labelledby="exp-title" className="on-light section">
       <div className="wrap">
         <Reveal>
+          <p className="t-caps mb-5 md:pl-[3vw]">What we do</p>
           <h2 id="exp-title" className="t-head max-w-[16ch] md:pl-[3vw]">
-            Vijf werelden, één bureau.
+            Vijf werelden, <em>één bureau.</em>
           </h2>
         </Reveal>
 
@@ -165,16 +166,16 @@ export function ExpertiseList() {
                   to={`/expertise/${x.slug}`}
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
-                  className="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 rounded-xl px-3 py-5 transition-colors duration-300 hover:bg-paper focus-visible:bg-paper md:-mx-3 md:grid-cols-[7.5rem_1fr_auto]"
+                  className="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 rounded-xl px-3 py-5 transition-colors duration-300 hover:bg-paper focus-visible:bg-paper lg:-mx-3 lg:grid-cols-[7.5rem_1fr_auto]"
                 >
-                  <span className="t-ui text-[#4a4366] md:pt-1">{x.kind}</span>
-                  <span className="col-span-2 row-start-2 min-w-0 md:col-span-1 md:row-start-auto">
-                    <span className="block font-display text-[clamp(26px,2.4vw,36px)] font-semibold leading-tight tracking-[-0.02em] [font-stretch:82%]">
+                  <span className="t-ui text-[#4a4366] lg:pt-1">{x.kind}</span>
+                  <span className="col-span-2 row-start-2 min-w-0 lg:col-span-1 lg:row-start-auto">
+                    <span className="block hyphens-auto break-words font-display text-[clamp(24px,2.4vw,36px)] font-normal leading-tight tracking-[-0.01em]">
                       {x.title}
                     </span>
                     <span className="t-body mt-1 block max-w-[46ch]">{x.summary}</span>
                   </span>
-                  <span aria-hidden className="t-ui col-start-2 row-start-1 transition-transform duration-300 group-hover:translate-x-1 md:col-start-3">
+                  <span aria-hidden className="t-ui col-start-2 row-start-1 transition-transform duration-300 group-hover:translate-x-1 lg:col-start-3">
                     →
                   </span>
                 </Link>
@@ -211,12 +212,14 @@ export function ProcessStair({ withLink = true }: { withLink?: boolean }) {
   return (
     <section aria-labelledby="process-title" className="section relative overflow-hidden bg-midnight">
       <div ref={ref} className="wrap relative">
-        <svg aria-hidden className="pointer-events-none absolute inset-0 hidden h-full w-full md:block" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {/* a thin line of light down the margin, drawn as you read */}
+        <svg aria-hidden className="pointer-events-none absolute bottom-0 left-[calc(var(--gutter)*0.35)] top-0 hidden w-[3px] md:block" viewBox="0 0 2 100" preserveAspectRatio="none">
+          <path d="M 1 0 L 1 100" fill="none" stroke="var(--c-lilac)" strokeOpacity="0.25" strokeWidth="1" vectorEffect="non-scaling-stroke" />
           <path
-            d="M 1 4 L 18 30 L 35 55 L 52 80 L 99 99"
+            d="M 1 0 L 1 100"
             fill="none"
             stroke="var(--c-spot)"
-            strokeWidth="3"
+            strokeWidth="2"
             vectorEffect="non-scaling-stroke"
             pathLength={1}
             strokeDasharray="1"
@@ -224,12 +227,13 @@ export function ProcessStair({ withLink = true }: { withLink?: boolean }) {
           />
         </svg>
         <h2 id="process-title" className="sr-only">Werkwijze: Inspiratie, Creatie, Organisatie</h2>
-        <ol className="grid12 relative gap-y-12 md:gap-y-14">
+        <p className="t-caps relative mb-14 text-lilac">How we work</p>
+        <ol className="grid12 relative gap-y-12 md:gap-y-14 md:pl-[calc(var(--gutter)*1.2)]">
           {steps.map((s, i) => (
             <li key={s.line} className={`col-span-12 md:col-span-6 ${starts[i]} max-md:pl-[calc(6vw*var(--i))]`} style={{ ["--i" as string]: i }}>
               <Reveal delay={0.05}>
-                <p className={`font-display text-[clamp(32px,4.6vw,76px)] font-semibold leading-none tracking-[-0.03em] [font-stretch:80%] ${i === 3 ? "text-spot" : ""}`}>
-                  {i === 3 ? <>Tot en met <span lang="en">the day after</span>.</> : s.line}
+                <p className={`font-display text-[clamp(32px,4.6vw,76px)] font-normal leading-none tracking-[-0.01em] ${i === 3 ? "text-spot" : ""}`}>
+                  {i === 3 ? <>Tot en met <em className="t-grace" lang="en">the day after.</em></> : s.line}
                 </p>
               </Reveal>
               <Reveal delay={0.14}>
@@ -250,34 +254,43 @@ export function ProcessStair({ withLink = true }: { withLink?: boolean }) {
   );
 }
 
-/* ───────────── Names as one paragraph ───────────── */
+/* ───────────── Samenwerkingen: the logo wall from femmagency.nl ───────────── */
 export function NamesParagraph() {
   return (
     <section aria-labelledby="names-title" className="section bg-night">
       <div className="wrap">
-        <Reveal>
-          <p className="font-display text-[clamp(30px,4.6vw,72px)] font-semibold leading-[1.1] tracking-[-0.025em] text-lilac [font-stretch:80%]">
-            <span id="names-title" className="text-ivory">Namen en plekken:</span>{" "}
-            {shownNames.map((n, i) => (
-              <span key={n.name} className="group inline">
-                <span className="transition-colors duration-300 group-hover:text-ivory">{n.name}</span>
-                {n.image ? (
-                  <span className="inline-frame max-md:hidden" aria-hidden>
-                    <img src={`/media/${n.image}-640.webp`} alt="" width={media[n.image].w} height={media[n.image].h} loading="lazy" />
+        <div className="grid12 gap-y-6">
+          <div className="col-span-12 md:col-span-5">
+            <p className="t-caps text-lilac">Samenwerkingen</p>
+            <h2 id="names-title" className="t-head mt-5">
+              Namen en plekken <em>waar FEMM thuis is.</em>
+            </h2>
+          </div>
+          <Reveal delay={0.08} className="col-span-12 md:col-span-5 md:col-start-8 md:self-end">
+            <p className="t-body text-ivory">
+              Logo’s en locaties zoals femmagency.nl ze toont. De rol verschilt per naam: locatie, opdrachtgever,
+              partner of productie, en is per naam nog niet bevestigd. Deze demo claimt hier dus geen projecten.
+            </p>
+          </Reveal>
+        </div>
+        <ul className="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-3 md:mt-20 md:gap-4 lg:grid-cols-5">
+          {shownNames.map((n, i) => (
+            <Reveal as="li" key={n.name} delay={(i % 5) * 0.05}>
+              <div
+                className="group flex aspect-[3/2] items-center justify-center overflow-hidden rounded-[18px] p-[12%] transition-transform duration-500 hover:-translate-y-1"
+                style={{ background: n.logo ? n.bg : "var(--c-midnight)" }}
+              >
+                {n.logo ? (
+                  <img src={n.logo} alt={n.name} loading="lazy" className="max-h-full w-auto max-w-full object-contain" />
+                ) : (
+                  <span className="t-ornament text-center text-[clamp(14px,1.25vw,19px)] leading-snug text-lilac transition-colors duration-300 group-hover:text-ivory">
+                    {n.name}
                   </span>
-                ) : null}
-                {i < shownNames.length - 1 ? ", " : "."}
-              </span>
-            ))}
-          </p>
-        </Reveal>
-        <Reveal delay={0.1} className="mt-10 max-w-[64ch]">
-          <p className="t-body text-ivory">
-            Deze namen en locaties toont femmagency.nl in het werk en netwerk van FEMM. De rol verschilt per naam:
-            locatie, opdrachtgever, partner of productie. Die rol is per naam nog niet bevestigd, dus deze demo claimt
-            hier geen projecten.
-          </p>
-        </Reveal>
+                )}
+              </div>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -323,9 +336,9 @@ export function AboutMirjam() {
 
 /* ───────────── One quotation spread edge to edge ───────────── */
 export function QuoteSpread() {
-  const lines = [["“…Nooit", "een", "‘dat"], ["kan", "niet’", "gehoord.”"]];
+  const lines = [["“…nooit", "een", "‘dat"], ["kan", "niet’", "gehoord.”"]];
   const block = (
-    <div aria-hidden className="font-display text-[clamp(44px,11.5vw,180px)] font-bold uppercase leading-[0.9] tracking-[-0.03em] [font-stretch:66%]">
+    <div aria-hidden className="t-grace text-[clamp(42px,9.6vw,156px)] leading-[0.95]">
       {lines.map((l, i) => (
         <Reveal key={i} delay={i * 0.08} className="flex justify-between gap-4 [&:not(:first-child)]:mt-[0.25em]">
           {l.map((w) => (
@@ -336,7 +349,7 @@ export function QuoteSpread() {
     </div>
   );
   return (
-    <section aria-label="Uit een review" className="section bg-spot text-midnight">
+    <section aria-label="Uit een review" className="section bg-mauve text-midnight">
       <figure className="wrap">
         <blockquote>
           <p className="sr-only">…nooit een ‘dat kan niet’ gehoord.</p>

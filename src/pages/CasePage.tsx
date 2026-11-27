@@ -70,10 +70,10 @@ export default function CasePage() {
         </div>
       </div>
 
-      <figure className="section bg-spot text-midnight">
+      <figure className="section bg-mauve text-midnight">
         <div className="wrap">
           <blockquote lang={c.quote.lang ?? "nl"}>
-            <p className="t-head max-w-[22ch]">“{c.quote.text}”</p>
+            <p className="t-grace max-w-[22ch] text-[clamp(36px,5vw,76px)] leading-[1.05]">“{c.quote.text}”</p>
           </blockquote>
           <figcaption className="t-ui mt-8">
             <span className="font-semibold">{c.quote.by}</span>, {c.quote.role}

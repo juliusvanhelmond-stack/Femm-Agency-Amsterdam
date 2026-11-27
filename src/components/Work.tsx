@@ -15,7 +15,7 @@ export function CaseCover({ c, sizes, className = "", priority }: { c: Case; siz
   return (
     <div className={`absolute inset-0 flex flex-col justify-between bg-night p-[8%] text-lilac ${className}`} aria-hidden>
       <Rings className="zoom-img w-[34%] max-w-[160px]" />
-      <p className="font-display text-[clamp(20px,2vw,30px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ivory [font-stretch:80%]">
+      <p className="font-display text-[clamp(20px,2vw,30px)] font-normal leading-[1.1] tracking-[-0.01em] text-ivory">
         “{c.quote.text}”
       </p>
     </div>
@@ -38,7 +38,8 @@ export function EditorialCases() {
     <section aria-labelledby="work-title" className="section bg-midnight">
       <div className="wrap">
         <Reveal>
-          <h2 id="work-title" className="t-head max-w-[18ch]">Werk dat mensen bijblijft.</h2>
+          <p className="t-caps mb-5 text-lilac">Selected work</p>
+          <h2 id="work-title" className="t-head max-w-[18ch]">Werk dat mensen <em>bijblijft.</em></h2>
         </Reveal>
         <Reveal delay={0.08} className="mt-6 max-w-[56ch]">
           <p className="t-body">
@@ -52,7 +53,7 @@ export function EditorialCases() {
               <div className="relative aspect-[16/10] overflow-hidden bg-night">
                 <CaseCover c={a} sizes="(min-width: 768px) 66vw, 100vw" />
               </div>
-              <h3 className="mt-5 font-display text-[clamp(26px,2.6vw,40px)] font-semibold leading-tight tracking-[-0.02em] [font-stretch:82%]">
+              <h3 className="mt-5 font-display text-[clamp(26px,2.6vw,40px)] font-normal leading-tight tracking-[-0.01em]">
                 <span className="link-line">{a.client}: {a.title}</span>
               </h3>
               <CaseMeta c={a} />
@@ -65,7 +66,7 @@ export function EditorialCases() {
               <div className="relative aspect-[4/5] overflow-hidden bg-night">
                 <CaseCover c={b} sizes="(min-width: 768px) 33vw, 100vw" />
               </div>
-              <h3 className="mt-5 font-display text-[clamp(26px,2.2vw,34px)] font-semibold leading-tight tracking-[-0.02em] [font-stretch:82%]">
+              <h3 className="mt-5 font-display text-[clamp(26px,2.2vw,34px)] font-normal leading-tight tracking-[-0.01em]">
                 <span className="link-line">{b.title}</span>
               </h3>
               <CaseMeta c={b} />
@@ -77,7 +78,7 @@ export function EditorialCases() {
               <div className="relative aspect-[3/2] overflow-hidden bg-night">
                 <CaseCover c={c} sizes="(min-width: 768px) 50vw, 100vw" />
               </div>
-              <h3 className="mt-5 font-display text-[clamp(26px,2.2vw,34px)] font-semibold leading-tight tracking-[-0.02em] [font-stretch:82%]">
+              <h3 className="mt-5 font-display text-[clamp(26px,2.2vw,34px)] font-normal leading-tight tracking-[-0.01em]">
                 <span className="link-line">{c.client}: {c.title}</span>
               </h3>
               <CaseMeta c={c} />
@@ -103,7 +104,7 @@ export function CaseGallery({ items = cases, title = "Alle cases" }: { items?: C
   return (
     <section aria-labelledby="gallery-title" className="bg-midnight pb-[var(--section)]">
       <div className="wrap mb-8 flex items-end justify-between gap-6">
-        <h2 id="gallery-title" className="font-display text-[clamp(26px,2.6vw,40px)] font-semibold tracking-[-0.02em] [font-stretch:82%]">
+        <h2 id="gallery-title" className="font-display text-[clamp(26px,2.6vw,40px)] font-normal tracking-[-0.01em]">
           {title}
         </h2>
         <div className="flex gap-2">
@@ -131,7 +132,7 @@ export function CaseGallery({ items = cases, title = "Alle cases" }: { items?: C
               <div className="relative aspect-[4/5] overflow-hidden bg-night">
                 <CaseCover c={c} sizes="(min-width: 768px) 520px, 82vw" />
               </div>
-              <h3 className="mt-4 font-display text-[22px] font-semibold leading-tight [font-stretch:85%]">
+              <h3 className="mt-4 font-display text-[22px] font-normal leading-tight">
                 <span className="link-line">{c.title}</span>
               </h3>
               <p className="t-small mt-1 text-lilac">{c.client} · {c.role}</p>

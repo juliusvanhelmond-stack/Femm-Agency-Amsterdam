@@ -240,6 +240,36 @@ Alle tests zijn echt uitgevoerd, lokaal tegen `vite preview` met Playwright/Chro
 - **De datuminvoer** volgt de taal van de browser (in de headless test Engels).
 - **De showreel is ~1,3 MB en laadt op desktop met `preload=auto`.** Op mobiel laadt hij pas na een tik.
 
+## 10. Ronde 2: sierlijker en persoonlijker (op verzoek)
+
+**Stijl overgenomen van femmagency.nl.** De stylesheets van de huidige site zijn eenmalig opgehaald. Ze tonen:
+
+- Raleway, licht, in hoofdletters met 2px letterspatiëring;
+- Aboreto;
+- lila #8C7FB5 en violet #8D6DC4;
+- knoppen met 35px radius.
+
+**Wat er in de demo is veranderd:**
+
+- **Koppen** zijn nu Raleway 200/300 in plaats van het zware, smalle Archivo. Het display-woord “voelt.” en andere accentwoorden staan in Newsreader cursief, als op een uitnodiging.
+- **Labels, navigatie en knoppen** gebruiken FEMM's kapitalen met letterspatiëring. De Engelse kickers (*Selected work*, *What we do*, *How we work*, *What they say*) knipogen naar de menu-items van de huidige site.
+- **De citaatband** is lila (#8C7FB5) met een groot cursief citaat.
+- **De lichtlijn** in de werkwijze loopt nu in de kantlijn, zodat hij de dunne letters niet meer kruist.
+- **Afwijkingen van tasteskill-regels.** Gespatieerde kapitalen, cursieve accentwoorden en één dunne kantlijn zijn bewust toegevoegd, omdat ze bij de huisstijl van FEMM horen en de opdrachtgever erom vroeg. `lint.mjs`/`inspect.mjs` zullen deze punten melden.
+
+**Logo's van samenwerkingen.** De sectie “Samenwerkingen” op de homepage en op /werk is nu een logomuur met 20 tegels.
+
+- **Zes tegels hebben het echte logo**, zoals femmagency.nl het toont: Amsterdam Dance Event, Het Concertgebouw, A'DAM Toren, Westweelde, Amsterdam Reggae Festival en LIEF. De bestanden staan ongewijzigd in `public/logos/` (alleen bijgesneden en naar WebP omgezet). De tegelkleur is de achtergrondkleur van het logo zelf.
+- **De andere 14 namen staan als typografische tegel** (Aboreto). Hun logobestanden konden niet worden gedownload, omdat femmagency.nl geautomatiseerde verzoeken blokkeert en die blokkade niet is omzeild. Ook een kopie via het Internet Archive is niet opgehaald.
+- **Inwisselen**: zet het bestand in `public/logos/` en vul `logo` en `bg` in bij de naam in `src/content/site.ts`.
+- **Rol per naam**: de tekst bij de muur zegt nog steeds dat de rol per naam niet bevestigd is. Er wordt niemand “klant” genoemd. Toestemming van de partners voor het tonen van hun logo is nog te bevestigen.
+
+**Tests na ronde 2:**
+
+- Build en ESLint geslaagd.
+- 10 routes × 375/768/1280/1440 zonder overflow, consolefouten of kapotte beelden. Een overflow op 768 px door de bredere Raleway is gevonden en opgelost.
+- 28/28 functionele tests geslaagd.
+
 ## Starten
 
 ```bash

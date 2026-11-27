@@ -80,8 +80,8 @@ export function Hero() {
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
   }, [still]);
 
-  const word = (text: string, delay: number) => (
-    <span className="block overflow-hidden pb-[0.04em]">
+  const word = (text: string, delay: number, cls = "") => (
+    <span className={`block overflow-hidden pb-[0.06em] ${cls}`}>
       <motion.span
         className="block"
         initial={reduced ? { opacity: 0 } : { y: "105%" }}
@@ -127,6 +127,15 @@ export function Hero() {
         </motion.div>
 
         <div className="wrap relative flex flex-1 flex-col justify-center">
+          <motion.p
+            className="t-caps mb-6 text-lilac md:mb-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: reduced ? 0.2 : 0.8, delay: reduced ? 0 : 0.05 }}
+            style={{ opacity: "var(--words, 1)" }}
+          >
+            Event management &amp; marketing · Amsterdam
+          </motion.p>
           <h1 id="hero-title" className="t-display">
             <span className="sr-only">Events die je voelt.</span>
             <span aria-hidden className="block" style={{ opacity: "var(--words, 1)", transform: "translateY(var(--words-y, 0px))" }}>
@@ -137,7 +146,7 @@ export function Hero() {
                   ref={slot}
                   className="block max-md:aspect-[2/1] max-md:w-full md:mx-[0.12em] md:h-[0.74em] md:min-w-0 md:flex-1 md:translate-y-[0.02em]"
                 />
-                {word("voelt.", 0.25)}
+                {word("voelt.", 0.25, "t-grace pr-[0.08em] text-[1.12em] leading-[0.8]")}
               </span>
             </span>
           </h1>

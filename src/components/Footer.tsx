@@ -8,7 +8,7 @@ export function Footer() {
       <div className="wrap grid12 gap-y-14 pt-[clamp(88px,10vw,160px)]">
         <div className="col-span-12 md:col-span-7">
           <h2 id="footer-title" className="t-head max-w-[13ch]">
-            Klaar voor iets onvergetelijks?
+            Klaar voor iets <em>onvergetelijks?</em>
           </h2>
           <Link to="/contact#briefing" className="btn btn-spot mt-8">
             Let’s meet <span className="btn-arrow" aria-hidden>→</span>
@@ -66,8 +66,7 @@ export function Footer() {
         className="pointer-events-none select-none whitespace-nowrap text-lilac"
         style={{
           fontFamily: "var(--f-display)",
-          fontStretch: "70%",
-          fontWeight: 800,
+          fontWeight: 600,
           fontSize: "clamp(150px, 34vw, 560px)",
           lineHeight: 0.8,
           letterSpacing: "-0.03em",
