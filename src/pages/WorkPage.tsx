@@ -4,7 +4,7 @@ import { PageHead } from "../components/PageHead";
 import { Reveal } from "../components/Reveal";
 import { CaseCover } from "../components/Work";
 import { caseCategories, cases, type CaseCategory } from "../content/cases";
-import { usePageMeta } from "../lib/hooks";
+import { useMediaQuery, usePageMeta } from "../lib/hooks";
 
 /** Work as an index: one row per project, with a preview that follows the row you point at. */
 export default function WorkPage() {
@@ -13,6 +13,7 @@ export default function WorkPage() {
   const filter = (params.get("type") as CaseCategory | null) ?? null;
   const list = filter ? cases.filter((c) => c.category === filter) : cases;
   const [active, setActive] = useState(0);
+  const wide = useMediaQuery("(min-width: 1024px)");
   const current = list[Math.min(active, list.length - 1)];
   const set = (v: CaseCategory | null) => {
     setActive(0);
@@ -52,9 +53,11 @@ export default function WorkPage() {
                     onFocus={() => setActive(i)}
                     className="group grid gap-x-6 gap-y-2 py-7 lg:grid-cols-[1fr_9rem_10rem] lg:items-baseline"
                   >
-                    <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-[12px] lg:hidden">
-                      <CaseCover c={c} sizes="100vw" />
-                    </div>
+                    {wide ? null : (
+                      <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-[12px]">
+                        <CaseCover c={c} sizes="100vw" />
+                      </div>
+                    )}
                     <span>
                       <span className="block font-display text-[clamp(26px,2.4vw,38px)] font-light leading-tight transition-colors duration-300 group-hover:text-[#6b5fa0]">
                         {c.title} <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
