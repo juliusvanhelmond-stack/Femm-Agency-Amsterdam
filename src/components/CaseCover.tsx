@@ -8,7 +8,7 @@ export function CaseCover({ c, sizes, className = "", priority }: { c: Case; siz
     <div className={`absolute inset-0 flex flex-col justify-between bg-plum p-[9%] text-ivory ${className}`}>
       <p className="label text-gold">{c.categoryLabel}</p>
       <div>
-        <p className="display text-[clamp(24px,2.4vw,40px)] italic leading-[1.1] text-lilac">“{c.quote.text}”</p>
+        <p className="text-[clamp(22px,2vw,32px)] font-medium leading-[1.25] tracking-[-0.015em] text-lilac">“{c.quote.text}”</p>
         <p className="small mt-4 text-ivory/70">{c.quote.by}</p>
       </div>
     </div>

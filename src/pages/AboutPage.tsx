@@ -14,7 +14,7 @@ export default function AboutPage() {
         <div className="wrap grid12 gap-y-12">
           <div className="col-span-12 md:col-span-5">
             <p className="label text-mauve">Het gezicht van FEMM</p>
-            <h2 id="mirjam-t" className="h-xl mt-6 italic">Mirjam</h2>
+            <h2 id="mirjam-t" className="h-xl mt-6">Mirjam</h2>
             <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-6">
               <div><dt className="label text-mauve">Plek</dt><dd className="mt-2">Amsterdam</dd></div>
               <div><dt className="label text-mauve">Ervaring</dt><dd className="mt-2">Ruim 15 jaar</dd></div>
@@ -39,7 +39,7 @@ export default function AboutPage() {
                 <span aria-hidden className="absolute left-0 top-1 h-[13px] w-[13px] rounded-full bg-gold md:top-[2px]" />
                 <span aria-hidden className="absolute bottom-0 left-[6px] top-6 w-px bg-gold/40 md:hidden" />
                 <p className="label text-gold">Fase {i + 1}</p>
-                <h3 className="h-md mt-4 italic">{p.name}</h3>
+                <h3 className="h-md mt-4">{p.name}</h3>
                 <p className="lead mt-5">{p.short}</p>
                 {p.long.map((t) => <p key={t} className="body mt-4 text-ivory/75">{t}</p>)}
               </Reveal>
@@ -55,7 +55,7 @@ export default function AboutPage() {
           <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {promises.map((p, i) => (
               <Reveal as="li" key={p} delay={(i % 4) * 0.06} className="rounded-[22px] bg-ivory p-8">
-                <p className="display text-[44px] italic leading-none text-mauve">{String(i + 1).padStart(2, "0")}</p>
+                <p className="display text-[44px] leading-none text-mauve">{String(i + 1).padStart(2, "0")}</p>
                 <p className="h-sm mt-6 text-[24px]">{p}</p>
               </Reveal>
             ))}

@@ -42,7 +42,7 @@ export function Footer() {
         </div>
       </div>
       <p aria-hidden className="display pointer-events-none select-none whitespace-nowrap text-center text-[30vw] leading-[0.75] text-plum" style={{ marginBottom: "-0.14em" }}>
-        <span className="italic">femm</span>
+        <span>femm</span>
       </p>
     </footer>
   );

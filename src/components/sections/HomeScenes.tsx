@@ -30,7 +30,7 @@ export function Statement() {
         <ul className="mt-20 grid gap-10 sm:grid-cols-3">
           {facts.map((f, i) => (
             <Reveal as="li" key={f.k} delay={i * 0.08} className="border-t border-ink/15 pt-6">
-              <p className="display text-[clamp(64px,7vw,112px)] italic text-mauve">{f.k}</p>
+              <p className="display text-[clamp(64px,7vw,112px)] text-mauve">{f.k}</p>
               <p className="body mt-2 max-w-[24ch]">{f.v}</p>
             </Reveal>
           ))}
@@ -48,7 +48,7 @@ export function Spotlight() {
       <div className="wrap grid12 gap-y-6 pb-16 pt-[var(--section)]">
         <div className="col-span-12 md:col-span-7">
           <p className="label text-gold">Backstage</p>
-          <MaskLines className="h-lg mt-6" lines={["Eerst de voorbereiding.", <em key="s" className="text-lilac">Scroll, en zie het samenkomen.</em>]} />
+          <MaskLines className="h-lg mt-6" lines={["Eerst de voorbereiding.", <em key="s">Scroll, en zie het samenkomen.</em>]} />
         </div>
         <Reveal className="col-span-12 md:col-span-4 md:col-start-9 md:self-end" delay={0.1}>
           <p className="body text-ivory/80">Een locatie, een tafel, een podium, een idee. Losse stukken die pas op de avond zelf één geheel worden.</p>
@@ -167,7 +167,7 @@ export function People() {
           <Marquee label="Namen en locaties zoals getoond op femmagency.nl">
             {shownNames.map((n) => (
               <span key={n.name} className="flex items-center">
-                <span className="display whitespace-nowrap px-8 text-[clamp(36px,4.6vw,72px)] italic text-ivory/90">{n.name}</span>
+                <span className="display whitespace-nowrap px-8 text-[clamp(30px,3.6vw,56px)] text-ivory/80">{n.name}</span>
                 <span aria-hidden className="text-gold">✦</span>
               </span>
             ))}
@@ -207,7 +207,7 @@ export function Reviews() {
                   <span aria-hidden className="display text-[72px] leading-[0.4] text-gold">“</span>
                 </div>
                 <blockquote className="mt-8 flex-1">
-                  <p className="display text-[clamp(26px,2.2vw,34px)] leading-[1.15]">{r.text}</p>
+                  <p className="text-[clamp(22px,1.8vw,28px)] font-medium leading-[1.3] tracking-[-0.015em]">{r.text}</p>
                 </blockquote>
                 <figcaption className="mt-10 border-t border-ivory/15 pt-6">
                   <span className="block font-semibold">{r.by}</span>

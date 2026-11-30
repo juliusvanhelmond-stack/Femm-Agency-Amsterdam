@@ -30,7 +30,7 @@ export default function ExpertisePage() {
           <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {modes.map((m, i) => (
               <Reveal as="li" key={m.t} delay={i * 0.07} className="group rounded-[22px] bg-ivory p-8 transition-transform duration-500 hover:-translate-y-1">
-                <p className="display text-[56px] italic leading-none text-mauve">{i + 1}</p>
+                <p className="display text-[56px] leading-none text-mauve">{i + 1}</p>
                 <p className="h-sm mt-6">{m.t}</p>
                 <p className="body mt-3 text-ink/75">{m.d}</p>
               </Reveal>

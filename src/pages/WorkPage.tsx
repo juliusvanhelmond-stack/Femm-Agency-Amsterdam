@@ -39,7 +39,7 @@ export default function WorkPage() {
                   <Link to={`/werk/${c.slug}`} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} className="group grid gap-x-6 gap-y-2 py-8 lg:grid-cols-[1fr_9rem_11rem] lg:items-baseline">
                     {wide ? null : <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-[16px]"><CaseCover c={c} sizes="100vw" /></div>}
                     <span>
-                      <span className="h-sm block transition-[transform,color] duration-500 group-hover:translate-x-2 group-hover:italic group-hover:text-mauve">{c.title}</span>
+                      <span className="h-sm block transition-[transform,color] duration-500 group-hover:translate-x-2 group-hover:text-mauve">{c.title}</span>
                       <span className="small mt-1 block text-ink/60">{c.client}</span>
                     </span>
                     <span className="small">{c.categoryLabel}</span>

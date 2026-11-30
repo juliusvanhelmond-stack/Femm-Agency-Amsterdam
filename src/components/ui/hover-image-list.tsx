@@ -47,7 +47,7 @@ export function HoverImageList({ items }: { items: HoverItem[] }) {
             >
               <span className="label text-mauve">{it.kicker}</span>
               <span>
-                <span className="h-md block transition-[transform,color] duration-500 ease-out group-hover:translate-x-3 group-hover:italic group-focus-visible:italic">{it.title}</span>
+                <span className="h-md block transition-[transform,color] duration-500 ease-out group-hover:translate-x-3">{it.title}</span>
                 <span className="body mt-3 block max-w-[54ch] text-ink/75">{it.text}</span>
               </span>
               <span aria-hidden className="label hidden transition-transform duration-500 group-hover:translate-x-2 md:block">Bekijk →</span>

@@ -59,7 +59,7 @@ Zelf gebouwd naar de patronen die in de catalogus gevonden zijn (de daglimiet wa
 **Huisstijl**
 
 - **Kleur**: inktviolet #0A0026 en lila #A9A1C6 (gemeten op femmagency.nl), plus #8C7FB5, ivoor en een champagne-accent #D2B57E.
-- **Letters**: Instrument Serif (koppen, cursief als accent) en Inter (tekst en UI), beide SIL OFL en lokaal geladen.
+- **Letters**: Archivo (variabel, SIL OFL, lokaal geladen). Koppen semi-breed en zwaar (wdth 112, wght 640) met strakke spatiëring; tekst en UI in normale breedte. Geen cursief: een tweede zinsdeel in een kop staat in dezelfde letter, een toon zachter. Koppen komen rustig als één blok in beeld in plaats van regel voor regel.
 - **Logo**: het FEMM-logo, ongewijzigd.
 
 **Techniek**

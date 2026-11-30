@@ -73,7 +73,7 @@ export default function CasePage() {
       <nav aria-label="Volgende case" className="bg-night">
         <Link to={`/werk/${next.slug}`} className="wrap group flex flex-col gap-4 py-[clamp(70px,9vw,140px)] md:flex-row md:items-end md:justify-between">
           <span className="label text-gold">Volgende case</span>
-          <span className="h-lg max-w-[16ch] transition-colors duration-500 group-hover:italic group-hover:text-lilac">{next.title} →</span>
+          <span className="h-lg max-w-[16ch] transition-colors duration-500 group-hover:text-lilac">{next.title} →</span>
         </Link>
       </nav>
       <section className="light py-20">

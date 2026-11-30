@@ -71,7 +71,7 @@ export function Header() {
           <nav aria-label="Hoofdmenu mobiel" className="wrap flex flex-1 flex-col justify-between pb-10 pt-8">
             <ul className="space-y-1">
               {[{ label: "Home", to: "/" }, ...nav].map((n) => (
-                <li key={n.to}><NavLink to={n.to} className="h-lg block py-1 aria-[current=page]:italic aria-[current=page]:text-gold">{n.label}</NavLink></li>
+                <li key={n.to}><NavLink to={n.to} className="h-lg block py-1 aria-[current=page]:text-gold">{n.label}</NavLink></li>
               ))}
             </ul>
             <div className="space-y-5">

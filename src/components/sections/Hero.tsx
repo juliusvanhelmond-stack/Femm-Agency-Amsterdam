@@ -71,7 +71,7 @@ export function Hero() {
         </motion.p>
         <h1 id="hero-title" className="h-xl mt-6 max-w-[11ch]">
           {line("Events die je", 0)}
-          {line(<em className="text-lilac">voelt.</em>, 1)}
+          {line(<em>voelt.</em>, 1)}
         </h1>
         <motion.div
           className="mt-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"

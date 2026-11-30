@@ -64,7 +64,7 @@ export default function ServicePage() {
                 <li key={c.slug}>
                   <Link to={`/werk/${c.slug}`} className="group block">
                     <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-plum"><CaseCover c={c} sizes="(min-width: 768px) 30vw, 100vw" /></div>
-                    <p className="h-sm mt-5 group-hover:italic">{c.title}</p>
+                    <p className="h-sm mt-5">{c.title}</p>
                     <p className="small mt-1 text-lilac">{c.client} · {c.role}</p>
                   </Link>
                 </li>
