@@ -4,14 +4,35 @@ import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { CrownTransition } from "./components/CrownTransition";
 import Home from "./pages/Home";
-const WorkPage = lazy(() => import("./pages/WorkPage"));
-const CasePage = lazy(() => import("./pages/CasePage"));
-const ExpertisePage = lazy(() => import("./pages/ExpertisePage"));
-const ServicePage = lazy(() => import("./pages/ServicePage"));
-const AboutPage = lazy(() => import("./pages/AboutPage"));
-const ContactPage = lazy(() => import("./pages/ContactPage"));
-const CreditsPage = lazy(() => import("./pages/CreditsPage"));
-const NotFound = lazy(() => import("./pages/NotFound"));
+const pages = {
+  work: () => import("./pages/WorkPage"),
+  case: () => import("./pages/CasePage"),
+  expertise: () => import("./pages/ExpertisePage"),
+  service: () => import("./pages/ServicePage"),
+  about: () => import("./pages/AboutPage"),
+  contact: () => import("./pages/ContactPage"),
+  credits: () => import("./pages/CreditsPage"),
+  notFound: () => import("./pages/NotFound"),
+};
+const WorkPage = lazy(pages.work);
+const CasePage = lazy(pages.case);
+const ExpertisePage = lazy(pages.expertise);
+const ServicePage = lazy(pages.service);
+const AboutPage = lazy(pages.about);
+const ContactPage = lazy(pages.contact);
+const CreditsPage = lazy(pages.credits);
+const NotFound = lazy(pages.notFound);
+
+/** Once the first page has settled, fetch the other pages' code so a page change never waits on the network. */
+function PrefetchPages() {
+  useEffect(() => {
+    const go = () => Object.values(pages).forEach((load) => load().catch(() => undefined));
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 4000 });
+    else setTimeout(go, 2500);
+  }, []);
+  return null;
+}
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -31,6 +52,7 @@ export default function App() {
       <a href="#main" className="skip">Ga naar de inhoud</a>
       <ScrollManager />
       <CrownTransition />
+      <PrefetchPages />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
         <Suspense fallback={<div data-route-loading className="min-h-[100svh] bg-ink" />}>

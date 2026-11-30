@@ -19,6 +19,9 @@ const OPEN_EASE = "cubic-bezier(.7,0,.84,0)";
 const CLOSE_EASE = "cubic-bezier(.16,1,.3,1)";
 const KEY = "femm-crown-intro";
 
+/** The current page's heading. While a lazy page loads React keeps the old page mounted but hidden, so only a visible h1 counts. */
+const pageHeading = () => [...document.querySelectorAll<HTMLElement>("main h1")].find((h) => h.getClientRects().length > 0) ?? null;
+
 const reducedNow = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Played once per browser session, decided before the first paint. */
@@ -96,7 +99,7 @@ export function CrownTransition() {
       requestAnimationFrame(async () => {
         await run(s, 0, 450, CLOSE_EASE);
         setPhase("dark");
-        const old = document.querySelector("main h1");
+        const old = pageHeading();
         navigate(to);
         await waitForPage(old);
         if (!url.hash) window.scrollTo(0, 0);
@@ -117,8 +120,8 @@ export function CrownTransition() {
     if (location.hash) return;
     let tries = 0;
     const focus = () => {
-      const h = document.querySelector<HTMLElement>("main h1");
-      if (!h) { if (tries++ < 30) setTimeout(focus, 50); return; }
+      const h = pageHeading();
+      if (!h) { if (tries++ < 80) setTimeout(focus, 50); return; }
       if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
       h.style.outline = "none";
       h.focus({ preventScroll: true });
@@ -159,7 +162,7 @@ function waitForPage(old: Element | null) {
   return new Promise<void>((resolve) => {
     const t0 = performance.now();
     const check = () => {
-      const h = document.querySelector("main h1");
+      const h = pageHeading();
       const ready = h && h !== old && !document.querySelector("main [data-route-loading]");
       if (ready || performance.now() - t0 > 1200) requestAnimationFrame(() => resolve());
       else requestAnimationFrame(check);
