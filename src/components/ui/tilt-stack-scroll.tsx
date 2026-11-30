@@ -8,6 +8,7 @@ import { useEffect, useRef } from "react"
 import { useNavigate } from "react-router-dom"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { useCaseCursor } from "./case-cursor"
 
 export type TiltStackCard = {
   title: string
@@ -117,7 +118,9 @@ const CSS =
   ".tss-card::before{background:linear-gradient(0deg,rgba(6,7,12,.92) 0%,rgba(6,7,12,.6) 55%,rgba(6,7,12,.1) 100%)}.tss-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tss-head{flex-direction:column;align-items:flex-start;gap:14px}.tss-card{border-radius:24px}}" +
   ".tss-card.no-img{background:rgb(var(--plum))}.tss-card.no-img::before{background:none}.tss-quote{font:500 clamp(22px,2.2vw,32px)/1.2 " + SERIF + ";letter-spacing:-.02em;color:rgb(var(--lilac));max-width:22ch;margin:0}" +
   "@media (max-width:640px){.tss-kick{white-space:normal;line-height:1.35;max-width:100%}.no-img .tss-top{flex-direction:column-reverse;align-items:flex-start;gap:18px}.tss-quote{font-size:26px}}" +
-  "@media (prefers-reduced-motion:reduce){.tss-cta,.tss-cta svg{transition:none}}"
+  ".tss-card{cursor:pointer}.tss-card:has(.tss-cta:focus-visible){outline:2px solid rgb(var(--gold));outline-offset:4px}" +
+  "@media (hover:hover){.tss-card>img{transition:transform 1.2s cubic-bezier(.19,1,.22,1)}.tss-card:hover>img{transform:scale(1.113)}}" +
+  "@media (prefers-reduced-motion:reduce){.tss-cta,.tss-cta svg{transition:none}.tss-card>img,.tss-card:hover>img{transition:none;transform:scale(1.06)}}"
 
 export default function TiltStackScroll({
   cards,
@@ -135,6 +138,7 @@ export default function TiltStackScroll({
   const headWords = useRef(null as HTMLHeadingElement | null)
   const n = cards.length
   const navigate = useNavigate()
+  const cursor = useCaseCursor()
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
@@ -231,8 +235,15 @@ export default function TiltStackScroll({
               style={{ zIndex: i + 1, ["--tss-accent" as string]: c.accent ?? "#f4d35e" }}
               aria-roledescription="slide"
               aria-label={pad2(i + 1) + " van " + pad2(n) + ": " + c.title}
+              {...cursor.bind}
+              onClick={(e) => {
+                // the whole card opens the case; the keyboard route is the card's own link
+                if ((e.target as Element).closest("a,button")) return
+                e.currentTarget.querySelector<HTMLAnchorElement>("a.tss-cta")?.click()
+              }}
             >
               {c.image ? <img src={c.image} alt={c.alt ?? ""} draggable={false} loading="lazy" /> : null}
+              {cursor.staticLabel && c.href ? <span aria-hidden="true" className="case-cursor-static">Bekijk<br />de case</span> : null}
               <div className="tss-body">
                 <div className="tss-top">
                   {c.image ? <span className="tss-num">{pad2(i + 1)}</span> : <p className="tss-quote">“{c.quote}”</p>}
@@ -263,6 +274,7 @@ export default function TiltStackScroll({
                         href={c.href ?? "#"}
                         onClick={(e) => {
                           if (!c.href) return e.preventDefault()
+                          if (e.defaultPrevented) return // the page transition takes it from here
                           if (c.href.startsWith("/") && !e.metaKey && !e.ctrlKey) {
                             e.preventDefault()
                             navigate(c.href)
@@ -288,6 +300,7 @@ export default function TiltStackScroll({
           ))}
         </div>
       </section>
+      {cursor.label}
     </div>
   )
 }

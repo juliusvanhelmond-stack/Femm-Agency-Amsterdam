@@ -5,14 +5,18 @@ import { Reveal } from "../components/Reveal";
 import { CaseCover } from "../components/CaseCover";
 import { caseCategories, cases, type CaseCategory } from "../content/cases";
 import { useMediaQuery, usePageMeta } from "../lib/hooks";
+import { useCaseCursor } from "../components/ui/case-cursor";
 
-/** Work as an index: one row per project, a preview that follows the row you point at. */
+/** Work as an index: one row per project, a preview that follows the row you point at. With a mouse a
+ *  gold "Bekijk de case" label follows the cursor over the rows and the preview photo zooms in softly. */
 export default function WorkPage() {
   usePageMeta("Werk", "Bruiloften, een zakelijk jubileum en producties van FEMM Agency, beschreven door opdrachtgevers, bruidsparen en leveranciers.");
   const [params, setParams] = useSearchParams();
   const filter = (params.get("type") as CaseCategory | null) ?? null;
   const list = filter ? cases.filter((c) => c.category === filter) : cases;
   const [active, setActive] = useState(0);
+  const [hover, setHover] = useState(false);
+  const cursor = useCaseCursor();
   const wide = useMediaQuery("(min-width: 1024px)");
   const current = list[Math.min(active, list.length - 1)];
   const set = (v: CaseCategory | null) => { setActive(0); setParams(v ? { type: v } : {}, { replace: true, preventScrollReset: true }); };
@@ -33,10 +37,10 @@ export default function WorkPage() {
         <div className="wrap grid12 gap-y-10">
           <div className="col-span-12 lg:col-span-7">
             <div className="label hidden grid-cols-[1fr_9rem_11rem] gap-6 pb-5 text-mauve lg:grid"><span>Project</span><span>Soort</span><span>Rol van FEMM</span></div>
-            <ul>
+            <ul {...cursor.bind} onPointerEnter={() => setHover(true)} onPointerLeave={() => { setHover(false); cursor.bind.onPointerLeave?.(); }}>
               {list.map((c, i) => (
                 <Reveal as="li" key={c.slug} delay={i * 0.05} className="border-t border-ink/15 last:border-b">
-                  <Link to={`/werk/${c.slug}`} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} className="group grid gap-x-6 gap-y-2 py-8 lg:grid-cols-[1fr_9rem_11rem] lg:items-baseline">
+                  <Link to={`/werk/${c.slug}`} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} className="group grid gap-x-6 gap-y-2 rounded-[6px] py-8 lg:grid-cols-[1fr_9rem_11rem] lg:items-baseline">
                     {wide ? null : <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-[16px]"><CaseCover c={c} sizes="100vw" /></div>}
                     <span>
                       <span className="h-sm block transition-[transform,color] duration-500 group-hover:translate-x-2 group-hover:text-mauve">{c.title}</span>
@@ -53,8 +57,9 @@ export default function WorkPage() {
           {wide && current ? (
             <aside aria-hidden className="col-span-4 col-start-9">
               <div className="sticky top-28">
-                <div className="group relative aspect-[4/5] overflow-hidden rounded-[24px] bg-plum">
-                  <CaseCover key={current.slug} c={current} sizes="30vw" className="animate-[rise_600ms_cubic-bezier(0.22,1,0.36,1)_both]" />
+                <div className={`relative aspect-[4/5] overflow-hidden rounded-[24px] bg-plum ${hover ? "show-label" : ""}`}>
+                  <CaseCover key={current.slug} c={current} sizes="30vw" zoom={hover} className="animate-[rise_600ms_cubic-bezier(0.22,1,0.36,1)_both]" />
+                  {cursor.staticLabel ? <span className="case-cursor-static">Bekijk<br />de case</span> : null}
                 </div>
                 <p className="small mt-3 text-ink/60">{current.cover ? "Locatiefoto, geen foto van het event zelf." : "Nog geen beeld van dit event."}</p>
               </div>
@@ -62,6 +67,7 @@ export default function WorkPage() {
           ) : null}
         </div>
       </section>
+      {cursor.label}
     </>
   );
 }

@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
+import { CrownTransition } from "./components/CrownTransition";
 import Home from "./pages/Home";
 const WorkPage = lazy(() => import("./pages/WorkPage"));
 const CasePage = lazy(() => import("./pages/CasePage"));
@@ -29,9 +30,10 @@ export default function App() {
     <>
       <a href="#main" className="skip">Ga naar de inhoud</a>
       <ScrollManager />
+      <CrownTransition />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Suspense fallback={<div className="min-h-[100svh] bg-ink" />}>
+        <Suspense fallback={<div data-route-loading className="min-h-[100svh] bg-ink" />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/werk" element={<WorkPage />} />

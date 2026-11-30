@@ -1,48 +1,75 @@
 /**
  * Hover image list (FEMM build, after the "Hover Image List" / "services with animated hover modal"
- * patterns on 21st.dev): on desktop a framed picture follows the cursor along the rows; on touch and
- * keyboard the picture sits beside the focused row. Each row is a real link.
+ * patterns on 21st.dev). Desktop with a mouse: one floating photo (320 x 220) drifts after the cursor
+ * along the rows, tilts slightly in the direction of travel and crossfades per row. Keyboard focus or
+ * reduced motion: the photo sits still beside the focused or hovered row. Touch and phones: nothing
+ * floats; each row shows its own photo inline. Every row is a real link.
  */
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { finePointer, useFollowPointer } from "../../lib/useFollowPointer";
+import { usePrefersReducedMotion } from "../../lib/hooks";
 
 export type HoverItem = { to: string; kicker: string; title: string; text: string; image: string; alt: string };
 
-export function HoverImageList({ items }: { items: HoverItem[] }) {
-  const reduced = useReducedMotion();
-  const box = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState<number | null>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 220, damping: 26, mass: 0.6 });
-  const sy = useSpring(y, { stiffness: 220, damping: 26, mass: 0.6 });
+const W = 320, H = 220;
 
-  const move = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || !box.current) return;
-    const r = box.current.getBoundingClientRect();
-    x.set(e.clientX - r.left);
-    y.set(e.clientY - r.top);
+export function HoverImageList({ items }: { items: HoverItem[] }) {
+  const reduced = usePrefersReducedMotion();
+  const [fine, setFine] = useState(false);
+  const [active, setActive] = useState<number | null>(null);
+  const pinned = useRef<HTMLElement | null>(null); // row the photo sits beside (focus / reduced motion)
+  const { ref, moveTo, reset } = useFollowPointer<HTMLDivElement>({ lerp: 0.15, tilt: 3 });
+
+  useEffect(() => setFine(finePointer()), []);
+
+  const pinBeside = (row: HTMLElement) => {
+    pinned.current = row;
+    const r = row.getBoundingClientRect();
+    const gap = r.width > 1100 ? 150 : 70;
+    moveTo(r.right - W - gap, r.top + r.height / 2 - H / 2, true);
+  };
+
+  // keep a pinned photo with its row while the page scrolls
+  useEffect(() => {
+    if (active === null) return;
+    const on = () => pinned.current && pinBeside(pinned.current);
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  });
+
+  const leave = () => {
+    setActive(null);
+    pinned.current = null;
+    reset();
   };
 
   return (
-    <div ref={box} className="relative" onPointerMove={move} onPointerLeave={() => setActive(null)}>
+    <div
+      className="relative"
+      onPointerMove={(e) => {
+        if (!fine || reduced || e.pointerType !== "mouse") return;
+        pinned.current = null;
+        moveTo(e.clientX + 28, e.clientY - H / 2);
+      }}
+      onPointerLeave={leave}
+    >
       <ul>
         {items.map((it, i) => (
           <li key={it.to} className="border-t border-ink/15 last:border-b">
             <Link
               to={it.to}
-              onPointerEnter={() => setActive(i)}
-              onFocus={(e) => {
+              onPointerEnter={(e) => {
+                if (e.pointerType !== "mouse") return;
                 setActive(i);
-                if (box.current) {
-                  const r = box.current.getBoundingClientRect();
-                  const t = e.currentTarget.getBoundingClientRect();
-                  x.set(r.width * 0.78);
-                  y.set(t.top - r.top + t.height / 2);
-                }
+                if (reduced) pinBeside(e.currentTarget);
               }}
-              onBlur={() => setActive(null)}
+              onFocus={(e) => {
+                if (!e.currentTarget.matches(":focus-visible")) return;
+                setActive(i);
+                pinBeside(e.currentTarget);
+              }}
+              onBlur={leave}
               className="group grid gap-x-8 gap-y-2 py-8 md:grid-cols-[10rem_1fr_auto] md:items-baseline md:py-10"
             >
               <span className="label text-mauve">{it.kicker}</span>
@@ -56,18 +83,17 @@ export function HoverImageList({ items }: { items: HoverItem[] }) {
           </li>
         ))}
       </ul>
-      {!reduced ? (
-        <motion.div
-          aria-hidden
-          className="pointer-events-none absolute left-0 top-0 z-10 hidden h-[300px] w-[240px] overflow-hidden rounded-[16px] md:block"
-          style={{ x: sx, y: sy, translateX: "-50%", translateY: "-50%" }}
-          animate={{ opacity: active === null ? 0 : 1, scale: active === null ? 0.6 : 1, rotate: active === null ? -6 : 0 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {items.map((it, i) => (
-            <img key={it.to} src={it.image} alt="" className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300" style={{ opacity: active === i ? 1 : 0 }} />
-          ))}
-        </motion.div>
+      {fine ? (
+        <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-30 will-change-transform" style={{ width: W, height: H }}>
+          <div
+            className="relative h-full w-full overflow-hidden rounded-[16px] shadow-[0_24px_60px_-20px_rgb(10_0_38/0.55)] transition-[opacity,transform] duration-300 ease-out"
+            style={{ opacity: active === null ? 0 : 1, transform: `scale(${active === null ? 0.9 : 1})` }}
+          >
+            {items.map((it, i) => (
+              <img key={it.to} src={it.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300" style={{ opacity: active === i ? 1 : 0 }} />
+            ))}
+          </div>
+        </div>
       ) : null}
     </div>
   );

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Arrow } from "../Reveal";
 import { Img, src } from "../Img";
 import { usePreferStill } from "../../lib/hooks";
@@ -15,11 +15,10 @@ const slides = [
   { id: "crowd-hearts", label: "Marketing en communicatie", slug: "marketing" },
 ];
 const HOLD = 3400; // ms per picture
-const INTRO = 1.5; // s, spotlight opening
 
 /**
- * Opening scene, "lights up": the page opens dark, a follow spot sweeps over the stage and opens to full
- * light while the headline lands letter by letter. Then the picture cuts through the five kinds of events
+ * Opening scene: the headline lands letter by letter (on a first visit the crown transition opens the
+ * light on it, see CrownTransition). Then the picture cuts through the five kinds of events
  * FEMM makes, each with its own label and a progress rail you can click. The cycle can be paused; with
  * reduced motion or data saver it is one still picture and nothing moves. All pictures are licensed
  * sfeerbeelden, not FEMM projects, and the caption says so.
@@ -31,7 +30,6 @@ export function Hero() {
   const [i, setI] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [lit, setLit] = useState(false);
 
   // scroll: the scene steps back into a framed picture
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -41,20 +39,6 @@ export function Hero() {
   const textY = useTransform(scrollYProgress, [0, 0.8], [0, -90]);
   const textO = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
-  // follow spot: a soft circle of light that travels and then opens up to the whole stage
-  const sx = useMotionValue(22), sy = useMotionValue(38), sr = useMotionValue(0);
-  const mask = useMotionTemplate`radial-gradient(circle at ${sx}% ${sy}%, transparent ${sr}vmax, rgb(10 0 38 / 0.97) calc(${sr}vmax + 14vmax))`;
-
-  useEffect(() => {
-    if (reduced) { setLit(true); return; }
-    const opts = { duration: INTRO, ease: [0.65, 0, 0.35, 1] as const };
-    animate(sx, [22, 62, 50], opts);
-    animate(sy, [38, 30, 45], opts);
-    const c = animate(sr, [0, 9, 14, 160], { ...opts, times: [0, 0.35, 0.6, 1] });
-    c.then(() => setLit(true));
-    return () => c.stop();
-  }, [reduced, sx, sy, sr]);
-
   useEffect(() => setPlaying(!still), [still]);
 
   const go = (n: number) => {
@@ -63,7 +47,7 @@ export function Hero() {
   };
 
   useEffect(() => {
-    if (!playing || !lit) return;
+    if (!playing) return;
     const t = window.setTimeout(() => go(i + 1), HOLD);
     return () => window.clearTimeout(t);
   });
@@ -111,14 +95,13 @@ export function Hero() {
             className="absolute inset-0"
             initial={reduced ? false : { scale: 1.14 }}
             animate={{ scale: 1 }}
-            transition={{ duration: (HOLD + 900) / 1000 + (prev === null ? INTRO : 0), ease: "linear" }}
+            transition={{ duration: (HOLD + 900) / 1000 + (prev === null ? 0.8 : 0), ease: "linear" }}
           >
             <Img id={s.id} priority className="absolute inset-0" />
           </motion.div>
         </motion.div>
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_0_38/0.6)_0%,rgb(10_0_38/0.12)_38%,rgb(10_0_38/0.9)_100%)]" />
         <div aria-hidden className="grain absolute inset-0" />
-        {!reduced && !lit && <motion.div aria-hidden className="absolute inset-0" style={{ background: mask }} />}
       </motion.div>
 
       <motion.div className="wrap relative flex h-full flex-col justify-end pb-8 pt-32 md:pb-10" style={reduced ? undefined : { y: textY, opacity: textO }}>
@@ -177,11 +160,11 @@ export function Hero() {
               <button key={sl.id} type="button" onClick={() => go(k)} className="group py-2" aria-label={`Toon ${sl.label}`} aria-current={k === i}>
                 <span className="block h-[2px] overflow-hidden bg-ivory/25 transition-colors group-hover:bg-ivory/50">
                   <span
-                    key={k === i ? `${i}-${playing}-${lit}` : k}
+                    key={k === i ? `${i}-${playing}` : k}
                     className="block h-full origin-left bg-gold"
                     style={{
                       transform: k < i ? "scaleX(1)" : "scaleX(0)",
-                      ...(k === i ? (playing && lit ? { animation: `hero-rail ${HOLD}ms linear forwards` } : { transform: "scaleX(1)" }) : {}),
+                      ...(k === i ? (playing ? { animation: `hero-rail ${HOLD}ms linear forwards` } : { transform: "scaleX(1)" }) : {}),
                     }}
                   />
                 </span>

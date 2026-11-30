@@ -110,3 +110,14 @@ em, .it { font-style: normal; }
 }
 .marquee-track:hover, .group:focus-within .marquee-track { animation-play-state: paused !important; }
 @keyframes hero-rail { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* "Bekijk de case" label (follows the mouse over case cards; static with reduced motion) */
+.case-cursor, .case-cursor-static {
+  display: grid; place-items: center; width: 96px; height: 96px; border-radius: 999px; text-align: center;
+  background: rgb(var(--gold)); color: rgb(var(--ink)); font-size: 12.5px; font-weight: 600; font-stretch: 112%;
+  line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.case-cursor { transform: scale(0); transition: transform 350ms cubic-bezier(.34, 1.56, .64, 1); }
+.case-cursor[data-on="true"] { transform: scale(1); }
+.case-cursor-static { position: absolute; top: 20px; right: 20px; z-index: 6; pointer-events: none; opacity: 0; }
+:hover > .case-cursor-static, .show-label > .case-cursor-static { opacity: 1; }
