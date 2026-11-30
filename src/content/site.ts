@@ -90,22 +90,16 @@ export const network = [
 ];
 
 /**
- * Partners, venues and events that femmagency.nl shows in its logo rows ("samenwerkingen").
- * The site does not state FEMM's role per name (venue, client, partner or production), so this demo
- * does not either. `logo` points to the logo file as published on femmagency.nl; names without a file
- * could not be downloaded (the host blocks automated requests) and are set as type until FEMM supplies them.
- * `bg` fills the tile with the logo's own background colour.
+ * Names and venues that femmagency.nl shows in its logo and venue rows. The site does not state
+ * FEMM's role per name (venue, client, partner or production), so this demo does not either.
  */
-export const shownNames: { name: string; image?: string; logo?: string; bg?: string }[] = [
-  { name: "Amsterdam Dance Event", logo: "/logos/amsterdam-dance-event.webp", bg: "#0a0102" },
+export const shownNames: { name: string; image?: string }[] = [
+  { name: "Amsterdam Dance Event" },
   { name: "SAIL Amsterdam", image: "sail-2015" },
-  { name: "Het Concertgebouw", image: "concertgebouw-night", logo: "/logos/concertgebouw.webp", bg: "#ffffff" },
-  { name: "A'DAM Toren", image: "adam-toren-eye", logo: "/logos/adam-toren.webp", bg: "#ffffff" },
-  { name: "Westweelde", logo: "/logos/westweelde.webp", bg: "#d6361c" },
-  { name: "Amsterdam Reggae Festival", logo: "/logos/amsterdam-reggae-festival.webp", bg: "#141414" },
-  { name: "LIEF", logo: "/logos/lief.webp", bg: "#ffffff" },
   { name: "Melkweg", image: "melkweg" },
   { name: "AFAS Live" },
+  { name: "Het Concertgebouw", image: "concertgebouw-night" },
+  { name: "A'DAM Toren", image: "adam-toren-eye" },
   { name: "Het Scheepvaartmuseum", image: "scheepvaartmuseum" },
   { name: "Olofs Kapel", image: "olofskapel-portal" },
   { name: "Amstel Boat House" },
@@ -114,6 +108,9 @@ export const shownNames: { name: string; image?: string; logo?: string; bg?: str
   { name: "TAETS" },
   { name: "STRAAT" },
   { name: "Circa Amsterdam" },
+  { name: "Amsterdam Reggae Festival" },
+  { name: "Westweelde" },
+  { name: "LIEF" },
   { name: "NH Hotels" },
   { name: "Basecamp Haarlem" },
   { name: "DNS Productions" },

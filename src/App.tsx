@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import { PerspectiveProvider } from "./lib/perspective";
 import Home from "./pages/Home";
 import WorkPage from "./pages/WorkPage";
 import CasePage from "./pages/CasePage";
@@ -30,7 +29,7 @@ function ScrollManager() {
 
 export default function App() {
   return (
-    <PerspectiveProvider>
+    <>
       <a href="#main" className="skip-link">Ga naar de inhoud</a>
       <ScrollManager />
       <Header />
@@ -48,6 +47,6 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-    </PerspectiveProvider>
+    </>
   );
 }

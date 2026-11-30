@@ -2,6 +2,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { PageHead } from "../components/PageHead";
 import { Reveal } from "../components/Reveal";
 import { CaseCover } from "../components/Work";
+import { NamesParagraph } from "../components/HomeSections";
 import { caseCategories, cases, type CaseCategory } from "../content/cases";
 import { usePageMeta } from "../lib/hooks";
 
@@ -43,7 +44,7 @@ export default function WorkPage() {
                   <div className={`relative overflow-hidden bg-night ${wide ? "aspect-[16/10]" : "aspect-[4/5]"}`}>
                     <CaseCover c={c} sizes={wide ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 42vw, 100vw"} priority={i === 0} />
                   </div>
-                  <h2 className="mt-5 font-display text-[clamp(26px,2.4vw,38px)] font-normal leading-tight tracking-[-0.01em]">
+                  <h2 className="mt-5 font-display text-[clamp(26px,2.4vw,38px)] font-semibold leading-tight tracking-[-0.02em] [font-stretch:82%]">
                     <span className="link-line">{c.title}</span>
                   </h2>
                   <p className="t-small mt-2 text-lilac">{c.categoryLabel} · {c.client} · Rol van FEMM: {c.role}</p>
@@ -58,6 +59,7 @@ export default function WorkPage() {
           case met een bevestigde rol van FEMM gevonden.
         </p>
       </section>
+      <NamesParagraph />
     </>
   );
 }

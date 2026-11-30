@@ -4,13 +4,15 @@ import { services } from "../content/services";
 
 export function Footer() {
   return (
-    <footer className="on-night relative overflow-hidden" aria-label="Footer">
+    <footer className="on-night relative overflow-hidden" aria-labelledby="footer-title">
       <div className="wrap grid12 gap-y-14 pt-[clamp(88px,10vw,160px)]">
-        <div className="col-span-12 md:col-span-6">
-          <img src="/media/femm-logo.webp" alt="FEMM Agency, Event management & marketing" width={348} height={109} className="h-auto w-[190px]" />
-          <p className="t-grace mt-6 max-w-[24ch] text-[clamp(24px,2.2vw,32px)] leading-snug text-ivory">
-            Creatief evenementenbureau in Amsterdam. Van eerste idee tot <span lang="en">the day after</span>.
-          </p>
+        <div className="col-span-12 md:col-span-7">
+          <h2 id="footer-title" className="t-head max-w-[13ch]">
+            Klaar voor iets onvergetelijks?
+          </h2>
+          <Link to="/contact#briefing" className="btn btn-spot mt-8">
+            Let’s meet <span className="btn-arrow" aria-hidden>→</span>
+          </Link>
         </div>
 
         <nav aria-label="Footer" className="col-span-6 md:col-span-2 md:col-start-9">
@@ -64,7 +66,8 @@ export function Footer() {
         className="pointer-events-none select-none whitespace-nowrap text-lilac"
         style={{
           fontFamily: "var(--f-display)",
-          fontWeight: 600,
+          fontStretch: "70%",
+          fontWeight: 800,
           fontSize: "clamp(150px, 34vw, 560px)",
           lineHeight: 0.8,
           letterSpacing: "-0.03em",

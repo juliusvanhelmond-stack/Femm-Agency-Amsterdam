@@ -22,6 +22,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const overHero = pathname === "/" && !scrolled;
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -65,7 +66,7 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-midnight transition-shadow duration-300 ${scrolled ? "shadow-[0_1px_0_rgb(var(--rgb-lilac)/0.15)]" : ""}`}
+      className={`sticky top-0 z-50 transition-colors duration-300 ${overHero ? "bg-transparent" : "bg-midnight"}`}
     >
       <div className="wrap flex h-[72px] items-center justify-between gap-6 md:h-[84px]">
         <Link to="/" aria-label="FEMM Agency, naar de homepage" className="shrink-0">
@@ -76,19 +77,19 @@ export function Header() {
           <ul className="flex items-center gap-7">
             {nav.slice(0, 3).map((n) => (
               <li key={n.to}>
-                <NavLink to={n.to} className="t-caps link-line py-2">
+                <NavLink to={n.to} className="t-ui link-line py-2">
                   {n.label}
                 </NavLink>
               </li>
             ))}
             <li>
-              <NavLink to="/contact" className="t-caps link-line py-2">
+              <NavLink to="/contact" className="t-ui link-line py-2">
                 Contact
               </NavLink>
             </li>
           </ul>
-          <Link to="/contact" className="btn btn-spot">
-            Vertel je idee
+          <Link to="/contact#briefing" className="btn btn-spot">
+            Let’s meet
           </Link>
         </nav>
 
@@ -133,8 +134,8 @@ export function Header() {
               ))}
             </ul>
             <div className="space-y-5">
-              <Link to="/contact" className="btn btn-spot w-full justify-center">
-                Vertel je idee
+              <Link to="/contact#briefing" className="btn btn-spot w-full justify-center">
+                Let’s meet
               </Link>
               <p className="t-small text-lilac">
                 <a className="link-under" href={site.phoneHref}>{site.phone}</a>

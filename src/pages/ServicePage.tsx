@@ -59,7 +59,7 @@ export default function ServicePage() {
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Img id={s.image} sizes="(min-width: 768px) 40vw, 100vw" className="absolute inset-0" />
               </div>
-              <figcaption className="t-small mt-3">Inspiratiebeeld. {media[s.image].credit}.</figcaption>
+              <figcaption className="t-small mt-3">Sfeerbeeld, geen FEMM-project. {media[s.image].credit}.</figcaption>
             </figure>
           </div>
           <ul className="col-span-12 md:col-span-3 md:col-start-7">
@@ -83,7 +83,7 @@ export default function ServicePage() {
       <section aria-label="Contact" className="bg-spot py-20 text-midnight">
         <div className="wrap flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <p className="t-head max-w-[16ch]">{s.cta}.</p>
-          <Link to="/contact" className="btn btn-ink">Vertel je idee <span className="btn-arrow" aria-hidden>→</span></Link>
+          <Link to="/contact#briefing" className="btn btn-ink">Let’s meet <span className="btn-arrow" aria-hidden>→</span></Link>
         </div>
       </section>
 
