@@ -173,7 +173,7 @@ export function Briefing({ compact = false }: { compact?: boolean }) {
         <aside aria-label="Voorbeeld van je draaiboek" className="col-span-12 lg:col-span-5">
           <div className="sticky top-28 bg-midnight p-7 text-ivory md:p-10">
             <p className="t-small text-lilac">Draaiboek · FEMM Agency</p>
-            <p className="mt-6 font-display text-[clamp(30px,3vw,44px)] font-semibold leading-[1.02] tracking-[-0.02em] [font-stretch:80%]">
+            <p className="mt-6 font-display text-[clamp(30px,3vw,44px)] font-light leading-[1.02] tracking-[-0.015em]">
               {type || "Jouw event"}
               {first ? <> voor {first}</> : null}
             </p>

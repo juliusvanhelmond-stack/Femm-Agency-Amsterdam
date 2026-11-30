@@ -77,13 +77,13 @@ export function Header() {
           <ul className="flex items-center gap-7">
             {nav.slice(0, 3).map((n) => (
               <li key={n.to}>
-                <NavLink to={n.to} className="t-ui link-line py-2">
+                <NavLink to={n.to} className="t-label link-line py-2">
                   {n.label}
                 </NavLink>
               </li>
             ))}
             <li>
-              <NavLink to="/contact" className="t-ui link-line py-2">
+              <NavLink to="/contact" className="t-label link-line py-2">
                 Contact
               </NavLink>
             </li>

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Img } from "./Img";
 import { Reveal } from "./Reveal";
-import { Rings } from "./Rings";
+import { SectionIntro } from "./SectionIntro";
 import type { Case } from "../content/cases";
 import { cases } from "../content/cases";
 
@@ -12,79 +12,47 @@ export function CaseCover({ c, sizes, className = "", priority }: { c: Case; siz
   if (c.cover) {
     return <Img id={c.cover} sizes={sizes} priority={priority} className={`absolute inset-0 ${className}`} imgClassName="media-cover zoom-img" />;
   }
+  // No photo of this event yet: a quiet typographic cover with the client's own words.
   return (
-    <div className={`absolute inset-0 flex flex-col justify-between bg-night p-[8%] text-lilac ${className}`} aria-hidden>
-      <Rings className="zoom-img w-[34%] max-w-[160px]" />
-      <p className="font-display text-[clamp(20px,2vw,30px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ivory [font-stretch:80%]">
-        “{c.quote.text}”
-      </p>
+    <div className={`absolute inset-0 flex flex-col justify-between bg-night p-[9%] text-ivory ${className}`} aria-hidden>
+      <p className="t-label text-spot">{c.categoryLabel}</p>
+      <div>
+        <p className="font-display text-[clamp(20px,1.9vw,28px)] font-light leading-[1.3]">“{c.quote.text}”</p>
+        <p className="t-small mt-4 text-lilac">{c.quote.by}</p>
+      </div>
     </div>
   );
 }
 
-function CaseMeta({ c }: { c: Case }) {
-  return (
-    <p className="t-small mt-2 text-lilac">
-      {c.categoryLabel} · Rol van FEMM: {c.role}
-      {c.venues.length ? ` · ${c.venues.join(" en ")}` : ""}
-    </p>
-  );
-}
-
-/** Three large editorial cases in alternating sizes. */
+/** Featured work: three cases at the same size, each picture directly above its own text. */
 export function EditorialCases() {
-  const [a, b, c] = cases;
+  const featured = cases.slice(0, 3);
   return (
-    <section aria-labelledby="work-title" className="section bg-midnight">
+    <section aria-labelledby="work-title" className="section bg-midnight text-ivory">
       <div className="wrap">
-        <Reveal>
-          <h2 id="work-title" className="t-head max-w-[18ch]">Werk dat mensen bijblijft.</h2>
-        </Reveal>
-        <Reveal delay={0.08} className="mt-6 max-w-[56ch]">
-          <p className="t-body">
-            Elke case hieronder komt uit een review op femmagency.nl. De foto’s tonen de locaties, niet de events zelf.
-          </p>
-        </Reveal>
-
-        <div className="grid12 mt-16 gap-y-16 md:mt-24">
-          <Reveal className="col-span-12 md:col-span-8">
-            <Link to={`/werk/${a.slug}`} className="zoom-host group block">
-              <div className="relative aspect-[16/10] overflow-hidden bg-night">
-                <CaseCover c={a} sizes="(min-width: 768px) 66vw, 100vw" />
-              </div>
-              <h3 className="mt-5 font-display text-[clamp(26px,2.6vw,40px)] font-semibold leading-tight tracking-[-0.02em] [font-stretch:82%]">
-                <span className="link-line">{a.client}: {a.title}</span>
-              </h3>
-              <CaseMeta c={a} />
-              <p className="t-body mt-3 max-w-[52ch]">{a.lead}</p>
-            </Link>
-          </Reveal>
-
-          <Reveal delay={0.1} className="col-span-12 md:col-span-4 md:mt-[22vw]">
-            <Link to={`/werk/${b.slug}`} className="zoom-host group block">
-              <div className="relative aspect-[4/5] overflow-hidden bg-night">
-                <CaseCover c={b} sizes="(min-width: 768px) 33vw, 100vw" />
-              </div>
-              <h3 className="mt-5 font-display text-[clamp(26px,2.2vw,34px)] font-semibold leading-tight tracking-[-0.02em] [font-stretch:82%]">
-                <span className="link-line">{b.title}</span>
-              </h3>
-              <CaseMeta c={b} />
-            </Link>
-          </Reveal>
-
-          <Reveal className="col-span-12 md:col-span-6 md:col-start-4">
-            <Link to={`/werk/${c.slug}`} className="zoom-host group block">
-              <div className="relative aspect-[3/2] overflow-hidden bg-night">
-                <CaseCover c={c} sizes="(min-width: 768px) 50vw, 100vw" />
-              </div>
-              <h3 className="mt-5 font-display text-[clamp(26px,2.2vw,34px)] font-semibold leading-tight tracking-[-0.02em] [font-stretch:82%]">
-                <span className="link-line">{c.client}: {c.title}</span>
-              </h3>
-              <CaseMeta c={c} />
-              <p className="t-body mt-3 max-w-[52ch]">{c.lead}</p>
-            </Link>
-          </Reveal>
-        </div>
+        <SectionIntro
+          id="work-title"
+          label="Werk"
+          title="Uitgelichte projecten"
+          lede="Bruiloften en events, beschreven door de opdrachtgevers zelf. De foto’s tonen de locaties."
+          action={<Link to="/werk" className="btn btn-quiet">Bekijk al het werk <span className="btn-arrow" aria-hidden>→</span></Link>}
+        />
+        <ul className="mt-16 grid gap-x-6 gap-y-14 md:grid-cols-3">
+          {featured.map((c, i) => (
+            <Reveal as="li" key={c.slug} delay={i * 0.08}>
+              <Link to={`/werk/${c.slug}`} className="zoom-host group block">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-night">
+                  <CaseCover c={c} sizes="(min-width: 768px) 30vw, 100vw" />
+                </div>
+                <p className="t-label mt-6 text-spot">{c.categoryLabel}</p>
+                <h3 className="mt-3 font-display text-[clamp(24px,2vw,30px)] font-light leading-tight">
+                  <span className="link-line">{c.title}</span>
+                </h3>
+                <p className="t-small mt-2 text-lilac">{c.client} · Rol van FEMM: {c.role}</p>
+              </Link>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -103,7 +71,7 @@ export function CaseGallery({ items = cases, title = "Alle cases" }: { items?: C
   return (
     <section aria-labelledby="gallery-title" className="bg-midnight pb-[var(--section)]">
       <div className="wrap mb-8 flex items-end justify-between gap-6">
-        <h2 id="gallery-title" className="font-display text-[clamp(26px,2.6vw,40px)] font-semibold tracking-[-0.02em] [font-stretch:82%]">
+        <h2 id="gallery-title" className="font-display text-[clamp(26px,2.6vw,40px)] font-light tracking-[-0.015em]">
           {title}
         </h2>
         <div className="flex gap-2">
@@ -131,7 +99,7 @@ export function CaseGallery({ items = cases, title = "Alle cases" }: { items?: C
               <div className="relative aspect-[4/5] overflow-hidden bg-night">
                 <CaseCover c={c} sizes="(min-width: 768px) 520px, 82vw" />
               </div>
-              <h3 className="mt-4 font-display text-[22px] font-semibold leading-tight [font-stretch:85%]">
+              <h3 className="mt-4 font-display text-[22px] font-light leading-tight">
                 <span className="link-line">{c.title}</span>
               </h3>
               <p className="t-small mt-1 text-lilac">{c.client} · {c.role}</p>

@@ -3,38 +3,34 @@ import { Link } from "react-router-dom";
 import { useReducedMotion } from "motion/react";
 import { Img } from "./Img";
 import { Reveal } from "./Reveal";
-import { Rings } from "./Rings";
-import { media } from "../content/media";
+import { SectionIntro } from "./SectionIntro";
 import { services } from "../content/services";
 import { phases, shownNames, site } from "../content/site";
 
-/* ───────────── Intro: a statement with the pictures inside the line ───────────── */
-function Thumb({ id }: { id: string }) {
-  const m = media[id];
-  return (
-    <span className="inline-frame" aria-hidden>
-      <img src={`/media/${id}-640.webp`} alt="" width={m.w} height={m.h} loading="lazy" />
-    </span>
-  );
-}
-
+/* ───────────── Intro: who FEMM is, in one calm block ───────────── */
 export function Intro() {
+  const facts = [
+    { k: "Ruim 15 jaar", v: "ervaring in evenementenorganisatie" },
+    { k: "Amsterdam", v: "creatief full-service evenementenbureau" },
+    { k: "Van concept", v: "tot uitvoering en “the day after”" },
+  ];
   return (
-    <section aria-label="Wat FEMM doet" className="on-light section">
-      <div className="wrap">
-        <Reveal>
-          <p className="mx-auto max-w-[30ch] text-center font-text text-[clamp(23px,2.5vw,36px)] leading-[1.2] tracking-[-0.01em] max-md:text-left md:max-w-[40ch]">
-            Een festival <Thumb id="crowd-hearts" />, een bruiloft <Thumb id="wedding-tables-lights" /> of een
-            jubileum <Thumb id="gala-dinner" />: wij bedenken het, regelen het en blijven tot{" "}
-            <span lang="en">the day after</span>.
-          </p>
+    <section aria-labelledby="intro-title" className="on-light section">
+      <div className="wrap grid12 gap-y-14">
+        <Reveal className="col-span-12 md:col-span-7">
+          <p className="t-label text-[#6b5fa0]">FEMM Agency</p>
+          <h2 id="intro-title" className="t-head mt-5 max-w-[20ch]">
+            Publieksevenementen, bedrijfsfeesten, bruiloften en privéfeesten: wij bedenken, organiseren en verzorgen het.
+          </h2>
         </Reveal>
-        <Reveal delay={0.15} className="mx-auto mt-14 flex max-w-[60ch] flex-col items-center gap-2 text-center max-md:items-start max-md:text-left">
-          <p className="t-body">
-            {site.experience}: publieksevenementen, bedrijfsevenementen, bruiloften en privé-evenementen, met
-            marketing en communicatie in huis.
-          </p>
-        </Reveal>
+        <ul className="col-span-12 grid gap-8 sm:grid-cols-3 md:col-span-12 md:mt-6">
+          {facts.map((f, i) => (
+            <Reveal as="li" key={f.k} delay={i * 0.06} className="border-t border-midnight/15 pt-5">
+              <p className="font-display text-[clamp(26px,2.4vw,36px)] font-light">{f.k}</p>
+              <p className="t-body mt-1 text-[#3a335a]">{f.v}</p>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -133,15 +129,17 @@ export function ExpertiseList() {
   return (
     <section aria-labelledby="exp-title" className="on-light section">
       <div className="wrap">
-        <Reveal>
-          <h2 id="exp-title" className="t-head max-w-[16ch] md:pl-[3vw]">
-            Vijf werelden, één bureau.
-          </h2>
-        </Reveal>
+        <SectionIntro
+          id="exp-title"
+          light
+          label="Expertise"
+          title="Vijf werelden, één bureau."
+          lede="Kies wat je organiseert. Iedere dienst heeft een eigen pagina met wat we regelen."
+        />
 
         <div className="grid12 mt-16 gap-y-12 md:mt-24">
-          <div className="col-span-12 md:col-span-5 md:row-start-1 md:self-end">
-            <div className="relative aspect-[4/5] w-full overflow-hidden max-md:ml-auto max-md:w-[72%]">
+          <div className="col-span-12 md:col-span-4 md:row-start-1 md:self-start md:sticky md:top-28">
+            <div className="relative aspect-[4/5] w-full overflow-hidden max-md:hidden">
               {services.map((x, i) => (
                 <div
                   key={x.slug}
@@ -153,7 +151,7 @@ export function ExpertiseList() {
                 </div>
               ))}
             </div>
-            <p className="t-small mt-3 max-md:ml-auto max-md:w-[72%]">
+            <p className="t-small mt-3 max-md:hidden">
               {s.title}. Sfeerbeeld, geen FEMM-project.
             </p>
           </div>
@@ -169,7 +167,7 @@ export function ExpertiseList() {
                 >
                   <span className="t-ui text-[#4a4366] md:pt-1">{x.kind}</span>
                   <span className="col-span-2 row-start-2 min-w-0 md:col-span-1 md:row-start-auto">
-                    <span className="block font-display text-[clamp(26px,2.4vw,36px)] font-semibold leading-tight tracking-[-0.02em] [font-stretch:82%]">
+                    <span className="block font-display text-[clamp(26px,2.4vw,36px)] font-light leading-tight tracking-[-0.015em]">
                       {x.title}
                     </span>
                     <span className="t-body mt-1 block max-w-[46ch]">{x.summary}</span>
@@ -211,24 +209,19 @@ export function ProcessStair({ withLink = true }: { withLink?: boolean }) {
   return (
     <section aria-labelledby="process-title" className="section relative overflow-hidden bg-midnight">
       <div ref={ref} className="wrap relative">
-        <svg aria-hidden className="pointer-events-none absolute inset-0 hidden h-full w-full md:block" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path
-            d="M 1 4 L 18 30 L 35 55 L 52 80 L 99 99"
-            fill="none"
-            stroke="var(--c-spot)"
-            strokeWidth="3"
-            vectorEffect="non-scaling-stroke"
-            pathLength={1}
-            strokeDasharray="1"
-            style={{ strokeDashoffset: "calc(1 - var(--draw, 0))" }}
-          />
+        <svg aria-hidden className="pointer-events-none absolute bottom-0 left-[calc(var(--gutter)*0.35)] top-0 hidden w-[3px] md:block" viewBox="0 0 2 100" preserveAspectRatio="none">
+          <path d="M 1 0 L 1 100" fill="none" stroke="var(--c-lilac)" strokeOpacity="0.2" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <path d="M 1 0 L 1 100" fill="none" stroke="var(--c-spot)" strokeWidth="2" vectorEffect="non-scaling-stroke" pathLength={1} strokeDasharray="1" style={{ strokeDashoffset: "calc(1 - var(--draw, 0))" }} />
         </svg>
-        <h2 id="process-title" className="sr-only">Werkwijze: Inspiratie, Creatie, Organisatie</h2>
-        <ol className="grid12 relative gap-y-12 md:gap-y-14">
+        <div className="relative mb-16 md:pl-[calc(var(--gutter)*1.2)]">
+          <p className="t-label text-spot">Werkwijze</p>
+          <h2 id="process-title" className="t-head mt-5 max-w-[18ch]">Van eerste idee tot <em>the day after</em></h2>
+        </div>
+        <ol className="grid12 relative gap-y-12 md:gap-y-14 md:pl-[calc(var(--gutter)*1.2)]">
           {steps.map((s, i) => (
             <li key={s.line} className={`col-span-12 md:col-span-6 ${starts[i]} max-md:pl-[calc(6vw*var(--i))]`} style={{ ["--i" as string]: i }}>
               <Reveal delay={0.05}>
-                <p className={`font-display text-[clamp(32px,4.6vw,76px)] font-semibold leading-none tracking-[-0.03em] [font-stretch:80%] ${i === 3 ? "text-spot" : ""}`}>
+                <p className={`font-display text-[clamp(32px,4.6vw,76px)] font-light leading-none tracking-[-0.015em] ${i === 3 ? "text-spot" : ""}`}>
                   {i === 3 ? <>Tot en met <span lang="en">the day after</span>.</> : s.line}
                 </p>
               </Reveal>
@@ -256,16 +249,11 @@ export function NamesParagraph() {
     <section aria-labelledby="names-title" className="section bg-night">
       <div className="wrap">
         <Reveal>
-          <p className="font-display text-[clamp(30px,4.6vw,72px)] font-semibold leading-[1.1] tracking-[-0.025em] text-lilac [font-stretch:80%]">
+          <p className="font-display text-[clamp(30px,4.6vw,72px)] font-light leading-[1.1] tracking-[-0.015em] text-lilac">
             <span id="names-title" className="text-ivory">Namen en plekken:</span>{" "}
             {shownNames.map((n, i) => (
               <span key={n.name} className="group inline">
                 <span className="transition-colors duration-300 group-hover:text-ivory">{n.name}</span>
-                {n.image ? (
-                  <span className="inline-frame max-md:hidden" aria-hidden>
-                    <img src={`/media/${n.image}-640.webp`} alt="" width={media[n.image].w} height={media[n.image].h} loading="lazy" />
-                  </span>
-                ) : null}
                 {i < shownNames.length - 1 ? ", " : "."}
               </span>
             ))}
@@ -286,34 +274,32 @@ export function NamesParagraph() {
 /* ───────────── About Mirjam: the ring motif as drop cap ───────────── */
 export function AboutMirjam() {
   return (
-    <section aria-labelledby="about-title" className="on-light section">
+    <section aria-labelledby="about-title" className="on-paper section">
       <div className="wrap grid12 gap-y-10">
-        <h2 id="about-title" className="sr-only">Over Mirjam en FEMM Agency</h2>
-        <ul className="t-small col-span-12 flex gap-8 md:col-span-2 md:flex-col md:gap-5">
-          <li><span className="block font-semibold">Plek</span>Amsterdam</li>
-          <li><span className="block font-semibold">Ervaring</span>Ruim 15 jaar in events</li>
-          <li><span className="block font-semibold">Direct</span><a className="link-under" href={site.phoneHref}>{site.phone}</a></li>
-        </ul>
-        <div className="col-span-12 md:col-span-9 md:col-start-4">
+        <Reveal className="col-span-12 md:col-span-5">
+          <p className="t-label text-[#6b5fa0]">Over FEMM</p>
+          <h2 id="about-title" className="t-head mt-5">Mirjam en haar netwerk</h2>
+          <ul className="t-small mt-10 grid grid-cols-[auto_auto_1fr] gap-6">
+            <li className="min-w-0"><span className="t-label block text-[#6b5fa0]">Plek</span><span className="mt-2 block">Amsterdam</span></li>
+            <li><span className="t-label block text-[#6b5fa0]">Ervaring</span><span className="mt-2 block">Ruim 15 jaar</span></li>
+            <li><span className="t-label block text-[#6b5fa0]">Direct</span><a className="link-under mt-2 block whitespace-nowrap" href={site.phoneHref}>{site.phone}</a></li>
+          </ul>
+        </Reveal>
+        <div className="col-span-12 md:col-span-6 md:col-start-7">
           <Reveal>
-            <p className="font-text text-[clamp(22px,2.3vw,34px)] leading-[1.22] tracking-[-0.01em]">
-              <span className="float-left mr-[0.5em] mt-[0.18em] grid aspect-square w-[3.6em] place-items-center bg-midnight text-lilac max-md:w-[4.4em]">
-                <Rings className="w-[74%]" />
-              </span>
-              <strong className="font-semibold">Mirjam</strong> is het gezicht van FEMM Agency. In reviews noemen
-              klanten en leveranciers steeds hetzelfde: rust onder druk, heldere communicatie en oog voor detail.
+            <p className="t-statement">
+              Mirjam is het gezicht van FEMM Agency. In reviews noemen klanten en leveranciers steeds hetzelfde: rust
+              onder druk, heldere communicatie en oog voor detail.
             </p>
           </Reveal>
-          <Reveal delay={0.12}>
-            <p className="mt-[1.2em] font-text text-[clamp(22px,2.3vw,34px)] leading-[1.22] tracking-[-0.01em] text-[#3a335a]">
-              Per opdracht stelt FEMM het team samen uit een netwerk van specialisten, van catering tot techniek.
-              Eén aanspreekpunt, het juiste team.
+          <Reveal delay={0.1}>
+            <p className="t-body mt-6 text-[#3a335a]">
+              Per opdracht stelt FEMM het team samen uit een netwerk van specialisten: locatie, catering, styling,
+              techniek, crew en entertainment. Jij houdt één aanspreekpunt.
             </p>
           </Reveal>
-          <Reveal delay={0.2} className="mt-10">
-            <Link to="/over-femm" className="btn btn-ink">
-              Maak kennis met FEMM <span className="btn-arrow" aria-hidden>→</span>
-            </Link>
+          <Reveal delay={0.18} className="mt-10">
+            <Link to="/over-femm" className="btn btn-ink">Maak kennis met FEMM <span className="btn-arrow" aria-hidden>→</span></Link>
           </Reveal>
         </div>
       </div>
@@ -321,33 +307,43 @@ export function AboutMirjam() {
   );
 }
 
-/* ───────────── One quotation spread edge to edge ───────────── */
-export function QuoteSpread() {
-  const lines = [["“…Nooit", "een", "‘dat"], ["kan", "niet’", "gehoord.”"]];
-  const block = (
-    <div aria-hidden className="font-display text-[clamp(44px,11.5vw,180px)] font-bold uppercase leading-[0.9] tracking-[-0.03em] [font-stretch:66%]">
-      {lines.map((l, i) => (
-        <Reveal key={i} delay={i * 0.08} className="flex justify-between gap-4 [&:not(:first-child)]:mt-[0.25em]">
-          {l.map((w) => (
-            <span key={w}>{w}</span>
-          ))}
-        </Reveal>
-      ))}
-    </div>
-  );
+/* ───────────── Reviews: clearly reviews, with name, who they are and where they were posted ───────────── */
+export function Reviews() {
+  const list = [
+    { text: "Wij hebben nooit een ‘dat kan niet’ gehoord. Met veel kunde en professionaliteit heeft ze alles op rolletjes laten draaien.", by: "Janneke & Boudewijn", role: "Bruidspaar", kind: "Bruiloft" },
+    { text: "Van concept tot uitvoering – het was tot in de puntjes geregeld. In één woord fantastisch!", by: "Esther", role: "Eigenaar, Miss Elegance", kind: "Zakelijk jubileum" },
+    { text: "Ondanks de uitdagende locatie en strakke planning bleef Mirjam altijd rustig, scherp en hield ze perfect het overzicht.", by: "Ruben", role: "Eigenaar, Entertainment Agency", kind: "Leverancier" },
+  ];
   return (
-    <section aria-label="Uit een review" className="section bg-spot text-midnight">
-      <figure className="wrap">
-        <blockquote>
-          <p className="sr-only">…nooit een ‘dat kan niet’ gehoord.</p>
-          {block}
-        </blockquote>
-        <figcaption className="t-ui mt-14 flex flex-col gap-1 md:flex-row md:justify-between">
-          <span>Janneke & Boudewijn</span>
-          <span className="md:text-center">Bruidspaar, 300 gasten overdag en 200 in de avond</span>
-          <span className="md:text-right">Olofs Kapel en Het Scheepvaartmuseum</span>
-        </figcaption>
-      </figure>
+    <section aria-labelledby="reviews-title" className="bg-midnight section text-ivory">
+      <div className="wrap">
+        <SectionIntro
+          id="reviews-title"
+          label="Reviews"
+          title="Wat klanten over FEMM zeggen"
+          lede="Letterlijke fragmenten uit reviews van bruidsparen, opdrachtgevers en leveranciers, zoals gepubliceerd op femmagency.nl."
+        />
+        <ul className="mt-16 grid gap-5 md:grid-cols-3">
+          {list.map((r, i) => (
+            <Reveal as="li" key={r.by} delay={i * 0.08}>
+              <figure className="flex h-full flex-col rounded-[18px] bg-night p-8">
+                <p className="t-label text-spot">Review · {r.kind}</p>
+                <p aria-hidden className="mt-6 font-display text-[64px] leading-[0.5] text-spot">“</p>
+                <blockquote className="mt-2 flex-1">
+                  <p className="font-display text-[clamp(21px,1.7vw,25px)] font-light leading-[1.35]">{r.text}</p>
+                </blockquote>
+                <figcaption className="mt-8 border-t border-ivory/15 pt-5">
+                  <span className="t-ui block font-semibold">{r.by}</span>
+                  <span className="t-small block text-lilac">{r.role}</span>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </ul>
+        <p className="t-small mt-8 text-lilac">
+          Meer reviews staan bij de cases en op <a className="link-under text-ivory" href="https://femmagency.nl/">femmagency.nl</a>.
+        </p>
+      </div>
     </section>
   );
 }

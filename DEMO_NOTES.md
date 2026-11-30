@@ -4,6 +4,33 @@ Onafhankelijke redesign-demo door JUNE Studio voor FEMM Agency (creatief full-se
 Niet de officiële website, niet gepubliceerd op femmagency.nl, `noindex` op elke pagina (meta, `robots.txt`, `X-Robots-Tag` in `vercel.json`).
 Geen tracking, geen analytics, geen cookies, geen backend. Opgesteld op 27 november 2026.
 
+## 0. Huidige versie: eerste versie + feedback compagnon (30 november 2026)
+
+Op verzoek is de site teruggezet naar de eerste versie (`c77d9e7`). Daarna is de feedback verwerkt. De latere rondes staan nog in de git-geschiedenis.
+
+| Feedback | Wat er veranderd is |
+| --- | --- |
+| “Onoverzichtelijk, weet soms niet waar ik naar kijk” | Elke homepagesectie opent met een vast label en een kop (`SectionIntro`): FEMM Agency, Werk, Expertise, Werkwijze, Over FEMM, Reviews, Contact. De dubbele werkgalerij, de quote-band en de namenalinea zijn van de homepage gehaald. De homepage heeft nu negen duidelijke blokken. |
+| “Mag iets luxere uitstraling” | Koppen in Newsreader Light (schreef) in plaats van zware smalle kapitalen. Labels en knoppen in kleine gespatieerde kapitalen. Een champagne-accent (#CDB07A) in plaats van fel geel, en dunne outline-knoppen. Het FEMM-woordmerk in de footer is in de sans van het logo gezet. |
+| “Plaatjes achter die woorden vind ik gek” | Alle miniatuurbeeldjes in zinnen zijn verwijderd (intro en namen). |
+| “Afbeeldingen groot en random, loopt niet in één met de tekst” | Uitgelicht werk toont drie gelijke kaarten (4:5) met de tekst er direct onder. Het expertisebeeld is kleiner en hangt naast de lijst. Het afsluitende beeld staat naast de contacttekst. Op Expertise, Over FEMM en de dienstpagina's staan geen grote losse fotoblokken meer. |
+| “Recensies niet duidelijk dat dat recensies zijn” | Nieuwe sectie **Reviews: “Wat klanten over FEMM zeggen”**, met drie kaarten. Elke kaart toont het label “Review · type”, het citaat, de naam en de rol, plus de bron (femmagency.nl). |
+| “info@femm beneden random en groot” | Vervangen door een rustig contactblok: kop, knop “Plan een kennismaking”, telefoon en mail op normale grootte. De footer herhaalt de oproep niet meer. |
+| “Subpagina's mogen meer verschillen, nu foto en tekst” | Elke pagina heeft een eigen vorm (zie hieronder). |
+
+**Vorm per subpagina:**
+
+- **Werk**: een index met rijen (project, soort, rol van FEMM) en een meelopend voorbeeldbeeld op desktop.
+- **Expertise**: bovenaan vier instapmanieren (concept, volledige organisatie, tijdelijke ondersteuning, alleen marketing). Daarna een tabblad-keuze per soort event met één paneel: wat we regelen en welke communicatie erbij hoort.
+- **Over FEMM**: Mirjam, de werkwijze als tijdlijn met drie fasen, acht beloftes in een raster, het netwerk als tags en de namen en locaties als lijst.
+- **Dienstpagina**: een gesplitste opening, tekst links en beeld rechts.
+
+**Checks:**
+
+- `tsc`, `eslint` en `vite build` zijn groen.
+- 10 routes op 375, 390, 768, 1280 en 1440 px zonder overflow, consolefouten of kapotte beelden.
+- **32/32** functionele tests geslaagd, inclusief nieuwe checks: reviewkaarten met label en naam, geen beelden in zinnen, geen groot e-mailadres, Expertise-tabs met muis en pijltjestoetsen, en de galerij op dienstpagina's.
+
 ## 1. Gekozen richting
 
 Drie richtingen onderzocht:

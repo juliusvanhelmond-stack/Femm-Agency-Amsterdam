@@ -15,6 +15,7 @@ export default {
       },
       fontFamily: {
         display: ["var(--f-display)"],
+        ui: ["var(--f-ui)"],
         text: ["var(--f-text)"],
       },
     },

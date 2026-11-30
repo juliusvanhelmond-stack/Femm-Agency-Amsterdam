@@ -18,18 +18,25 @@ export default function ServicePage() {
 
   return (
     <article aria-labelledby="svc-title">
-      <header className="relative min-h-[88svh] overflow-hidden bg-midnight">
-        <Img id={s.detailImage} sizes="100vw" priority className="absolute inset-0" />
-        <div className="absolute inset-0 bg-midnight/55" />
-        <div className="wrap relative flex min-h-[88svh] flex-col justify-end pb-12 pt-32">
-          <Reveal>
-            <h1 id="svc-title" className="t-head max-w-[15ch] text-[clamp(48px,7.4vw,124px)]">{s.title}</h1>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="t-statement mt-6 max-w-[34ch]">{s.heading}</p>
-          </Reveal>
-          <p className="t-ui mt-8"><Link className="link-line" to="/expertise">← Alle expertise</Link></p>
-          <p className="t-small mt-4 text-ivory">{media[s.detailImage].relation} {media[s.detailImage].credit}.</p>
+      <header className="bg-midnight pb-[clamp(64px,8vw,120px)] pt-[clamp(48px,7vw,110px)] text-ivory">
+        <div className="wrap grid12 items-end gap-y-10">
+          <div className="col-span-12 md:col-span-6">
+            <p className="t-ui"><Link className="link-line text-lilac" to="/expertise">← Alle expertise</Link></p>
+            <p className="t-label mt-10 text-spot">Expertise · {s.kind}</p>
+            <Reveal>
+              <h1 id="svc-title" className="t-head mt-5 max-w-[14ch] text-[clamp(44px,5.6vw,92px)]">{s.title}</h1>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="t-statement mt-6 max-w-[34ch]">{s.heading}</p>
+            </Reveal>
+            <Link to="/contact#briefing" className="btn btn-spot mt-10">{s.cta} <span className="btn-arrow" aria-hidden>→</span></Link>
+          </div>
+          <figure className="col-span-12 md:col-span-5 md:col-start-8">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[14px]">
+              <Img id={s.detailImage} sizes="(min-width: 768px) 38vw, 100vw" priority className="absolute inset-0" />
+            </div>
+            <figcaption className="t-small mt-3 text-lilac">{media[s.detailImage].relation} {media[s.detailImage].credit}.</figcaption>
+          </figure>
         </div>
       </header>
 

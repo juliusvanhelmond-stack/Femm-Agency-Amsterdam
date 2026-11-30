@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Img } from "./Img";
@@ -15,7 +16,7 @@ export function ReviewSlider() {
     <section aria-labelledby="reviews-title" className="on-paper section">
       <div className="wrap grid12 gap-y-10">
         <div className="col-span-12 md:col-span-4">
-          <h2 id="reviews-title" className="font-display text-[clamp(26px,2.6vw,40px)] font-semibold leading-tight tracking-[-0.02em] [font-stretch:82%]">
+          <h2 id="reviews-title" className="font-display text-[clamp(26px,2.6vw,40px)] font-light leading-tight tracking-[-0.015em]">
             Wat anderen zeggen
           </h2>
           <p className="t-body mt-4 max-w-[34ch]">Opdrachtgevers, leveranciers en bruidsparen. Letterlijke fragmenten uit reviews op femmagency.nl.</p>
@@ -50,45 +51,27 @@ export function ReviewSlider() {
 /** A finished evening, the closing line, and the email as display type. */
 export function Finale() {
   return (
-    <>
-      <section aria-labelledby="finale-title" className="relative min-h-[100svh] overflow-hidden bg-midnight">
-        <Img id="keizersgracht-bridge" sizes="100vw" className="absolute inset-0" />
-        <div className="absolute inset-0 bg-midnight/45" />
-        <div className="wrap relative flex min-h-[100svh] flex-col justify-end pb-[10svh]">
-          <Reveal>
-            <h2 id="finale-title" lang="en" className="t-head md:max-w-[13ch]">
-              Let’s create something unforgettable.
-            </h2>
-          </Reveal>
-          <Reveal delay={0.12} className="mt-6 max-w-[40ch]">
-            <p className="t-statement">Vertel ons wat je wilt vieren, lanceren of samenbrengen. Wij denken vrijblijvend mee.</p>
-          </Reveal>
-          <p className="t-small mt-10 text-ivory">Foto: Keizersgracht bij avond, sfeerbeeld (CC BY-SA). Zie beeldverantwoording.</p>
-        </div>
-      </section>
-
-      <section aria-label="Contact" className="on-light relative flex min-h-[86svh] flex-col justify-between py-10">
-        <p className="wrap t-statement max-w-[28ch]">Een idee, een datum of alleen een gevoel? Schrijf het ons.</p>
-        <div className="wrap">
-          <a
-            href={`mailto:${site.email}`}
-            className="block w-fit font-display font-medium leading-[0.95] tracking-[-0.04em] transition-colors duration-300 [font-stretch:72%] hover:text-[#6b5fa0] focus-visible:text-[#6b5fa0]"
-            style={{ fontSize: "clamp(44px, 10.6vw, 190px)" }}
-          >
-            info@<wbr />femmagency.nl
-          </a>
-          <div className="t-ui mt-10 flex flex-col gap-3 md:flex-row md:justify-between">
-            <span>
-              <a className="link-under" href={site.phoneHref}>{site.phone}</a> · Amsterdam
-            </span>
-            <span className="flex gap-6">
-              {site.socials.slice(0, 2).map((s) => (
-                <a key={s.href} className="link-line" href={s.href} target="_blank" rel="noreferrer noopener">{s.label}</a>
-              ))}
-            </span>
+    <section aria-labelledby="finale-title" className="on-light section">
+      <div className="wrap grid12 items-center gap-y-12">
+        <Reveal className="col-span-12 md:col-span-6">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[14px]">
+            <Img id="keizersgracht-bridge" sizes="(min-width: 768px) 50vw, 100vw" className="absolute inset-0" />
           </div>
+          <p className="t-small mt-3 text-[#3a335a]">Keizersgracht bij avond. Sfeerbeeld, zie beeldverantwoording.</p>
+        </Reveal>
+        <div className="col-span-12 md:col-span-5 md:col-start-8">
+          <p className="t-label text-[#6b5fa0]">Contact</p>
+          <h2 id="finale-title" className="t-head mt-5">Een evenement op de planning?</h2>
+          <p className="t-statement mt-6">Vertel ons wat je wilt vieren, lanceren of samenbrengen. We denken vrijblijvend mee.</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link to="/contact" className="btn btn-ink">Plan een kennismaking <span className="btn-arrow" aria-hidden>→</span></Link>
+          </div>
+          <dl className="t-ui mt-10 grid grid-cols-2 gap-6">
+            <div><dt className="t-label text-[#6b5fa0]">Bel</dt><dd className="mt-2"><a className="link-under" href={site.phoneHref}>{site.phone}</a></dd></div>
+            <div><dt className="t-label text-[#6b5fa0]">Mail</dt><dd className="mt-2"><a className="link-under" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          </dl>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

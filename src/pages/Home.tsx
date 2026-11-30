@@ -1,7 +1,7 @@
 import { Hero } from "../components/Hero";
-import { AboutMirjam, ExpertiseList, Intro, NamesParagraph, ProcessStair, QuoteSpread, Spotlight } from "../components/HomeSections";
-import { CaseGallery, EditorialCases } from "../components/Work";
-import { Finale, ReviewSlider } from "../components/Finale";
+import { AboutMirjam, ExpertiseList, Intro, ProcessStair, Reviews, Spotlight } from "../components/HomeSections";
+import { EditorialCases } from "../components/Work";
+import { Finale } from "../components/Finale";
 import { usePageMeta } from "../lib/hooks";
 import { site } from "../content/site";
 
@@ -30,13 +30,10 @@ export default function Home() {
       <Intro />
       <Spotlight />
       <EditorialCases />
-      <CaseGallery title="Meer werk" />
       <ExpertiseList />
       <ProcessStair />
       <AboutMirjam />
-      <QuoteSpread />
-      <ReviewSlider />
-      <NamesParagraph />
+      <Reviews />
       <Finale />
     </>
   );

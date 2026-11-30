@@ -42,18 +42,25 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   ok((await p.locator('section[aria-label=Cases] li').count()) === 3, 'filter survives reload');
   await p.goto(base + '/', { waitUntil: 'networkidle' });
   ok(await p.evaluate(() => !document.querySelector('video').paused), 'desktop: showreel autoplays muted');
+  // Reviews are recognisable as reviews
+  const cards = p.locator('#reviews-title').locator('xpath=ancestor::section').locator('figure');
+  ok((await cards.count()) === 3, 'home shows 3 review cards');
+  ok((await cards.first().innerText()).toUpperCase().includes('REVIEW') && (await cards.first().locator('figcaption').innerText()).length > 3, 'each review card is labelled and attributed');
+  ok((await p.locator('.inline-frame').count()) === 0, 'no pictures inside sentences');
+  ok((await p.locator('main a[href^="mailto:"]').evaluateAll((as) => as.every((a) => parseFloat(getComputedStyle(a).fontSize) < 40))), 'email address is no longer set huge');
+  // Expertise tabs
+  await p.goto(base + '/expertise', { waitUntil: 'networkidle' });
+  await p.getByRole('tab', { name: 'Bruiloft' }).click();
+  ok((await p.getByRole('tabpanel').locator('h3').innerText()) === 'Bruiloften', 'expertise tab switches the panel');
+  await p.getByRole('tab', { name: 'Bruiloft' }).press('ArrowRight');
+  ok((await p.getByRole('tab', { name: 'Privé' }).getAttribute('aria-selected')) === 'true', 'expertise tabs work with arrow keys');
+  // Case gallery on a service page
+  await p.goto(base + '/expertise/bruiloften', { waitUntil: 'networkidle' });
   const row = p.locator('ul.snap-row');
   await row.scrollIntoViewIfNeeded();
   const x0 = await row.evaluate(e => e.scrollLeft);
   await p.getByRole('button', { name: 'Volgende cases' }).click(); await p.waitForTimeout(800);
-  const x1 = await row.evaluate(e => e.scrollLeft);
-  ok(x1 > x0, `gallery arrow scrolls (${x0} -> ${x1})`);
-  await row.focus(); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(800);
-  ok((await row.evaluate(e => e.scrollLeft)) > x1, 'gallery responds to ArrowRight');
-  const q0 = await p.locator('#reviews-title').locator('xpath=../..').locator('blockquote').innerText();
-  await p.getByRole('button', { name: 'Volgende review' }).click();
-  const q1 = await p.locator('#reviews-title').locator('xpath=../..').locator('blockquote').innerText();
-  ok(q0 !== q1, 'review slider advances');
+  ok((await row.evaluate(e => e.scrollLeft)) > x0, 'case gallery arrow scrolls');
   // Form
   await p.goto(base + '/contact', { waitUntil: 'networkidle' });
   await p.getByRole('button', { name: /Open als e-mail/ }).click();

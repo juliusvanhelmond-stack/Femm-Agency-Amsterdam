@@ -2,7 +2,6 @@ import { Link, useParams } from "react-router-dom";
 import { Img } from "../components/Img";
 import { Reveal } from "../components/Reveal";
 import { CaseCover } from "../components/Work";
-import { Rings } from "../components/Rings";
 import { cases, caseBySlug } from "../content/cases";
 import { media } from "../content/media";
 import { usePageMeta } from "../lib/hooks";
@@ -38,7 +37,7 @@ export default function CasePage() {
         ) : (
           <div className="mt-14 bg-night py-14 text-lilac">
             <div className="wrap flex flex-col gap-6 md:flex-row md:items-center md:gap-12">
-              <Rings className="w-32 shrink-0 md:w-44" />
+              <p className="t-label shrink-0 text-spot">{c.categoryLabel}</p>
               <p className="t-body max-w-[52ch] text-ivory">
                 Beelden van dit project volgen. Tot die tijd laten we het verhaal en de woorden van de opdrachtgever
                 spreken.
