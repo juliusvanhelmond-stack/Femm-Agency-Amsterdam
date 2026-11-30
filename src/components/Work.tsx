@@ -2,8 +2,6 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Img } from "./Img";
-import { Reveal } from "./Reveal";
-import { Rings } from "./Rings";
 import type { Case } from "../content/cases";
 import { cases } from "../content/cases";
 
@@ -12,82 +10,17 @@ export function CaseCover({ c, sizes, className = "", priority }: { c: Case; siz
   if (c.cover) {
     return <Img id={c.cover} sizes={sizes} priority={priority} className={`absolute inset-0 ${className}`} imgClassName="media-cover zoom-img" />;
   }
+  // No photo of this event yet: show it as the printed card it would have had, not as a stock picture.
   return (
-    <div className={`absolute inset-0 flex flex-col justify-between bg-night p-[8%] text-lilac ${className}`} aria-hidden>
-      <Rings className="zoom-img w-[34%] max-w-[160px]" />
-      <p className="font-display text-[clamp(20px,2vw,30px)] font-normal leading-[1.1] tracking-[-0.01em] text-ivory">
-        “{c.quote.text}”
-      </p>
-    </div>
-  );
-}
-
-function CaseMeta({ c }: { c: Case }) {
-  return (
-    <p className="t-small mt-2 text-lilac">
-      {c.categoryLabel} · Rol van FEMM: {c.role}
-      {c.venues.length ? ` · ${c.venues.join(" en ")}` : ""}
-    </p>
-  );
-}
-
-/** Three large editorial cases in alternating sizes. */
-export function EditorialCases() {
-  const [a, b, c] = cases;
-  return (
-    <section aria-labelledby="work-title" className="section bg-midnight">
-      <div className="wrap">
-        <Reveal>
-          <p className="t-caps mb-5 text-lilac">Selected work</p>
-          <h2 id="work-title" className="t-head max-w-[18ch]">Werk dat mensen <em>bijblijft.</em></h2>
-        </Reveal>
-        <Reveal delay={0.08} className="mt-6 max-w-[56ch]">
-          <p className="t-body">
-            Elke case hieronder komt uit een review op femmagency.nl. De foto’s tonen de locaties, niet de events zelf.
-          </p>
-        </Reveal>
-
-        <div className="grid12 mt-16 gap-y-16 md:mt-24">
-          <Reveal className="col-span-12 md:col-span-8">
-            <Link to={`/werk/${a.slug}`} className="zoom-host group block">
-              <div className="relative aspect-[16/10] overflow-hidden bg-night">
-                <CaseCover c={a} sizes="(min-width: 768px) 66vw, 100vw" />
-              </div>
-              <h3 className="mt-5 font-display text-[clamp(26px,2.6vw,40px)] font-normal leading-tight tracking-[-0.01em]">
-                <span className="link-line">{a.client}: {a.title}</span>
-              </h3>
-              <CaseMeta c={a} />
-              <p className="t-body mt-3 max-w-[52ch]">{a.lead}</p>
-            </Link>
-          </Reveal>
-
-          <Reveal delay={0.1} className="col-span-12 md:col-span-4 md:mt-[22vw]">
-            <Link to={`/werk/${b.slug}`} className="zoom-host group block">
-              <div className="relative aspect-[4/5] overflow-hidden bg-night">
-                <CaseCover c={b} sizes="(min-width: 768px) 33vw, 100vw" />
-              </div>
-              <h3 className="mt-5 font-display text-[clamp(26px,2.2vw,34px)] font-normal leading-tight tracking-[-0.01em]">
-                <span className="link-line">{b.title}</span>
-              </h3>
-              <CaseMeta c={b} />
-            </Link>
-          </Reveal>
-
-          <Reveal className="col-span-12 md:col-span-6 md:col-start-4">
-            <Link to={`/werk/${c.slug}`} className="zoom-host group block">
-              <div className="relative aspect-[3/2] overflow-hidden bg-night">
-                <CaseCover c={c} sizes="(min-width: 768px) 50vw, 100vw" />
-              </div>
-              <h3 className="mt-5 font-display text-[clamp(26px,2.2vw,34px)] font-normal leading-tight tracking-[-0.01em]">
-                <span className="link-line">{c.client}: {c.title}</span>
-              </h3>
-              <CaseMeta c={c} />
-              <p className="t-body mt-3 max-w-[52ch]">{c.lead}</p>
-            </Link>
-          </Reveal>
-        </div>
+    <div className={`absolute inset-0 grid place-items-center bg-night ${className}`} aria-hidden>
+      <div className="zoom-img relative w-[78%] rotate-[-2deg] bg-[#fbfaf7] px-[8%] py-[10%] text-ink shadow-[0_24px_50px_-24px_rgb(0_0_0/0.8)]">
+        <span className="absolute -top-[10px] left-1/2 block h-[22px] w-[86px] -translate-x-1/2 rotate-3 bg-[rgb(var(--rgb-lilac)/0.6)]" />
+        <p className="t-caps text-violet">{c.categoryLabel}</p>
+        <p className="t-ornament mt-4 text-[clamp(18px,1.7vw,26px)] leading-tight">{c.title}</p>
+        <p className="t-grace mt-5 text-[clamp(16px,1.35vw,21px)] leading-snug">“{c.quote.text}”</p>
+        <p className="t-small mt-4 text-[#4a4366]">{c.quote.by}</p>
       </div>
-    </section>
+    </div>
   );
 }
 

@@ -59,7 +59,7 @@ export default function ServicePage() {
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Img id={s.image} sizes="(min-width: 768px) 40vw, 100vw" className="absolute inset-0" />
               </div>
-              <figcaption className="t-small mt-3">Sfeerbeeld, geen FEMM-project. {media[s.image].credit}.</figcaption>
+              <figcaption className="t-small mt-3">Inspiratiebeeld. {media[s.image].credit}.</figcaption>
             </figure>
           </div>
           <ul className="col-span-12 md:col-span-3 md:col-start-7">

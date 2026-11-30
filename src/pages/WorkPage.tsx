@@ -2,7 +2,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { PageHead } from "../components/PageHead";
 import { Reveal } from "../components/Reveal";
 import { CaseCover } from "../components/Work";
-import { NamesParagraph } from "../components/HomeSections";
+import { DeurenOpen } from "../components/day/Evening";
 import { caseCategories, cases, type CaseCategory } from "../content/cases";
 import { usePageMeta } from "../lib/hooks";
 
@@ -59,7 +59,7 @@ export default function WorkPage() {
           case met een bevestigde rol van FEMM gevonden.
         </p>
       </section>
-      <NamesParagraph />
+      <DeurenOpen standalone />
     </>
   );
 }

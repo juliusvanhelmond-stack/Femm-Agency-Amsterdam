@@ -12,6 +12,7 @@ export default {
         paper: "rgb(var(--rgb-paper) / <alpha-value>)",
         spot: "rgb(var(--rgb-spot) / <alpha-value>)",
         mauve: "rgb(var(--rgb-mauve) / <alpha-value>)",
+        violet: "rgb(141 109 196 / <alpha-value>)",
         ink: "rgb(var(--rgb-midnight) / <alpha-value>)",
       },
       fontFamily: {

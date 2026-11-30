@@ -1,4 +1,5 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { site } from "../content/site";
 
 const types = ["Publieksevenement", "Bedrijfsevenement", "Bruiloft", "Privé-evenement", "Marketing en communicatie"];
@@ -16,10 +17,24 @@ function formatDate(v: string) {
  * The live thing: an event briefing that writes the first page of your draaiboek (run sheet) as you fill it in.
  * Nothing is sent from this site. "Open in je e-mail" builds a mailto: with the briefing; the visitor sends it.
  */
-export function Briefing({ compact = false }: { compact?: boolean }) {
+const fromBoard: Record<string, string> = {
+  Bruiloft: "Bruiloft",
+  Zakelijk: "Bedrijfsevenement",
+  Publiek: "Publieksevenement",
+  Privé: "Privé-evenement",
+  Marketing: "Marketing en communicatie",
+};
+
+export function Briefing({ compact = false, title }: { compact?: boolean; title?: string }) {
+  const [params] = useSearchParams();
   const uid = useId();
   const form = useRef<HTMLFormElement>(null);
   const [type, setType] = useState("");
+  // A choice made on the moodboard ("Dit wil ik") arrives as ?type=…
+  const preset = params.get("type");
+  useEffect(() => {
+    if (preset && fromBoard[preset]) setType(fromBoard[preset]);
+  }, [preset]);
   const [date, setDate] = useState("");
   const [scale, setScale] = useState("");
   const [name, setName] = useState("");
@@ -74,11 +89,17 @@ export function Briefing({ compact = false }: { compact?: boolean }) {
     ) : null;
 
   return (
-    <div id="briefing" className={`on-light ${compact ? "" : "section"} scroll-mt-24`}>
+    <div id="briefing" className={`on-light ${compact ? "pb-[var(--section)] pt-16" : "section"} scroll-mt-24`}>
       <div className="wrap grid12 gap-y-14">
         <div className="col-span-12 lg:col-span-7">
-          <p className="t-caps mb-5">Let’s meet</p>
-          <h2 className="t-head max-w-[14ch]">Begin je <em>draaiboek.</em></h2>
+          {title ? (
+            <h3 className="t-head max-w-[14ch] text-[clamp(30px,3.4vw,52px)]">{title}</h3>
+          ) : (
+            <>
+              <p className="t-caps mb-5">Let’s meet</p>
+              <h2 className="t-head max-w-[14ch]">Begin je <em>draaiboek.</em></h2>
+            </>
+          )}
           <p className="t-body mt-5 max-w-[52ch]">
             Vul in wat je al weet. Rechts zie je de eerste pagina van je draaiboek ontstaan. Een budget hoeft nog niet:
             dat bespreken we in de kennismaking.

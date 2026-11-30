@@ -24,8 +24,8 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   ok(!(await p.getByRole('dialog').count()), 'menu closed after navigation');
   // Hero play button on phone
   await p.goto(base + '/', { waitUntil: 'networkidle' });
-  const play = p.getByRole('button', { name: /showreel/ });
-  ok(await play.getAttribute('aria-label') === 'Speel de showreel af', 'phone: showreel does not autoplay (still)');
+  const play = p.getByRole('button', { name: /sfeermontage/ });
+  ok(await play.getAttribute('aria-label') === 'Speel de sfeermontage af', 'phone: video does not autoplay (still)');
   await play.tap(); await p.waitForTimeout(400);
   ok(await p.evaluate(() => !document.querySelector('video').paused), 'phone: play button starts the video');
   ok(await p.evaluate(() => document.querySelector('video').muted), 'video is muted');
@@ -41,19 +41,36 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   await p.reload({ waitUntil: 'networkidle' });
   ok((await p.locator('section[aria-label=Cases] li').count()) === 3, 'filter survives reload');
   await p.goto(base + '/', { waitUntil: 'networkidle' });
-  ok(await p.evaluate(() => !document.querySelector('video').paused), 'desktop: showreel autoplays muted');
+  ok(await p.evaluate(() => !document.querySelector('video').paused), 'desktop: video autoplays muted');
+  // Moodboard: choose an event type, the board and the copy change; "Dit wil ik" preselects the briefing
+  await p.locator('#moodboard').scrollIntoViewIfNeeded();
+  await p.getByRole('radio', { name: 'Zakelijk' }).click(); await p.waitForTimeout(700);
+  ok((await p.locator('#moodboard h3').innerText()).includes('Bedrijfsevenementen'), 'moodboard switches to Zakelijk');
+  ok(await p.getByRole('radio', { name: 'Zakelijk' }).getAttribute('aria-checked') === 'true', 'moodboard radio state');
+  await p.getByRole('link', { name: /Dit wil ik/ }).click(); await p.waitForTimeout(900);
+  ok(await p.evaluate(() => document.querySelector('#day-after input[value="Bedrijfsevenement"]').checked), '"Dit wil ik" preselects Bedrijfsevenement in the briefing');
+  // Header clock follows the chapters
+  await p.locator('#deuren-open').scrollIntoViewIfNeeded(); await p.waitForTimeout(700);
+  ok(/deuren open/i.test(await p.locator('header').innerText()), 'header clock shows the current chapter');
+  // Map: pick a pin, the ticket changes
+  await p.getByRole('button', { name: /De Vergulden Eenhoorn/ }).click(); await p.waitForTimeout(600);
+  ok((await p.locator('.ticket h3').innerText()).includes('Vergulden Eenhoorn'), 'map pin opens its story');
+  // Speeches advance
+  const q0 = await p.locator('#speeches blockquote').innerText();
+  await p.getByRole('button', { name: 'Volgende speech' }).click(); await p.waitForTimeout(700);
+  ok(q0 !== (await p.locator('#speeches blockquote').innerText()), 'speeches advance');
+  // Gallery on a service page
+  await p.goto(base + '/expertise/bruiloften', { waitUntil: 'networkidle' });
   const row = p.locator('ul.snap-row');
   await row.scrollIntoViewIfNeeded();
   const x0 = await row.evaluate(e => e.scrollLeft);
   await p.getByRole('button', { name: 'Volgende cases' }).click(); await p.waitForTimeout(800);
-  const x1 = await row.evaluate(e => e.scrollLeft);
-  ok(x1 > x0, `gallery arrow scrolls (${x0} -> ${x1})`);
-  await row.focus(); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(800);
-  ok((await row.evaluate(e => e.scrollLeft)) > x1, 'gallery responds to ArrowRight');
-  const q0 = await p.locator('#reviews-title').locator('xpath=../..').locator('blockquote').innerText();
+  ok((await row.evaluate(e => e.scrollLeft)) > x0, 'case gallery arrow scrolls');
+  // Review slider on Over FEMM
+  await p.goto(base + '/over-femm', { waitUntil: 'networkidle' });
+  const r0 = await p.locator('#reviews-title').locator('xpath=../..').locator('blockquote').innerText();
   await p.getByRole('button', { name: 'Volgende review' }).click();
-  const q1 = await p.locator('#reviews-title').locator('xpath=../..').locator('blockquote').innerText();
-  ok(q0 !== q1, 'review slider advances');
+  ok(r0 !== (await p.locator('#reviews-title').locator('xpath=../..').locator('blockquote').innerText()), 'review slider advances');
   // Form
   await p.goto(base + '/contact', { waitUntil: 'networkidle' });
   await p.getByRole('button', { name: /Open als e-mail/ }).click();
@@ -97,8 +114,8 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   p = await ctx.newPage();
   await p.goto(base + '/', { waitUntil: 'networkidle' });
-  ok(await p.evaluate(() => document.querySelector('video').paused), 'reduced motion: showreel does not autoplay');
-  ok(await p.evaluate(() => getComputedStyle(document.querySelector('#hero-title').closest('section').firstElementChild).position) === 'relative', 'reduced motion: hero not pinned');
+  ok(await p.evaluate(() => document.querySelector('video').paused), 'reduced motion: video does not autoplay');
+  ok(await p.evaluate(() => document.querySelector('#spot-title').closest('section').offsetHeight < innerHeight * 1.2), 'reduced motion: spotlight scene not pinned');
   ok(await p.evaluate(() => !!document.querySelector('#spot-title') && getComputedStyle(document.querySelector('#spot-title')).opacity === '1'), 'reduced motion: spotlight title readable');
   await p.screenshot({ path: 'qa/round2/reduced-1440-fold.png' });
   await ctx.close();

@@ -270,6 +270,40 @@ Alle tests zijn echt uitgevoerd, lokaal tegen `vite preview` met Playwright/Chro
 - 10 routes × 375/768/1280/1440 zonder overflow, consolefouten of kapotte beelden. Een overflow op 768 px door de bredere Raleway is gevonden en opgelost.
 - 28/28 functionele tests geslaagd.
 
+## 11. Ronde 3: één doorlopende dag (op verzoek: minder “AI”, logischer, persoonlijker)
+
+**Diagnose van de vorige versie.** De homepage was een stapel losse blokken zonder verhaal:
+
+- cases stonden er twee keer (redactioneel en in de galerij), citaten drie keer en contact twee keer;
+- overal stonden disclaimers;
+- generieke slogans;
+- een donkere filmhero;
+- miniatuurtjes in de tekst die als emoji lazen;
+- halflege logotegels.
+
+**Nieuw concept: de homepage is één evenementendag, verteld als FEMM's eigen draaiboek.** De volgorde volgt de echte werkwijze (Inspiratie, Creatie, Organisatie, tot “the day after”). De achtergrond loopt van ochtendlicht naar nacht en weer naar de ochtend erna. De klok in de header loopt per hoofdstuk mee.
+
+| Tijd | Hoofdstuk | Inhoud |
+| --- | --- | --- |
+| 10:00 | Het idee | Moodboard-collage van polaroids met tape, één daarvan beweegt. Briefje “Geen idee is te gek!” (tekst van femmagency.nl). |
+| 11:00 | Kennismaking | Het eerste gesprek (Inspiratie). Mirjam als crew-badge aan een keycord in plaats van een nepportret. Drie typeringen uit echte reviews, met naam. |
+| 14:00 | Het moodboard | Interactief (Creatie): kies het soort event en het bord pint zich opnieuw. “Dit wil ik” zet dat type alvast in de briefing. |
+| 17:00 | Opbouw | “Hebben we een deal? Dan mag jij loslaten.” (FEMM's eigen woorden). Een draaiboek-checklist die zich afvinkt, daarna gaat het licht aan (de backstage → spotlight-scène). |
+| 20:00 | Deuren open | Getekende kaart van Amsterdam (illustratief, niet op schaal) met de vijf locaties uit de reviews. Een pin opent het verhaal als ticket. |
+| 23:00 | Speeches | De reviews, één voor één. |
+| 01:00 | De gastenlijst | De samenwerkingen als bedrukte gastenlijst, met de zes beschikbare logo's. |
+| De dag erna | Jouw idee | De briefing met live draaiboek. |
+
+**Beeld.** Stockbeeld is nu eerlijk ingebed: het hangt als *inspiratie* op het moodboard, zoals in FEMM's eigen Creatie-fase. Er is één duidelijke regel “Inspiratiebeelden, geen FEMM-projecten” in plaats van een disclaimer onder elk beeld. Cases zonder foto tonen geen lege vlakken met ringen meer, maar een papieren kaartje met titel en citaat.
+
+**Opgeruimd.**
+
+- Oude filmhero, intro-statement, dubbele werkgalerij, dienstenlijst, quote-band, e-mailsectie en de dubbele “Klaar voor iets onvergetelijks?”-CTA in de footer.
+- Over FEMM gebruikt nu de crew-badge en heeft de werkwijze nog maar één keer.
+- Werk toont de kaart onderaan.
+
+**Tests na ronde 3.** Build en ESLint geslaagd. 10 routes × 4 breedtes zonder overflow, consolefouten of kapotte beelden. **33/33** functionele tests geslaagd: moodboard-keuze, voorselectie in de briefing, klok in de header, kaartpin, speeches, galerij, reviews, formulier, menu en reduced motion.
+
 ## Starten
 
 ```bash

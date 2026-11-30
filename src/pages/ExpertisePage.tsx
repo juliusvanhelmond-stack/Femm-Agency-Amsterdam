@@ -31,7 +31,7 @@ export default function ExpertisePage() {
                 <div className="relative aspect-[4/5] overflow-hidden md:aspect-[5/6]">
                   <Img id={s.image} sizes="(min-width: 768px) 48vw, 100vw" className="absolute inset-0" />
                 </div>
-                <p className={`t-small mt-3 ${light ? "text-[#3a335a]" : "text-lilac"}`}>Sfeerbeeld, geen FEMM-project.</p>
+                <p className={`t-small mt-3 ${light ? "text-[#3a335a]" : "text-lilac"}`}>Inspiratiebeeld</p>
               </Reveal>
               <div className={`col-span-12 md:col-span-5 ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-8"}`}>
                 <Reveal>
