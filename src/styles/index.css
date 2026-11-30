@@ -104,7 +104,7 @@ button, a, summary, label { touch-action: manipulation; }
 }
 .t-head {
   font-family: var(--f-display);
-  font-weight: 300;
+  font-weight: 500;
   font-size: var(--t-head);
   line-height: 1.04;
   letter-spacing: -0.015em;
@@ -288,7 +288,6 @@ button, a, summary, label { touch-action: manipulation; }
 }
 .btn svg { flex-shrink: 0; width: 20px; height: 20px; }
 h1, h2, h3 { overflow-wrap: break-word; hyphens: manual; }
-@media (max-width: 767px) { h1, h2, h3 { hyphens: auto; } }
 
 /* ───────────────────────── The day: paper, prints, map ───────────────────────── */
 .polaroid { box-shadow: 0 1px 2px rgb(10 0 38 / 0.12), 0 22px 44px -22px rgb(10 0 38 / 0.55); }
@@ -317,3 +316,34 @@ h1, h2, h3 { overflow-wrap: break-word; hyphens: manual; }
   .map-pin { font-size: 30px; }
   .map-water { font-size: 38px; }
 }
+
+/* ───────────────────────── Alles komt samen: the perspective switch ───────────────────────── */
+.persp-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  min-height: 48px; padding: 0 22px 0 16px; border-radius: 35px; border: 0; cursor: pointer;
+  font-family: var(--f-display); font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+  background: rgb(var(--rgb-ivory) / 0.1); color: var(--c-ivory);
+  box-shadow: inset 0 0 0 1.5px rgb(var(--rgb-ivory) / 0.55);
+  transition: background-color 240ms, color 240ms, box-shadow 240ms;
+}
+.persp-btn:hover { background: var(--c-ivory); color: var(--c-midnight); }
+.persp-btn[aria-pressed="true"] { background: var(--c-spot); color: var(--c-midnight); box-shadow: none; }
+.persp-btn-light { background: transparent; color: var(--c-midnight); box-shadow: inset 0 0 0 1.5px var(--c-midnight); }
+.persp-btn-light:hover { background: var(--c-midnight); color: var(--c-ivory); }
+.persp-dot { width: 10px; height: 10px; border-radius: 99px; background: currentColor; opacity: 0.5; transition: transform 240ms; }
+.persp-dot[data-on="true"] { opacity: 1; transform: scale(1.2); }
+.persp-btn:focus-visible { outline: 3px solid var(--c-spot); outline-offset: 3px; }
+.persp-btn-light:focus-visible { outline-color: var(--c-midnight); }
+
+/* desktop: the curtain opens from the middle; phones: a short cross-fade; reduced motion: instant */
+.curtain { clip-path: inset(0 50% 0 50%); visibility: hidden; transition: clip-path 900ms cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 900ms; }
+.curtain[data-open="true"] { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path 900ms cubic-bezier(0.65, 0, 0.35, 1), visibility 0s; }
+@media (max-width: 767px) {
+  .curtain, .curtain[data-open="true"] { clip-path: none; transition: opacity 280ms ease, visibility 0s linear 280ms; }
+  .curtain { opacity: 0; }
+  .curtain[data-open="true"] { opacity: 1; transition: opacity 280ms ease, visibility 0s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .curtain, .curtain[data-open="true"] { transition: none !important; }
+}
+.persp-btn.md\:bg-midnight\/85[aria-pressed="true"] { background: var(--c-spot); }

@@ -5,54 +5,74 @@ import { Reveal } from "../components/Reveal";
 import { services } from "../content/services";
 import { usePageMeta } from "../lib/hooks";
 
+/** The three ways FEMM can step in, as offered on femmagency.nl ("Conceptontwikkeling, volledige organisatie, tijdelijke ondersteuning of uitsluitend de Marketing"). */
+const modes = [
+  { t: "Concept", d: "Een creatief concept op maat, met moodboard, plan en offerte." },
+  { t: "Volledige productie", d: "Van eerste idee tot afronding: regie, leveranciers, uitvoering en nazorg, tot de dag erna." },
+  { t: "Tijdelijke ondersteuning", d: "Extra handen in de voorbereiding of de productie van jouw evenement, precies waar het nodig is." },
+];
+
 export default function ExpertisePage() {
-  usePageMeta("Expertise", "Publieksevenementen, bedrijfsevenementen, bruiloften, privé-evenementen en marketing en communicatie: de vijf werelden van FEMM Agency in Amsterdam.");
+  usePageMeta(
+    "Expertise",
+    "Publieksevenementen, bedrijfsevenementen, bruiloften en privé-evenementen, met eventmarketing van uitnodiging tot campagne. Concept, volledige productie of tijdelijke ondersteuning.",
+  );
+  const worlds = services.filter((s) => s.slug !== "marketing");
+  const marketing = services.find((s) => s.slug === "marketing")!;
   return (
     <>
-      <PageHead
-        title={<>Vijf werelden, <em>één bureau.</em></>}
-        lede="Concept, volledige organisatie, tijdelijke ondersteuning of alleen de marketing. Hoe kunnen we jou ontzorgen?"
-      >
-        <nav aria-label="Diensten op deze pagina" className="mt-12">
-          <ul className="flex flex-wrap gap-2">
-            {services.map((s) => (
-              <li key={s.slug}><a href={`#${s.slug}`} className="btn btn-quiet">{s.kind}</a></li>
+      <PageHead title="Expertise" lede="Intiem of grootschalig, zakelijk of persoonlijk. FEMM stapt in waar jij het nodig hebt." />
+
+      <section aria-labelledby="modes-t" className="on-paper section">
+        <div className="wrap">
+          <h2 id="modes-t" className="font-display text-[clamp(32px,3.6vw,56px)] font-medium leading-[1.04] tracking-[-0.02em]">Zo stapt FEMM in</h2>
+          <ul className="grid12 mt-12 gap-y-10">
+            {modes.map((m, i) => (
+              <Reveal as="li" key={m.t} delay={i * 0.06} className="col-span-12 md:col-span-4">
+                <p className="font-display text-[clamp(24px,2.2vw,34px)] font-medium">{m.t}</p>
+                <p className="t-body mt-3 max-w-[38ch]">{m.d}</p>
+              </Reveal>
             ))}
           </ul>
-        </nav>
-      </PageHead>
+        </div>
+      </section>
 
-      {services.map((s, i) => {
-        const light = i % 2 === 0;
-        return (
-          <section key={s.slug} id={s.slug} aria-labelledby={`${s.slug}-t`} className={`${light ? "on-light" : "bg-midnight"} section scroll-mt-20`}>
-            <div className="wrap grid12 items-end gap-y-10">
-              <Reveal className={`col-span-12 md:col-span-6 ${i % 2 ? "md:order-2 md:col-start-7" : ""}`}>
-                <div className="relative aspect-[4/5] overflow-hidden md:aspect-[5/6]">
-                  <Img id={s.image} sizes="(min-width: 768px) 48vw, 100vw" className="absolute inset-0" />
-                </div>
-                <p className={`t-small mt-3 ${light ? "text-[#3a335a]" : "text-lilac"}`}>Inspiratiebeeld</p>
-              </Reveal>
-              <div className={`col-span-12 md:col-span-5 ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-8"}`}>
-                <Reveal>
-                  <p className="t-ui">{s.kind} · {s.examples}</p>
-                  <h2 id={`${s.slug}-t`} className="t-head mt-4 text-[clamp(38px,4.4vw,72px)]">{s.title}</h2>
-                </Reveal>
-                <Reveal delay={0.08}>
-                  <p className="t-statement mt-6">{s.promise}</p>
-                  <p className="t-body mt-4">{s.summary}</p>
-                </Reveal>
-                <Reveal delay={0.16} className="mt-8 flex flex-wrap gap-3">
-                  <Link to={`/expertise/${s.slug}`} className={`btn ${light ? "btn-ink" : "btn-spot"}`}>
-                    Over {s.title.toLowerCase()} <span className="btn-arrow" aria-hidden>→</span>
-                  </Link>
-                  <Link to="/contact#briefing" className={`t-ui self-center ${light ? "" : "text-ivory"} link-under`}>{s.cta}</Link>
-                </Reveal>
+      {worlds.map((s, i) => (
+        <section key={s.slug} id={s.slug} aria-labelledby={`${s.slug}-t`} className={`${i % 2 ? "on-light" : "bg-midnight text-ivory"} section scroll-mt-20`}>
+          <div className="wrap grid12 items-center gap-y-10">
+            <Reveal className={`col-span-12 md:col-span-6 ${i % 2 ? "md:order-2 md:col-start-7" : ""}`}>
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <Img id={s.image} sizes="(min-width: 768px) 48vw, 100vw" className="absolute inset-0" />
+              </div>
+              <p className={`t-small mt-3 ${i % 2 ? "text-[#3a335a]" : "text-lilac"}`}>Sfeerbeeld, geen FEMM-project.</p>
+            </Reveal>
+            <div className={`col-span-12 md:col-span-5 ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-8"}`}>
+              <p className="t-caps">{s.examples}</p>
+              <h2 id={`${s.slug}-t`} className="mt-4 font-display text-[clamp(34px,3.8vw,60px)] font-medium leading-[1.04] tracking-[-0.03em]">{s.title.replace("evenementen", "\u00ADevenementen")}</h2>
+              <p className="t-statement mt-6">{s.promise}</p>
+              <p className="t-body mt-4">{s.summary}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to={`/expertise/${s.slug}`} className={`btn ${i % 2 ? "btn-ink" : "btn-spot"}`}>Meer over {s.title.toLowerCase()} <span className="btn-arrow" aria-hidden>→</span></Link>
               </div>
             </div>
-          </section>
-        );
-      })}
+          </div>
+        </section>
+      ))}
+
+      <section id="marketing" aria-labelledby="marketing-t" className="section scroll-mt-20 bg-mauve text-midnight">
+        <div className="wrap grid12 gap-y-10">
+          <div className="col-span-12 md:col-span-6">
+            <p className="t-caps">Loopt mee met elk event, ook los inzetbaar</p>
+            <h2 id="marketing-t" className="mt-4 font-display text-[clamp(36px,4.4vw,68px)] font-medium leading-[1.02] tracking-[-0.03em]">Eventmarketing</h2>
+            <p className="t-statement mt-6">{marketing.heading}</p>
+          </div>
+          <div className="col-span-12 md:col-span-5 md:col-start-8">
+            <p className="t-body">{marketing.body[0]}</p>
+            <p className="t-body mt-4">Van uitnodiging of campagne tot live communicatie en de content erna. Als onderdeel van de organisatie, of als losse opdracht.</p>
+            <Link to="/expertise/marketing" className="btn btn-ink mt-8">Meer over eventmarketing <span className="btn-arrow" aria-hidden>→</span></Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

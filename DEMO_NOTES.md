@@ -4,6 +4,83 @@ Onafhankelijke redesign-demo door JUNE Studio voor FEMM Agency (creatief full-se
 Niet de officiële website, niet gepubliceerd op femmagency.nl, `noindex` op elke pagina (meta, `robots.txt`, `X-Robots-Tag` in `vercel.json`).
 Geen tracking, geen analytics, geen cookies, geen backend. Opgesteld op 27 november 2026.
 
+## 0. Huidige versie: rebuild “Alles komt samen” (30 november 2026)
+
+Gebouwd volgens de briefing *FEMM Agency: Alles komt samen*. De secties 1 tot en met 11 hieronder beschrijven eerdere rondes en zijn historie; waar ze botsen met deze sectie geldt deze sectie.
+
+**Belofte:** *Alles komt samen. Jij bent erbij. FEMM houdt de regie.*
+
+**Eén gebaar door de hele site.** Op elke scène staat dezelfde knop: **Kijk achter de schermen** of **Terug naar het moment**.
+
+- **Gedeelde stand.** Eén keuze geldt voor alle scènes en pagina's (`src/lib/perspective.tsx`). Iedereen begint bij het moment.
+- **Hetzelfde kader.** Beide standen gebruiken hetzelfde kader met vaste beeldverhouding (`src/components/Scene.tsx`). Kop, kader en scrollpositie blijven staan. Beide teksten staan in dezelfde gridcel, zodat de onderschrift-hoogte niet verspringt.
+- **Overgang per apparaat.** Op desktop opent de regielaag als een gordijn vanuit het midden: één `clip-path`-overgang van 900 ms. Op mobiel staat de knop boven een stil beeld en is er een korte crossfade van 280 ms. Bij verminderde beweging wisselen de standen direct.
+- **Toegankelijkheid.** Een echte `<button>` met `aria-pressed`, `aria-controls` en zichtbare focus. Werkt met Enter, Spatie en touch.
+- **Regietekst** is gewone HTML met `aria-live`.
+- **Zonder JavaScript** toont een `<noscript>`-basis in `index.html` de kerninhoud en het contact.
+
+**Homepage: vijf scènes, één spanningsboog.**
+
+| Scène | Moment | Achter de schermen |
+| --- | --- | --- |
+| **Binnenkomen**: “Alles komt samen.” met Bekijk het werk, Vertel je idee en direct telefoon en mail | Groot eventbeeld (gelicentieerd sfeerbeeld, gelabeld, buiten de case) | Tafeldetail; “Een ruimte vol gasten begint met keuzes over ontvangst, routing en timing.” |
+| **De productie wordt zichtbaar**: “Twee locaties. Eén bruiloft.” | Locatiefoto Olofs Kapel | “Van kapel naar museum”: Olofs Kapel en Het Scheepvaartmuseum naast elkaar, met de bevestigde complexiteit. Er wordt geen route, timing of interventie geclaimd. |
+| **Andere ruimte, zelfde handschrift**: “Tien jaar Miss Elegance.” (harde cut naar licht) | Typografische scène met bevestigde feiten | Typografische scène “Meedenken. Creatieve invulling. Korte lijnen.” (als parafrase gelabeld) |
+| **De mens achter de regie**: “Dit is Mirjam.” | Vak voor het portret (**ontbreekt**, zichtbaar gelabeld) | Concept · Volledige productie · Tijdelijke ondersteuning |
+| **Het volgende moment**: “Wat wil jij dat je gasten bijblijft?” | Het kader uit de opening met de eerste zin van de bezoeker live erin | Wat er daarna gebeurt: kennismaking, concept, regie |
+
+- **Testimonials** staan bij hun case, letterlijk en met naam.
+- **Uit de hoofdroute verwijderd:** de fictieve klok, de kaart, de logomuur en gastenlijst, de moodboard-wizard, de reviewcarrousel en de polaroids. De partnerlogo's zijn helemaal niet meer zichtbaar: de rol per naam is niet bevestigd en de briefing vraagt om rollen te controleren. De bestanden staan nog in `public/logos/`.
+
+**Routes**
+
+- **Werk.** Overzicht met filter, plus cases volgens **De vraag → Wat FEMM deed → Wat de opdrachtgever teruggeeft**. Alleen onderbouwde onderdelen staan erin; omvang en locatie verschijnen alleen als ze bevestigd zijn. Hetzelfde schakelgebaar staat op de cover.
+- **Expertise.**
+  - Bovenaan staan de drie manieren van instappen: concept, volledige productie, tijdelijke ondersteuning.
+  - Daarna de vier werelden: publiek, zakelijk, bruiloften, privé.
+  - Eventmarketing staat erbij als expertise die meeloopt van uitnodiging tot campagne en ook los inzetbaar is.
+- **Over FEMM.** Mirjam, de werkwijze (Inspiratie, Creatie, Organisatie) en het netwerk.
+- **Contact.**
+  - Velden: eventtype, naam en e-mail verplicht; datum en aantal gasten optioneel; de zin van de homepage komt mee via `?idee=`.
+  - De actie heet **Open als e-mail**: er is geen backend en er wordt niets verzonden. De status zegt dat ook letterlijk.
+  - Mailen en bellen kan ook direct.
+
+**Art direction**
+
+- **Kleur.** Opening in inktblauw #0A0026, tekst gebroken wit en één warm lichtaccent (#F2C46D) voor acties en regie.
+- **Typografie.** Koppen in Raleway 500, de display-sans van FEMM zelf. Tekst in Newsreader.
+- **Beeld.** Alleen de hero-afbeelding laadt met hoge prioriteit. Alle kaders hebben vaste verhoudingen tegen verspringen.
+
+**Checks (uitgevoerd)**
+
+- `tsc`, `eslint` en `vite build` zijn groen.
+- **Screenshots** (`qa/shoot.cjs`): 10 routes op 375, 390, 768, 1280 en 1440 px zonder overflow, consolefouten of kapotte beelden.
+- **Functioneel** (`qa/interact.cjs`): **28/28 geslaagd**:
+  - het eerste scherm toont wie FEMM is, wat ze doet en hoe je contact opneemt;
+  - knop op elke scène, start bij het moment;
+  - toetsenbord (Enter en Spatie), `aria-pressed` en gedeelde stand;
+  - scrollpositie, kader en paginahoogte stabiel bij wisselen;
+  - de zin gaat naar contact en verschijnt daar;
+  - formulier: drie verplichte velden, focus naar de eerste fout, eerlijke status;
+  - werkfilter, casestructuur en terugnavigatie;
+  - 17 interne links;
+  - een geblokkeerde hero-afbeelding geeft CLS 0,001 en de tekst blijft leesbaar;
+  - één afbeelding met hoge prioriteit;
+  - telefoon: knop boven het stille beeld, tap, menu en Escape;
+  - verminderde beweging: 0s overgang.
+
+**Ontbrekende assets per scène** (eigen materiaal van FEMM, met toestemming):
+
+| Scène | Gewenst onderwerp | Formaat |
+| --- | --- | --- |
+| Binnenkomen, moment | Eigen eventfoto: gasten op het moment dat de ruimte tot leven komt | Liggend 16:9, min. 2400 px breed |
+| Binnenkomen, regie | Zelfde standpunt of verwant detail tijdens de opbouw (ontvangst, tafelschikking) | Zelfde uitsnede als het moment |
+| Bruiloft Janneke & Boudewijn | Ceremonie in Olofs Kapel en avond in Het Scheepvaartmuseum, plus een productiedetail. Toestemming van het bruidspaar nodig | 21:9 of 16:9, min. 2400 px, en 4:3 voor details |
+| Tien jaar Miss Elegance | Feestbeeld en een productiedetail. Toestemming van Esther nodig | 4:5, min. 1600 px |
+| Dit is Mirjam | Echt portret; voor de regiestand Mirjam aan het werk op locatie | 4:5, min. 1600 px, natuurlijk licht |
+| Werk, zakelijk en publiek | Eerste publiek productievoorbeeld zodra rol en beeld bevestigd zijn | 16:10 en 4:5 |
+| Merk | Vectorlogo (SVG) van FEMM | SVG |
+
 ## 1. Gekozen richting
 
 Drie richtingen onderzocht:

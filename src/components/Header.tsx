@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { nav, site } from "../content/site";
-import { AnimatePresence, motion } from "motion/react";
-import { useDay } from "./day/DayClock";
 
 export function Logo({ className = "" }: { className?: string }) {
   // Official FEMM logo, untouched raster from femmagency.nl (white + lilac on transparent).
@@ -24,7 +22,6 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const { current } = useDay();
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -75,24 +72,6 @@ export function Header() {
           <Logo />
         </Link>
 
-        {/* the clock of the day, on the homepage */}
-        <div aria-live="polite" className="pointer-events-none mr-auto hidden min-w-0 items-baseline gap-3 overflow-hidden pl-4 lg:flex xl:pl-10">
-          <AnimatePresence mode="wait">
-            {current ? (
-              <motion.p
-                key={current.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-                className="flex items-baseline gap-3 whitespace-nowrap"
-              >
-                <span className="t-grace text-[24px] leading-none text-spot">{current.time}</span>
-                <span className="t-caps text-lilac">{current.label}</span>
-              </motion.p>
-            ) : null}
-          </AnimatePresence>
-        </div>
         <nav aria-label="Hoofdmenu" className="hidden items-center gap-8 md:flex">
           <ul className="flex items-center gap-7">
             {nav.slice(0, 3).map((n) => (
@@ -108,13 +87,10 @@ export function Header() {
               </NavLink>
             </li>
           </ul>
-          <Link to="/contact#briefing" className="btn btn-spot">
-            Let’s meet
+          <Link to="/contact" className="btn btn-spot">
+            Vertel je idee
           </Link>
         </nav>
-        {current ? (
-          <p aria-hidden className="t-grace ml-auto mr-2 hidden whitespace-nowrap text-[19px] text-spot min-[400px]:block md:hidden">{current.time}</p>
-        ) : null}
 
         <button
           ref={menuBtn}
@@ -157,8 +133,8 @@ export function Header() {
               ))}
             </ul>
             <div className="space-y-5">
-              <Link to="/contact#briefing" className="btn btn-spot w-full justify-center">
-                Let’s meet
+              <Link to="/contact" className="btn btn-spot w-full justify-center">
+                Vertel je idee
               </Link>
               <p className="t-small text-lilac">
                 <a className="link-under" href={site.phoneHref}>{site.phone}</a>

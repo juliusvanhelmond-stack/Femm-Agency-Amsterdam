@@ -1,6 +1,6 @@
 # FEMM Agency: redesign-demo
 
-Onafhankelijke redesign-demo door JUNE Studio voor FEMM Agency, creatief full-service evenementenbureau in Amsterdam.
+Onafhankelijke redesign-demo door JUNE Studio voor FEMM Agency, creatief evenementenbureau uit Amsterdam. Concept: **Alles komt samen**. Jij bent erbij, FEMM houdt de regie.
 Niet de officiële website (femmagency.nl). De demo is `noindex`, heeft geen tracking en verstuurt geen gegevens.
 
 ```bash
@@ -12,4 +12,4 @@ npm run build && npm run preview    # http://localhost:4174
 - Richting, bronnen, beeldrechten, caserollen, tests en beperkingen: **[DEMO_NOTES.md](./DEMO_NOTES.md)**
 - Content: `src/content/` · design tokens: `src/styles/index.css`
 - Beelden en showreel opnieuw bouwen: `python3 scripts/build-media.py` (originelen in `media-src/`, zie `credits.json`)
-- QA: `qa/shoot.cjs`, `qa/interact.cjs`, `qa/perf.cjs`; screenshots in `qa/screenshots/`
+- QA (met `npm run preview` actief): `node qa/shoot.cjs <map>`, `node qa/interact.cjs`, `node qa/regie.cjs 1440 / <bestand.png>`, `node qa/perf.cjs`
