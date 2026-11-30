@@ -1,22 +1,28 @@
 import type { Config } from "tailwindcss";
 
+const c = (v: string) => `rgb(var(--${v}) / <alpha-value>)`;
+
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        midnight: "rgb(var(--rgb-midnight) / <alpha-value>)",
-        night: "rgb(var(--rgb-night) / <alpha-value>)",
-        lilac: "rgb(var(--rgb-lilac) / <alpha-value>)",
-        ivory: "rgb(var(--rgb-ivory) / <alpha-value>)",
-        paper: "rgb(var(--rgb-paper) / <alpha-value>)",
-        spot: "rgb(var(--rgb-spot) / <alpha-value>)",
-        ink: "rgb(var(--rgb-midnight) / <alpha-value>)",
+        ink: c("ink"),
+        night: c("night"),
+        plum: c("plum"),
+        lilac: c("lilac"),
+        mauve: c("mauve"),
+        ivory: c("ivory"),
+        bone: c("bone"),
+        gold: c("gold"),
       },
       fontFamily: {
-        display: ["var(--f-display)"],
-        ui: ["var(--f-ui)"],
-        text: ["var(--f-text)"],
+        serif: ["var(--f-serif)"],
+        sans: ["var(--f-sans)"],
+      },
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.22, 1, 0.36, 1)",
+        film: "cubic-bezier(0.65, 0, 0.35, 1)",
       },
     },
   },

@@ -1,7 +1,6 @@
-import { Hero } from "../components/Hero";
-import { AboutMirjam, ExpertiseList, Intro, ProcessStair, Reviews, Spotlight } from "../components/HomeSections";
-import { EditorialCases } from "../components/Work";
-import { Finale } from "../components/Finale";
+import { Hero } from "../components/sections/Hero";
+import { Expertise, Finale, People, Process, Reviews, Spotlight, Statement, WorkStack } from "../components/sections/HomeScenes";
+import { Briefing } from "../components/Briefing";
 import { usePageMeta } from "../lib/hooks";
 import { site } from "../content/site";
 
@@ -19,22 +18,20 @@ const jsonLd = {
 };
 
 export default function Home() {
-  usePageMeta(
-    "Events die je voelt",
-    "FEMM Agency is een creatief full-service evenementenbureau in Amsterdam: publieksevenementen, bedrijfsevenementen, bruiloften, privé-evenementen en marketing. Onafhankelijke redesign-demo.",
-  );
+  usePageMeta("Events die je voelt", "FEMM Agency is een creatief full-service evenementenbureau in Amsterdam: publieksevenementen, bedrijfsevenementen, bruiloften, privé-evenementen en marketing. Onafhankelijke redesign-demo.");
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
-      <Intro />
+      <Statement />
       <Spotlight />
-      <EditorialCases />
-      <ExpertiseList />
-      <ProcessStair />
-      <AboutMirjam />
+      <WorkStack />
+      <Expertise />
+      <Process />
+      <People />
       <Reviews />
       <Finale />
+      <Briefing />
     </>
   );
 }

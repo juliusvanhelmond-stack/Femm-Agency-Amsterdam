@@ -4,6 +4,96 @@ Onafhankelijke redesign-demo door JUNE Studio voor FEMM Agency (creatief full-se
 Niet de officiële website, niet gepubliceerd op femmagency.nl, `noindex` op elke pagina (meta, `robots.txt`, `X-Robots-Tag` in `vercel.json`).
 Geen tracking, geen analytics, geen cookies, geen backend. Opgesteld op 27 november 2026.
 
+## 0. Huidige versie: rebuild met 21st.dev (1 december 2026)
+
+Op verzoek is de site vanaf nul opnieuw ontworpen en gebouwd volgens de oorspronkelijke superprompt (“An experience before the experience”), nu met 21st.dev-componenten.
+
+- **Vanaf nul**: ontwerp, componenten en pagina's.
+- **Hergebruikt** (research, geen design): de geverifieerde inhoud (`src/content/`) en de gelicentieerde beelden met bronvermelding (`public/media`, `media-src/credits.json`).
+- **Historie**: eerdere rondes staan in de git-geschiedenis. De secties 1 tot en met 11 hieronder beschrijven die rondes.
+
+**21st.dev.** Het account staat op het gratis plan: 2 componenten per dag ophalen, AI-generatie uit (`get_usage`). Gezocht in de catalogus naar onder meer scroll-expansion hero, zoom parallax, image trail, stacking cards, hover image list en text reveal. Er zijn geen event- of agency-templates gevonden.
+
+Opgehaald en aangepast:
+
+1. **Zoom Parallax** (@shaban, `zoom-parallax`), voor de signature-scène “Backstage → Spotlight”.
+   - Zeven beelden zoomen in tot de zaal vol gasten schermvullend is; daarna verschijnt “Dan gaat het licht aan.”
+   - Aangepast: import uit `motion/react`, een tekstlaag, echte alt-teksten en een stilstaande variant bij verminderde beweging.
+   - Bestand: `src/components/ui/zoom-parallax.tsx`.
+2. **Scroll Stacking Cards** (@kedhareswer, `tilt-stack-scroll`, GSAP ScrollTrigger), voor uitgelicht werk.
+   - Vier cases landen kantelend op elkaar, met teller en voortgangsbalk.
+   - Aangepast: FEMM-typografie en -kleuren, Nederlandse labels, **snapping uit** (geen scroll-jacking), navigatie binnen de app, een typografische kaart voor een case zonder foto, een stat-veld in plaats van een prijs en mobiele fixes.
+   - Bestand: `src/components/ui/tilt-stack-scroll.tsx`.
+
+Zelf gebouwd naar de patronen die in de catalogus gevonden zijn (de daglimiet was bereikt):
+
+- **Scroll word reveal** (`word-reveal.tsx`): naar het Motion-voorbeeld.
+- **Hover image list** (`hover-image-list.tsx`): een beeld volgt de cursor langs de vijf diensten. Op touch en toetsenbord staat het beeld naast de regel, en op mobiel in de rij.
+- **Sticky steps** (`sticky-steps.tsx`): de werkwijze als scrollverhaal met een meelopend beeld en een gouden voortgangslijn.
+- **Marquee** (`marquee.tsx`): de namenrij, met pauzeknop en stilstand bij verminderde beweging.
+
+**Homepage, één doorlopende experience:**
+
+| # | Scène |
+| --- | --- |
+| 1 | **Opening scene**: full-bleed sfeermontage (gelicentieerd, zonder geluid, pauzeerbaar). “Events die je *voelt.*” Bij scrollen stapt de film terug in een kader. |
+| 2 | **Wie FEMM is**: woord-voor-woord-onthulling met drie kerncijfers. |
+| 3 | **Backstage → Spotlight** (Zoom Parallax). |
+| 4 | **Werk** (Stacking Cards). |
+| 5 | **Expertise**: de hover image list. |
+| 6 | **Werkwijze**: Inspiratie, Creatie, Organisatie als scrollverhaal. |
+| 7 | **Mirjam en haar netwerk**, met de namenrij (rol per naam niet geclaimd). |
+| 8 | **Reviews**: drie gelabelde kaarten met naam en rol. |
+| 9 | **Finale**: “Let’s create *something unforgettable.*” |
+| 10 | **Eventbriefing** met een live draaiboek. Het formulier opent een e-mailconcept en verstuurt niets. |
+
+**Subpagina's** hebben elk een eigen vorm:
+
+- **Werk**: een index met meelopend voorbeeldbeeld en filter.
+- **Case**: een verhaal (cover, De vraag, Wat FEMM deed, review, locaties, volgende case).
+- **Expertise**: vier instapmanieren en een tabbladkeuze per soort event.
+- **Dienst**: een gesplitste opening, wat we regelen en cases uit de praktijk.
+- **Over FEMM**: Mirjam, de werkwijze als tijdlijn, acht beloftes en het netwerk.
+- **Contact** en **Beeldverantwoording**.
+
+**Huisstijl**
+
+- **Kleur**: inktviolet #0A0026 en lila #A9A1C6 (gemeten op femmagency.nl), plus #8C7FB5, ivoor en een champagne-accent #D2B57E.
+- **Letters**: Instrument Serif (koppen, cursief als accent) en Inter (tekst en UI), beide SIL OFL en lokaal geladen.
+- **Logo**: het FEMM-logo, ongewijzigd.
+
+**Techniek**
+
+- Vite, React 18, TypeScript, Tailwind, Motion en GSAP (ScrollTrigger voor de stacking cards).
+- Subpagina's worden lazy geladen: hoofdbundel 492 kB, 169 kB gzip.
+
+**Checks (uitgevoerd)**
+
+- `tsc`, `eslint` en `vite build` zijn groen.
+- **Screenshots**: 10 routes op 375, 390, 768, 1280 en 1440 px zonder overflow, consolefouten of kapotte beelden. Onderweg gevonden en opgelost: de afgebroken lijsten op Expertise op 768 px, de footerkolom en het feitenblok op Over FEMM.
+- **Scrollfilm** (`qa/film.cjs` en `qa/sheet.py`): schermbeelden tijdens het scrollen, op 1440 en 390 px, om de scroll-scènes als bezoeker te beoordelen.
+  - Gevonden en opgelost: maskerkoppen die niet verschenen (de trigger zat op een weggeknipt element), een overlappende tekst in de zoomscène, de kop van de werk-kaarten onder de header, en afgekapte labels en een te smalle citaatkaart op mobiel.
+- **Functioneel** (`qa/interact.cjs`): **28/28 geslaagd**:
+  - menu-dialoog, focus en Escape;
+  - video stil op de telefoon en afspeelbaar;
+  - alle koppen zichtbaar na scrollen;
+  - zoomscène met 7 beelden en de stack met 4 cases;
+  - kaart-CTA navigeert naar de case;
+  - 5 dienstlinks, 3 gelabelde reviews, pauzeerbare namenrij;
+  - casestructuur, werkfilter;
+  - tabs met pijltjestoetsen, en de dienstkeuze vult de briefing alvast in;
+  - formulier: 4 fouten, focus, live draaiboek, eerlijke status;
+  - 17 interne links;
+  - verminderde beweging: geen autoplay, de zoomscène staat stil;
+  - geen consolefouten.
+- **Performance** (`qa/perf.cjs`, lokaal):
+  - Desktop: LCP 1,4 s, CLS 0.
+  - Mobiel, gesimuleerd 4G met 4× CPU-vertraging: LCP 2,0 s, CLS 0,001.
+
+  Eerst was de LCP 2,1 s, omdat de introzin pas na 0,9 s verscheen. Dat is vervroegd.
+
+**Niet uitgevoerd**: test op een echt toestel, Safari en Firefox, een screenreader-test en Lighthouse.
+
 ## 0. Huidige versie: eerste versie + feedback compagnon (30 november 2026)
 
 Op verzoek is de site teruggezet naar de eerste versie (`c77d9e7`). Daarna is de feedback verwerkt. De latere rondes staan nog in de git-geschiedenis.
