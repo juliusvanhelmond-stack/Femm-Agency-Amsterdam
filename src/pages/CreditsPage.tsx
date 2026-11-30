@@ -20,7 +20,7 @@ export default function CreditsPage() {
                   <td className="py-3"><a className="uline break-all" href={m.page}>{m.via ?? "bron"}</a></td>
                 </tr>
               ))}
-              <tr className="align-top"><td className="py-3 pr-4">Sfeermontage op de homepage</td><td className="py-3 pr-4">Montage van acht foto’s hierboven (CC0, CC BY, CC BY-SA); de montage valt onder CC BY-SA 4.0.</td><td className="py-3 pr-4">Sfeermontage, geen FEMM-project. Geen geluid.</td><td className="py-3">scripts/build-media.py</td></tr>
+              <tr className="align-top"><td className="py-3 pr-4">Beeldwissel op de homepage</td><td className="py-3 pr-4">Vijf van de foto’s hierboven, getoond zoals ze zijn (bijgesneden, met een donkere verloopkleur).</td><td className="py-3 pr-4">Sfeerbeelden, geen FEMM-projecten.</td><td className="py-3">src/components/sections/Hero.tsx</td></tr>
             </tbody>
           </table>
           <p className="small mt-8 max-w-[72ch]">Het FEMM-logo is overgenomen van femmagency.nl en niet aangepast. Lettertype: Archivo (SIL Open Font License), lokaal geladen. Interactieve componenten Zoom Parallax (@shaban) en Scroll Stacking Cards (@kedhareswer) via 21st.dev, aangepast aan de huisstijl.</p>

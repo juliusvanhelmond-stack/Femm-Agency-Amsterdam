@@ -11,9 +11,14 @@ const scrollAll = async (p) => { const H = await p.evaluate(() => document.docum
   let ctx = await b.newContext({ ...devices['iPhone 13'] });
   let p = await ctx.newPage();
   await p.goto(base + '/', { waitUntil: 'networkidle' });
-  ok((await p.getByRole('button', { name: /sfeermontage/ }).getAttribute('aria-label')) === 'Speel de sfeermontage af', 'phone: showreel stays still until played');
-  await p.getByRole('button', { name: /sfeermontage/ }).tap(); await p.waitForTimeout(400);
-  ok(await p.evaluate(() => !document.querySelector('video').paused && document.querySelector('video').muted), 'phone: play starts the muted video');
+  const cur = () => p.evaluate(() => document.querySelector('#hero-title').closest('section').querySelector('a[href^="/expertise/"]').textContent);
+  const first = await cur(); await p.waitForTimeout(5600);
+  ok((await cur()) !== first, 'phone: hero opens moving and cuts to the next kind of event');
+  await p.getByRole('button', { name: 'Pauzeer de beeldwissel' }).tap();
+  const held = await cur(); await p.waitForTimeout(4000);
+  ok((await cur()) === held && (await p.getByRole('button', { name: 'Speel de beeldwissel af' }).count()) === 1, 'phone: pause holds the picture');
+  await p.getByRole('button', { name: 'Toon Bruiloften' }).tap(); await p.waitForTimeout(300);
+  ok((await cur()).startsWith('Bruiloften'), 'phone: rail jumps to a chosen kind of event');
   await p.getByRole('button', { name: 'Menu' }).tap();
   ok(await p.getByRole('dialog', { name: 'Menu' }).isVisible(), 'mobile menu opens as dialog');
   ok(await p.evaluate(() => document.getElementById('main').hasAttribute('inert')), 'page behind menu is inert');
@@ -30,7 +35,7 @@ const scrollAll = async (p) => { const H = await p.evaluate(() => document.docum
   p.on('pageerror', (e) => errors.push(e.message));
   p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await p.goto(base + '/', { waitUntil: 'networkidle' });
-  ok(await p.evaluate(() => !document.querySelector('video').paused), 'desktop: showreel autoplays muted');
+  ok(await p.evaluate(() => document.querySelector('#hero-title').textContent.includes('Events die je voelt.')), 'desktop: hero headline is real text');
   const fold = await p.evaluate(() => { const r = (s) => document.querySelector(s)?.getBoundingClientRect(); return r('h1').bottom < innerHeight && !!r('main a[href="/werk"]') && r('main a[href="/werk"]').bottom < innerHeight; });
   ok(fold, 'first screen: headline and primary CTA visible');
   await scrollAll(p); await p.waitForTimeout(800);
@@ -96,7 +101,8 @@ const scrollAll = async (p) => { const H = await p.evaluate(() => document.docum
   ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   p = await ctx.newPage();
   await p.goto(base + '/', { waitUntil: 'networkidle' });
-  ok(await p.evaluate(() => document.querySelector('video').paused), 'reduced motion: showreel does not autoplay');
+  { const a = await p.evaluate(() => document.querySelector('#hero-title').closest('section').querySelector('a[href^="/expertise/"]').textContent); await p.waitForTimeout(4500);
+    ok(a === await p.evaluate(() => document.querySelector('#hero-title').closest('section').querySelector('a[href^="/expertise/"]').textContent), 'reduced motion: hero picture does not cycle'); }
   ok(await p.evaluate(() => document.querySelector('section[aria-labelledby="spot-title"]').offsetHeight < innerHeight * 2), 'reduced motion: zoom scene is a still, not a 300vh pin');
   await ctx.close();
   await b.close();

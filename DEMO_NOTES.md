@@ -36,7 +36,7 @@ Zelf gebouwd naar de patronen die in de catalogus gevonden zijn (de daglimiet wa
 
 | # | Scène |
 | --- | --- |
-| 1 | **Opening scene**: full-bleed sfeermontage (gelicentieerd, zonder geluid, pauzeerbaar). “Events die je *voelt.*” Bij scrollen stapt de film terug in een kader. |
+| 1 | **Opening scene "licht aan"**: de pagina opent donker, een volgspot zwaait over het podium en opent tot vol licht (1,5 s) terwijl "Events die je voelt." letter voor letter landt. Daarna wisselt het beeld elke 3,4 s tussen de vijf soorten events, elk met een label dat naar de expertisepagina linkt en een klikbare voortgangsbalk. Pauzeerbaar; bij reduced motion of databesparing één stilstaand beeld. Werkt ook op de telefoon (geen video meer, alleen foto’s). Bij scrollen stapt het beeld terug in een kader. |
 | 2 | **Wie FEMM is**: woord-voor-woord-onthulling met drie kerncijfers. |
 | 3 | **Backstage → Spotlight** (Zoom Parallax). |
 | 4 | **Werk** (Stacking Cards). |
@@ -248,9 +248,9 @@ Elk beeld met bron, maker, licentie en relatie staat in `src/content/media.ts` (
 | adam-toren-eye | “EYE Film Institute A'DAM Toren”, CC0, rawpixel | Idem |
 | rings-rose-femm | Van femmagency.nl (bestandsnaam “DaniekAlblas_IndustrialRomance”) | FEMM-beeld; **gebruiksrecht voor de demo en fotografencredit te bevestigen**; projectrelatie onbekend |
 | femm-logo | Van femmagency.nl | Officieel logo, ongewijzigd |
-| showreel.mp4/.webm | Montage van acht van de stills hierboven (CC0/BY/BY-SA), gemaakt voor deze demo met `scripts/build-media.py` | Sfeermontage; geen FEMM-project; geen audio |
+| (vervallen) showreel.mp4/.webm | De videomontage is vervangen door de beeldwissel met losse foto’s in de hero | – |
 
-**Share-alike.** CC BY-SA-beelden zijn alleen geschaald en bijgesneden. De montage combineert BY-SA-beelden, dus die montage valt zelf onder CC BY-SA 4.0. Dat staat ook bij de beeldverantwoording.
+**Share-alike.** CC BY-SA-beelden zijn alleen geschaald en bijgesneden en worden los getoond, niet gecombineerd tot een nieuw werk.
 
 **Technisch.** Alle beelden zijn lokaal als AVIF en WebP opgeslagen (640/1280/1920 px of de oorspronkelijke breedte), met `width`/`height` en lazy loading onder de vouw. De originelen staan in `media-src/` en zitten niet in git (alleen `credits.json`). Opnieuw ophalen kan via de bronlinks hierboven.
 
