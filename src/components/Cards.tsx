@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Img } from "./Img";
-import { Arrow } from "./Reveal";
+import { Arrow, ParallaxImg } from "./Reveal";
 import type { Case } from "../content/cases";
 import type { Service } from "../content/services";
 import type { Review } from "../content/reviews";
@@ -20,12 +20,12 @@ export function ServiceCard({ s, sizes = "(min-width: 1024px) 30vw, (min-width: 
 }
 
 /** A project: the photograph stands on its own, title and one sentence underneath. */
-export function CaseCard({ c, sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" }: { c: Case; sizes?: string }) {
+export function CaseCard({ c, sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw", parallax }: { c: Case; sizes?: string; parallax?: boolean }) {
   return (
     <Link to={`/projecten/${c.slug}`} className="group card">
       <div className="frame aspect-[16/10] sm:aspect-[4/3]">
         {c.cover ? (
-          <Img id={c.cover} sizes={sizes} className="absolute inset-0" />
+          parallax ? <ParallaxImg id={c.cover} sizes={sizes} strength={5} /> : <Img id={c.cover} sizes={sizes} className="absolute inset-0" />
         ) : (
           <div className="absolute inset-0 flex items-end bg-mist p-6">
             <p className="max-w-[26ch] text-[17px] leading-snug text-ink/80">“{c.quote.text}”</p>

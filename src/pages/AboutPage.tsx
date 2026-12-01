@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { PageHead } from "../components/PageHead";
-import { Img } from "../components/Img";
-import { SectionHead } from "../components/Reveal";
+import { ParallaxImg, Reveal, SectionHead } from "../components/Reveal";
+import { StickySteps } from "../components/ui/sticky-steps";
 import { network, phases, promises, site } from "../content/site";
 import { usePageMeta } from "../lib/hooks";
 
@@ -24,7 +24,7 @@ export default function AboutPage() {
             </figure>
           </div>
           <figure>
-            <div className="frame aspect-[4/5]"><Img id="table-namecard" sizes="(min-width: 768px) 40vw, 100vw" className="absolute inset-0" /></div>
+            <div className="frame aspect-[4/5]"><ParallaxImg id="table-namecard" sizes="(min-width: 768px) 40vw, 100vw" /></div>
             <figcaption className="small mt-2 text-ink/55">Sfeerbeeld, geen FEMM-project.</figcaption>
           </figure>
         </div>
@@ -33,14 +33,9 @@ export default function AboutPage() {
       <section id="werkwijze" aria-labelledby="ww-title" className="mist section scroll-mt-20">
         <div className="wrap">
           <SectionHead id="ww-title" eyebrow="Werkwijze" title="Zo werken we samen" intro="Drie fasen, één aanspreekpunt. Tot en met de dag erna." />
-          <ul className="mt-10 grid gap-5 md:grid-cols-3">
-            {phases.map((p) => (
-              <li key={p.name} className="rounded-[var(--radius)] bg-ivory p-7">
-                <h3 className="h3">{p.name}</h3>
-                <p className="body mt-3 text-ink/80">{p.short}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-14">
+            <StickySteps steps={phases.map((p, k) => ({ name: p.name, title: (() => { const t = p.line.split(": ")[1] ?? p.name; return t.charAt(0).toUpperCase() + t.slice(1); })(), text: p.long, image: ["olofskapel-interior", "table-namecard", "wedding-tables-lights"][k] }))} />
+          </div>
         </div>
       </section>
 
@@ -48,11 +43,11 @@ export default function AboutPage() {
         <div className="wrap grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
           <SectionHead id="why-title" eyebrow="Waarom FEMM" title="Waar je op kunt rekenen" />
           <ul className="grid gap-x-8 sm:grid-cols-2">
-            {promises.map((p) => (
-              <li key={p} className="body flex gap-3 border-b border-ink/10 py-3.5">
+            {promises.map((p, k) => (
+              <Reveal as="li" key={p} delay={(k % 2) * 0.06} className="body flex gap-3 border-b border-ink/10 py-3.5">
                 <svg viewBox="0 0 16 16" className="mt-[0.35em] h-4 w-4 shrink-0 text-mauve" aria-hidden><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 <span>{p}</span>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>

@@ -1,6 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 import { PageHead } from "../components/PageHead";
 import { CaseCard } from "../components/Cards";
+import { Reveal } from "../components/Reveal";
 import { caseCategories, cases, type CaseCategory } from "../content/cases";
 import { usePageMeta } from "../lib/hooks";
 
@@ -23,7 +24,7 @@ export default function ProjectsPage() {
             ))}
           </div>
           <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((c) => <li key={c.slug}><CaseCard c={c} /></li>)}
+            {list.map((c, k) => <Reveal as="li" key={c.slug} delay={(k % 3) * 0.08}><CaseCard c={c} parallax /></Reveal>)}
           </ul>
           <p className="small mt-12 max-w-[64ch] text-ink/55">De foto’s tonen de locaties, niet de events zelf. Publieks- en privé-evenementen volgen: daarvan is in openbare bronnen nog geen project met een bevestigde rol van FEMM gevonden.</p>
         </div>

@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { Img } from "../components/Img";
-import { Arrow, TextLink } from "../components/Reveal";
+import { Arrow, ParallaxImg, Reveal, TextLink } from "../components/Reveal";
 import { CaseCard } from "../components/Cards";
 import { cases, caseBySlug } from "../content/cases";
 import { media } from "../content/media";
@@ -36,7 +36,7 @@ export default function CasePage() {
 
       {c.cover ? (
         <figure className="wrap">
-          <div className="frame aspect-[16/9]"><Img id={c.cover} sizes="(min-width: 1280px) 1180px, 100vw" priority className="absolute inset-0" /></div>
+          <div className="frame aspect-[16/9]"><ParallaxImg id={c.cover} sizes="(min-width: 1280px) 1180px, 100vw" priority strength={5} /></div>
           <figcaption className="small mt-2 text-ink/55">Locatiefoto, geen foto van het event zelf. {media[c.cover].credit}.</figcaption>
         </figure>
       ) : null}
@@ -53,10 +53,10 @@ export default function CasePage() {
           </div>
         </div>
         <figure className="wrap mt-14">
-          <div className="blush rounded-[var(--radius)] p-8 md:p-12">
+          <Reveal className="blush rounded-[var(--radius)] p-8 md:p-12">
             <blockquote lang={c.quote.lang ?? "nl"}><p className="h3 max-w-[48ch] !font-medium">“{c.quote.text}”</p></blockquote>
             <figcaption className="small mt-4"><span className="font-semibold">{c.quote.by}</span><span className="text-ink/60">, {c.quote.role.toLowerCase()}{c.quote.paraphrase ? " (parafrase)" : ""}</span></figcaption>
-          </div>
+          </Reveal>
         </figure>
       </section>
 
@@ -91,7 +91,7 @@ export default function CasePage() {
               <TextLink to="/projecten" className="hidden sm:inline-flex">Alle projecten</TextLink>
             </div>
             <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {more.map((x) => <li key={x.slug}><CaseCard c={x} /></li>)}
+              {more.map((x, k) => <Reveal as="li" key={x.slug} delay={k * 0.08}><CaseCard c={x} parallax /></Reveal>)}
             </ul>
           </div>
         </section>

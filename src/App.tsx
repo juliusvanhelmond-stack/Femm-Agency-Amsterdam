@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation, useParams } from "react-router-do
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import Home from "./pages/Home";
+import { CrownIntro } from "./components/CrownIntro";
 const pages = {
   projects: () => import("./pages/ProjectsPage"),
   case: () => import("./pages/CasePage"),
@@ -57,13 +58,16 @@ function ScrollManager() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
   return (
     <>
       <a href="#main" className="skip">Ga naar de inhoud</a>
       <ScrollManager />
+      <CrownIntro />
       <PrefetchPages />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
+        <div key={pathname} className="page-in">
         <Suspense fallback={<div data-route-loading className="min-h-[100svh]" />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -81,6 +85,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
+        </div>
       </main>
       <Footer />
     </>

@@ -4,6 +4,22 @@ Onafhankelijke redesign-demo door JUNE Studio voor FEMM Agency (creatief full-se
 Niet de officiële website, niet gepubliceerd op femmagency.nl, `noindex` op elke pagina (meta, `robots.txt`, `X-Robots-Tag` in `vercel.json`).
 Geen tracking, geen analytics, geen cookies, geen backend. Opgesteld op 27 november 2026.
 
+## Ronde "dynamisch, geen overkill" (1 december 2026)
+
+Feedback op de rustige ronde: te statisch ("letterlijk wat plaatjes en tekst"); de site moet indruk maken. Teruggebracht,
+gedoseerd en in de nieuwe lichte stijl. Cursor-effecten, meebewegende foto's, nummering en drukke cases blijven weg.
+
+- **Kroon-intro** (`CrownIntro.tsx`): eerste bezoek per sessie, 0,75 s, wacht nergens op. Geen sluit-animatie bij
+  paginawissels meer; pagina's komen zacht binnen (fade + 8px, 0,45 s).
+- **Hero**: kop komt regel voor regel binnen, tekst en knoppen volgen; foto's wisselen met langzame zoom (Ken Burns);
+  bij scrollen stapt de foto terug in een afgerond kader en drijft de tekst weg.
+- **Kennismaking**: kop licht woord voor woord op tijdens het lezen; foto met lichte diepte (parallax).
+- **Signatuurmoment** "Dan gaat het licht aan" (Zoom Parallax, 260vh, native scroll) tussen kennismaking en diensten.
+- **Overal**: koppen, kaarten, reviews en afsluiting schuiven gestaffeld binnen (eenmalig); projectfoto's met subtiele
+  parallax in hun kader; zachte zoom bij hover; namenband groter.
+- **Over FEMM**: werkwijze weer als scrollverhaal met meelopende foto en voortgangslijn, zonder nummers.
+- Reduced motion: alles staat stil (stilstaande hero, geen intro, collage als één beeld).
+
 ## Ronde "less is more" (1 december 2026)
 
 Briefing: de site was creatief maar te druk, te groot en te donker. Uitgangspunt nu: rust, warmte en een duidelijke

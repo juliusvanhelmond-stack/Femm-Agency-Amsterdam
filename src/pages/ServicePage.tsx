@@ -1,6 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { Img } from "../components/Img";
-import { Arrow, SectionHead, TextLink } from "../components/Reveal";
+import { Arrow, ParallaxImg, Reveal, SectionHead, TextLink } from "../components/Reveal";
 import { CaseCard } from "../components/Cards";
 import { cases } from "../content/cases";
 import { serviceBySlug, services } from "../content/services";
@@ -33,7 +32,7 @@ export default function ServicePage() {
             </div>
           </div>
           <figure>
-            <div className="frame aspect-[4/3]"><Img id={s.detailImage} sizes="(min-width: 768px) 45vw, 100vw" priority className="absolute inset-0" /></div>
+            <div className="frame aspect-[4/3]"><ParallaxImg id={s.detailImage} sizes="(min-width: 768px) 45vw, 100vw" priority /></div>
             <figcaption className="small mt-2 text-ink/55">Sfeerbeeld, geen FEMM-project.</figcaption>
           </figure>
         </div>
@@ -41,7 +40,7 @@ export default function ServicePage() {
 
       <section aria-label="Over deze dienst" className="section">
         <div className="wrap grid gap-8 md:grid-cols-[1fr_1.2fr] md:gap-16">
-          <h2 className="h2 max-w-[18ch]">{s.summary.split(".")[0]}.</h2>
+          <Reveal><h2 className="h2 max-w-[18ch]">{s.summary.split(".")[0]}.</h2></Reveal>
           <div className="space-y-4">
             {s.body.map((p) => <p key={p} className="body text-ink/80">{p}</p>)}
             <p className="small text-ink/60">Bijvoorbeeld: {s.examples.toLowerCase()}.</p>
@@ -70,7 +69,7 @@ export default function ServicePage() {
           <div className="wrap">
             <SectionHead id="rel-title" eyebrow="Uit de praktijk" title={`Projecten: ${s.title.toLowerCase()}`} action={<TextLink to="/projecten">Alle projecten</TextLink>} />
             <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {related.slice(0, 3).map((c) => <li key={c.slug}><CaseCard c={c} /></li>)}
+              {related.slice(0, 3).map((c, k) => <Reveal as="li" key={c.slug} delay={k * 0.08}><CaseCard c={c} parallax /></Reveal>)}
             </ul>
           </div>
         </section>

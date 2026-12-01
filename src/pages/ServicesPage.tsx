@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { PageHead } from "../components/PageHead";
 import { ServiceCard } from "../components/Cards";
-import { SectionHead } from "../components/Reveal";
+import { Reveal, SectionHead } from "../components/Reveal";
 import { services } from "../content/services";
 import { usePageMeta } from "../lib/hooks";
 
@@ -22,7 +22,7 @@ export default function ServicesPage() {
       <section aria-label="Soorten evenementen" className="section">
         <div className="wrap">
           <ul className="grid gap-x-6 gap-y-5 sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-3">
-            {services.map((s) => <li key={s.slug}><ServiceCard s={s} /></li>)}
+            {services.map((s, k) => <Reveal as="li" key={s.slug} delay={(k % 3) * 0.08}><ServiceCard s={s} /></Reveal>)}
           </ul>
           <p className="small mt-10 text-ink/55">Sfeerbeelden, geen FEMM-projecten.</p>
         </div>
@@ -32,11 +32,11 @@ export default function ServicesPage() {
         <div className="wrap">
           <SectionHead id="modes-title" eyebrow="Samenwerken" title="Het hele traject, of precies dat ene stuk" intro="Je kiest zelf hoeveel je uit handen geeft." />
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {modes.map((m) => (
-              <li key={m.t} className="rounded-[var(--radius)] bg-ivory p-6">
+            {modes.map((m, k) => (
+              <Reveal as="li" key={m.t} delay={k * 0.07} className="rounded-[var(--radius)] bg-ivory p-6 transition-transform duration-300 hover:-translate-y-1">
                 <h3 className="h3">{m.t}</h3>
                 <p className="body mt-2 text-ink/75">{m.d}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
