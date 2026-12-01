@@ -1,12 +1,14 @@
 import { Link, useParams } from "react-router-dom";
 import { Img } from "../components/Img";
-import { Arrow, MaskLines, Reveal } from "../components/Reveal";
-import { CaseCover } from "../components/CaseCover";
+import { Arrow, SectionHead, TextLink } from "../components/Reveal";
+import { CaseCard } from "../components/Cards";
 import { cases } from "../content/cases";
-import { media } from "../content/media";
 import { serviceBySlug, services } from "../content/services";
 import { usePageMeta } from "../lib/hooks";
 import NotFound from "./NotFound";
+
+const briefType = (slug: string, kind: string) =>
+  slug === "marketing" ? "Marketing en communicatie" : ({ Zakelijk: "Bedrijfsevenement", Publiek: "Publieksevenement", Privé: "Privé-evenement", Bruiloft: "Bruiloft" } as Record<string, string>)[kind];
 
 export default function ServicePage() {
   const { slug } = useParams();
@@ -15,70 +17,81 @@ export default function ServicePage() {
   if (!s) return <NotFound />;
   const related = s.caseCategory ? cases.filter((c) => c.category === s.caseCategory) : [];
   const others = services.filter((x) => x.slug !== s.slug);
-  const brief = s.slug === "marketing" ? "Marketing en communicatie" : ({ Zakelijk: "Bedrijfsevenement", Publiek: "Publieksevenement", Privé: "Privé-evenement", Bruiloft: "Bruiloft" } as Record<string, string>)[s.kind];
+  const contact = `/contact?type=${encodeURIComponent(briefType(s.slug, s.kind))}#briefing`;
+
   return (
-    <article aria-labelledby="svc-title">
-      <header className="bg-ink pb-[clamp(64px,8vw,120px)] pt-[clamp(140px,14vw,200px)]">
-        <div className="wrap grid12 items-end gap-y-12">
-          <div className="col-span-12 md:col-span-6">
-            <p className="label text-gold"><Link to="/expertise" className="ulink">← Expertise</Link> · {s.kind}</p>
-            <MaskLines as="h1" id="svc-title" className="h-xl mt-6 break-words" lines={[s.title.replace("evenementen", "\u00ADevenementen")]} />
-            <Reveal delay={0.2}><p className="lead mt-8 max-w-[34ch] text-ivory/90">{s.heading}</p></Reveal>
-            <Link to={`/contact?type=${encodeURIComponent(brief)}#briefing`} className="btn btn-gold mt-10">{s.cta} <Arrow /></Link>
+    <article aria-labelledby="page-title">
+      <header className="mist pb-[clamp(48px,6vw,80px)] pt-[clamp(120px,12vw,160px)]">
+        <div className="wrap grid items-center gap-10 md:grid-cols-2 md:gap-14">
+          <div>
+            <p className="small"><Link to="/diensten" className="uline text-ink/70 hover:text-ink">Diensten</Link></p>
+            <h1 id="page-title" tabIndex={-1} className="h1 mt-4 outline-none">{s.title}</h1>
+            <p className="lead mt-5 max-w-[40ch] text-ink/80">{s.heading} {s.promise}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link to={contact} className="btn btn-primary">{s.cta}</Link>
+              <a href="#aanpak" className="tlink">Wat we regelen <Arrow /></a>
+            </div>
           </div>
-          <figure className="col-span-12 md:col-span-5 md:col-start-8">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[24px]"><Img id={s.detailImage} sizes="(min-width: 768px) 40vw, 100vw" priority className="absolute inset-0" /></div>
-            <figcaption className="small mt-3 text-lilac">{media[s.detailImage].relation} {media[s.detailImage].credit}.</figcaption>
+          <figure>
+            <div className="frame aspect-[4/3]"><Img id={s.detailImage} sizes="(min-width: 768px) 45vw, 100vw" priority className="absolute inset-0" /></div>
+            <figcaption className="small mt-2 text-ink/55">Sfeerbeeld, geen FEMM-project.</figcaption>
           </figure>
         </div>
       </header>
 
-      <section aria-label="Wat we doen" className="light section">
-        <div className="wrap grid12 gap-y-12">
-          <Reveal className="col-span-12 md:col-span-6"><p className="h-md">{s.promise}</p><p className="lead mt-6 text-ink/75">{s.summary}</p></Reveal>
-          <div className="col-span-12 space-y-5 md:col-span-5 md:col-start-8">
-            {s.body.map((p, i) => <Reveal key={p} delay={i * 0.08}><p className="body">{p}</p></Reveal>)}
-            <p className="small text-ink/60">Voorbeelden: {s.examples.toLowerCase()}.</p>
+      <section aria-label="Over deze dienst" className="section">
+        <div className="wrap grid gap-8 md:grid-cols-[1fr_1.2fr] md:gap-16">
+          <h2 className="h2 max-w-[18ch]">{s.summary.split(".")[0]}.</h2>
+          <div className="space-y-4">
+            {s.body.map((p) => <p key={p} className="body text-ink/80">{p}</p>)}
+            <p className="small text-ink/60">Bijvoorbeeld: {s.examples.toLowerCase()}.</p>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="arr-t" className="bone section">
-        <div className="wrap grid12 gap-y-12">
-          <h2 id="arr-t" className="h-lg col-span-12 md:col-span-5">Wat we voor je <em>regelen</em></h2>
-          {[["Organisatie", s.arranges], ["Communicatie", s.communication]].map(([t, list], i) => (
-            <div key={t as string} className={`col-span-12 sm:col-span-6 md:col-span-3 ${i === 0 ? "md:col-start-7" : ""}`}>
-              <p className="label text-mauve">{t as string}</p>
-              <ul className="mt-5 space-y-3">{(list as string[]).map((a) => <li key={a} className="border-b border-ink/10 pb-3">{a}</li>)}</ul>
-            </div>
-          ))}
+      <section id="aanpak" aria-labelledby="arr-title" className="sand section scroll-mt-20">
+        <div className="wrap">
+          <SectionHead id="arr-title" title="Wat we voor je regelen" />
+          <div className="mt-10 grid gap-10 sm:grid-cols-2">
+            {[["Organisatie", s.arranges], ["Communicatie", s.communication]].map(([t, list]) => (
+              <div key={t as string}>
+                <h3 className="h3">{t as string}</h3>
+                <ul className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
+                  {(list as string[]).map((a) => <li key={a} className="body py-3">{a}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {related.length ? (
-        <section aria-labelledby="rel-t" className="section bg-ink">
+        <section aria-labelledby="rel-title" className="section">
           <div className="wrap">
-            <h2 id="rel-t" className="h-md">Uit de praktijk</h2>
-            <ul className="mt-12 grid gap-6 md:grid-cols-3">
-              {related.map((c) => (
-                <li key={c.slug}>
-                  <Link to={`/werk/${c.slug}`} className="group block">
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-plum"><CaseCover c={c} sizes="(min-width: 768px) 30vw, 100vw" /></div>
-                    <p className="h-sm mt-5">{c.title}</p>
-                    <p className="small mt-1 text-lilac">{c.client} · {c.role}</p>
-                  </Link>
-                </li>
-              ))}
+            <SectionHead id="rel-title" eyebrow="Uit de praktijk" title={`Projecten: ${s.title.toLowerCase()}`} action={<TextLink to="/projecten">Alle projecten</TextLink>} />
+            <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {related.slice(0, 3).map((c) => <li key={c.slug}><CaseCard c={c} /></li>)}
             </ul>
           </div>
         </section>
       ) : null}
 
-      <nav aria-label="Andere expertise" className="bg-night py-16">
-        <ul className="wrap flex flex-wrap gap-x-10 gap-y-4">
-          {others.map((o) => <li key={o.slug}><Link className="h-sm ulink" to={`/expertise/${o.slug}`}>{o.title}</Link></li>)}
-        </ul>
-      </nav>
+      <section aria-labelledby="cta-title" className="mist section">
+        <div className="wrap grid gap-10 md:grid-cols-2 md:items-end">
+          <div>
+            <h2 id="cta-title" className="h2 max-w-[20ch]">Benieuwd wat FEMM voor jouw event kan doen?</h2>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link to={contact} className="btn btn-primary">{s.cta}</Link>
+            </div>
+          </div>
+          <nav aria-label="Andere diensten">
+            <p className="eyebrow">Andere diensten</p>
+            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+              {others.map((o) => <li key={o.slug}><Link className="tlink" to={`/diensten/${o.slug}`}>{o.title}</Link></li>)}
+            </ul>
+          </nav>
+        </div>
+      </section>
     </article>
   );
 }

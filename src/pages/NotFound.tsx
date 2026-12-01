@@ -5,8 +5,8 @@ import { usePageMeta } from "../lib/hooks";
 export default function NotFound() {
   usePageMeta("Pagina niet gevonden", "Deze pagina bestaat niet. Ga terug naar de homepage van de FEMM Agency-demo.");
   return (
-    <PageHead label="404" title={["Deze pagina", <em key="n">is er niet.</em>]} lede="Misschien verplaatst, misschien nooit gemaakt.">
-      <div className="mt-10 flex flex-wrap gap-3"><Link to="/" className="btn btn-gold">Naar de homepage</Link><Link to="/werk" className="btn btn-line text-ivory">Bekijk het werk</Link></div>
+    <PageHead eyebrow="Pagina niet gevonden" title="Deze pagina is er niet" lede="Misschien is ze verplaatst. Via de homepage vind je snel je weg.">
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4"><Link to="/" className="btn btn-primary">Naar de homepage</Link><Link to="/projecten" className="tlink">Bekijk projecten</Link></div>
     </PageHead>
   );
 }

@@ -1,22 +1,21 @@
-import { lazy, Suspense, useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { lazy, Suspense, useEffect, useRef } from "react";
+import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import { CrownTransition } from "./components/CrownTransition";
 import Home from "./pages/Home";
 const pages = {
-  work: () => import("./pages/WorkPage"),
+  projects: () => import("./pages/ProjectsPage"),
   case: () => import("./pages/CasePage"),
-  expertise: () => import("./pages/ExpertisePage"),
+  services: () => import("./pages/ServicesPage"),
   service: () => import("./pages/ServicePage"),
   about: () => import("./pages/AboutPage"),
   contact: () => import("./pages/ContactPage"),
   credits: () => import("./pages/CreditsPage"),
   notFound: () => import("./pages/NotFound"),
 };
-const WorkPage = lazy(pages.work);
+const ProjectsPage = lazy(pages.projects);
 const CasePage = lazy(pages.case);
-const ExpertisePage = lazy(pages.expertise);
+const ServicesPage = lazy(pages.services);
 const ServicePage = lazy(pages.service);
 const AboutPage = lazy(pages.about);
 const ContactPage = lazy(pages.contact);
@@ -34,14 +33,25 @@ function PrefetchPages() {
   return null;
 }
 
+/** Old addresses from the previous demo keep working. */
+function Moved({ to }: { to: string }) {
+  const { slug } = useParams();
+  return <Navigate to={slug ? `${to}/${slug}` : to} replace />;
+}
+
+/** After a page change: back to the top and focus on the page title, so keyboard and screen reader users start there. */
 function ScrollManager() {
   const { pathname, hash } = useLocation();
+  const first = useRef(true);
   useEffect(() => {
     if (hash) {
       const el = document.getElementById(hash.slice(1));
       if (el) { requestAnimationFrame(() => el.scrollIntoView({ block: "start" })); return; }
     }
     window.scrollTo(0, 0);
+    if (first.current) { first.current = false; return; }
+    const t = window.setTimeout(() => document.querySelector<HTMLElement>("h1[tabindex='-1']")?.focus({ preventScroll: true }), 50);
+    return () => window.clearTimeout(t);
   }, [pathname, hash]);
   return null;
 }
@@ -51,17 +61,20 @@ export default function App() {
     <>
       <a href="#main" className="skip">Ga naar de inhoud</a>
       <ScrollManager />
-      <CrownTransition />
       <PrefetchPages />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Suspense fallback={<div data-route-loading className="min-h-[100svh] bg-ink" />}>
+        <Suspense fallback={<div data-route-loading className="min-h-[100svh]" />}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/werk" element={<WorkPage />} />
-          <Route path="/werk/:slug" element={<CasePage />} />
-          <Route path="/expertise" element={<ExpertisePage />} />
-          <Route path="/expertise/:slug" element={<ServicePage />} />
+          <Route path="/diensten" element={<ServicesPage />} />
+          <Route path="/diensten/:slug" element={<ServicePage />} />
+          <Route path="/projecten" element={<ProjectsPage />} />
+          <Route path="/projecten/:slug" element={<CasePage />} />
+          <Route path="/werk" element={<Moved to="/projecten" />} />
+          <Route path="/werk/:slug" element={<Moved to="/projecten" />} />
+          <Route path="/expertise" element={<Moved to="/diensten" />} />
+          <Route path="/expertise/:slug" element={<Moved to="/diensten" />} />
           <Route path="/over-femm" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/beeldverantwoording" element={<CreditsPage />} />

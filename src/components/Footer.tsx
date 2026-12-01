@@ -5,45 +5,46 @@ import { services } from "../content/services";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-night text-ivory">
-      <div className="wrap grid12 gap-y-14 pb-10 pt-[clamp(80px,9vw,140px)]">
-        <div className="col-span-12 md:col-span-4">
-          <Logo className="!w-[190px]" />
-          <p className="h-sm mt-8 max-w-[22ch] text-ivory/90">Creatief full-service evenementenbureau in Amsterdam.</p>
+    <footer className="dark !bg-night">
+      <div className="wrap grid gap-10 pb-10 pt-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div>
+          <Logo />
+          <p className="body mt-5 max-w-[30ch] text-ivory/75">Creatief full-service evenementenbureau in Amsterdam.</p>
         </div>
-        <nav aria-label="Footer" className="col-span-6 md:col-span-2 md:col-start-6">
-          <p className="label text-lilac">Menu</p>
-          <ul className="mt-5 space-y-3">
-            <li><Link className="ulink" to="/">Home</Link></li>
-            {nav.map((n) => <li key={n.to}><Link className="ulink" to={n.to}>{n.label}</Link></li>)}
+        <nav aria-label="Footer">
+          <p className="eyebrow">Menu</p>
+          <ul className="mt-4 space-y-2.5">
+            <li><Link className="hover:underline" to="/">Home</Link></li>
+            {nav.map((n) => <li key={n.to}><Link className="hover:underline" to={n.to}>{n.label}</Link></li>)}
           </ul>
         </nav>
-        <div className="col-span-6 md:col-span-2">
-          <p className="label text-lilac">Expertise</p>
-          <ul className="mt-5 space-y-3">
-            {services.map((s) => <li key={s.slug}><Link className="ulink" to={`/expertise/${s.slug}`}>{s.kind}</Link></li>)}
+        <div>
+          <p className="eyebrow">Diensten</p>
+          <ul className="mt-4 space-y-2.5">
+            {services.map((s) => <li key={s.slug}><Link className="hover:underline" to={`/diensten/${s.slug}`}>{s.title}</Link></li>)}
           </ul>
         </div>
-        <div className="col-span-12 md:col-span-3">
-          <p className="label text-lilac">Contact</p>
-          <ul className="mt-5 space-y-3">
-            <li><a className="ulink whitespace-nowrap" href={site.phoneHref}>{site.phone}</a></li>
-            <li><a className="ulink" href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li className="text-lilac">Amsterdam</li>
-            {site.socials.map((s) => <li key={s.href}><a className="ulink" href={s.href} target="_blank" rel="noreferrer noopener">{s.label}<span className="sr-only"> (opent in nieuw venster)</span></a></li>)}
+        <div>
+          <p className="eyebrow">Contact</p>
+          <ul className="mt-4 space-y-2.5">
+            <li><a className="whitespace-nowrap hover:underline" href={site.phoneHref}>{site.phone}</a></li>
+            <li><a className="hover:underline" href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li className="text-ivory/70">Amsterdam</li>
+          </ul>
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+            {site.socials.map((s) => <li key={s.href}><a className="small uline text-ivory/80 hover:text-ivory" href={s.href} target="_blank" rel="noreferrer noopener">{s.label}<span className="sr-only"> (opent in nieuw venster)</span></a></li>)}
           </ul>
         </div>
-        <div className="small col-span-12 flex flex-col gap-4 border-t border-ivory/10 pt-8 text-lilac md:flex-row md:justify-between">
-          <p className="max-w-[72ch]">Onafhankelijke redesign-demo door JUNE Studio, niet de officiële website van FEMM Agency. Er worden geen gegevens verzonden of opgeslagen. Officiële site: <a className="uline text-ivory" href={site.officialSite}>femmagency.nl</a>.</p>
-          <p className="flex flex-wrap gap-x-6 gap-y-2">
+      </div>
+      <div className="wrap">
+        <div className="small flex flex-col gap-3 border-t border-ivory/10 py-6 text-ivory/60 md:flex-row md:justify-between">
+          <p className="max-w-[70ch]">Onafhankelijke redesign-demo door JUNE Studio, niet de officiële website van FEMM Agency. Officiële site: <a className="uline text-ivory/80" href={site.officialSite}>femmagency.nl</a>.</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-2">
             {site.legal.map((l) => <a key={l.href} className="uline" href={l.href}>{l.label}</a>)}
             <Link className="uline" to="/beeldverantwoording">Beeldverantwoording</Link>
           </p>
         </div>
       </div>
-      <p aria-hidden className="display pointer-events-none select-none whitespace-nowrap text-center text-[30vw] leading-[0.75] text-plum" style={{ marginBottom: "-0.14em" }}>
-        <span>femm</span>
-      </p>
     </footer>
   );
 }

@@ -4,7 +4,7 @@ export const site = {
   tagline: "Event management & marketing",
   descriptor: "Creatief full-service evenementenbureau in Amsterdam",
   city: "Amsterdam",
-  experience: "Ruim 15 jaar ervaring in evenementenorganisatie",
+  experience: "Ruim vijftien jaar ervaring in evenementenorganisatie",
   phone: "+31 6 41 84 42 98",
   phoneHref: "tel:+31641844298",
   email: "info@femmagency.nl",
@@ -21,15 +21,15 @@ export const site = {
 };
 
 export const nav = [
-  { label: "Werk", to: "/werk" },
-  { label: "Expertise", to: "/expertise" },
+  { label: "Diensten", to: "/diensten" },
+  { label: "Projecten", to: "/projecten" },
   { label: "Over FEMM", to: "/over-femm" },
   { label: "Contact", to: "/contact" },
 ];
 
 /** The eight promises listed under "Onze werkwijze" on femmagency.nl/femm-agency, lightly shortened. */
 export const promises = [
-  "Meer dan 15 jaar ervaring binnen evenementenorganisatie",
+  "Ruim vijftien jaar ervaring in evenementenorganisatie",
   "Op de hoogte van trends en ontwikkelingen in de eventbranche",
   "Unieke, creatieve concepten: maatwerk met lef",
   "Van concept tot uitvoering, tot in detail verzorgd",

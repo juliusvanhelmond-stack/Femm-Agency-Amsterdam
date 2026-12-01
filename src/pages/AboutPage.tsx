@@ -1,84 +1,79 @@
 import { Link } from "react-router-dom";
 import { PageHead } from "../components/PageHead";
-import { Arrow, Reveal } from "../components/Reveal";
+import { Img } from "../components/Img";
+import { SectionHead } from "../components/Reveal";
 import { network, phases, promises, site } from "../content/site";
 import { usePageMeta } from "../lib/hooks";
 
 export default function AboutPage() {
-  usePageMeta("Over FEMM", "Over Mirjam en FEMM Agency: ruim 15 jaar ervaring in evenementenorganisatie en een werkwijze in drie fasen: Inspiratie, Creatie, Organisatie.");
+  usePageMeta("Over FEMM", "Maak kennis met Mirjam en FEMM Agency: een creatief evenementenbureau in Amsterdam met ruim vijftien jaar ervaring, een vast aanspreekpunt en een werkwijze in drie fasen.");
   return (
     <>
-      <PageHead label="Over FEMM" title={["Alles draait om", <em key="b">beleving.</em>]} lede="Met je gasten in het middelpunt. Van concept tot “the day after”." />
+      <PageHead tone="blush" eyebrow="Over FEMM" title="Een evenementenbureau met een vast gezicht" lede="Bij FEMM draait alles om beleving, met jouw gasten in het middelpunt. Van het eerste idee tot de dag erna." />
 
-      <section aria-labelledby="mirjam-t" className="light section">
-        <div className="wrap grid12 gap-y-12">
-          <div className="col-span-12 md:col-span-5">
-            <p className="label text-mauve">Het gezicht van FEMM</p>
-            <h2 id="mirjam-t" className="h-xl mt-6">Mirjam</h2>
-            <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-6">
-              <div><dt className="label text-mauve">Plek</dt><dd className="mt-2">Amsterdam</dd></div>
-              <div><dt className="label text-mauve">Ervaring</dt><dd className="mt-2">Ruim 15 jaar</dd></div>
-              <div><dt className="label text-mauve">Bel</dt><dd className="mt-2"><a className="uline whitespace-nowrap" href={site.phoneHref}>{site.phone}</a></dd></div>
-            </dl>
+      <section aria-labelledby="mirjam-title" className="section">
+        <div className="wrap grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
+          <div>
+            <h2 id="mirjam-title" className="h2">Mirjam, het gezicht van FEMM</h2>
+            <p className="body measure mt-5 text-ink/80">FEMM Agency is een creatief full-service evenementenbureau in Amsterdam, met ruim vijftien jaar ervaring in het organiseren van publieksevenementen, bedrijfsevenementen, bruiloften en privéfeesten.</p>
+            <p className="body measure mt-4 text-ink/80">Mirjam is je vaste aanspreekpunt. Ze luistert eerst, denkt mee en komt met ideeën die bij jou passen. Daarna neemt ze de organisatie uit handen. Voor elke opdracht stelt ze het juiste team samen uit een netwerk van specialisten, van locatie en catering tot techniek en entertainment.</p>
+            <p className="body measure mt-4 text-ink/80">In reviews noemen opdrachtgevers, bruidsparen en leveranciers steeds hetzelfde: rust onder druk, heldere communicatie, creatieve ideeën en oog voor het kleinste detail.</p>
+            <figure className="mt-8 border-l-2 border-lilac pl-5">
+              <blockquote lang="en"><p className="body text-ink/85">“Mirjam is an event organiser you can rely on: she is professional and calm.”</p></blockquote>
+              <figcaption className="small mt-2 text-ink/60">Oliviana &amp; Ruben, bruidspaar</figcaption>
+            </figure>
           </div>
-          <Reveal className="col-span-12 md:col-span-6 md:col-start-7 md:self-end">
-            <p className="h-sm">Opdrachtgevers, bruidsparen en leveranciers noemen steeds hetzelfde: rust onder druk, heldere communicatie, creatieve ideeën en oog voor het kleinste detail.</p>
-            <p className="body mt-6 text-ink/75">FEMM is een creatief full-service evenementenbureau. Per opdracht wordt het juiste team leveranciers samengesteld uit een vast netwerk van specialisten. Jij houdt één aanspreekpunt.</p>
-          </Reveal>
+          <figure>
+            <div className="frame aspect-[4/5]"><Img id="table-namecard" sizes="(min-width: 768px) 40vw, 100vw" className="absolute inset-0" /></div>
+            <figcaption className="small mt-2 text-ink/55">Sfeerbeeld, geen FEMM-project.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section id="werkwijze" aria-labelledby="ww-t" className="section scroll-mt-20 bg-ink">
+      <section id="werkwijze" aria-labelledby="ww-title" className="mist section scroll-mt-20">
         <div className="wrap">
-          <p className="label text-gold">Werkwijze</p>
-          <h2 id="ww-t" className="h-lg mt-6 max-w-[16ch]">Drie fasen, <em>één aanspreekpunt.</em></h2>
-          <ol className="relative mt-20 grid gap-14 md:grid-cols-3 md:gap-10">
-            <span aria-hidden className="absolute left-[6px] top-2 hidden h-px w-full bg-gold/40 md:block" />
-            {phases.map((p, i) => (
-              <Reveal as="li" key={p.name} delay={i * 0.12} className="relative pl-10 md:pl-0 md:pt-12">
-                <span aria-hidden className="absolute left-0 top-1 h-[13px] w-[13px] rounded-full bg-gold md:top-[2px]" />
-                <span aria-hidden className="absolute bottom-0 left-[6px] top-6 w-px bg-gold/40 md:hidden" />
-                <p className="label text-gold">Fase {i + 1}</p>
-                <h3 className="h-md mt-4">{p.name}</h3>
-                <p className="lead mt-5">{p.short}</p>
-                {p.long.map((t) => <p key={t} className="body mt-4 text-ivory/75">{t}</p>)}
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section aria-labelledby="why-t" className="bone section">
-        <div className="wrap">
-          <p className="label text-mauve">Waarom FEMM</p>
-          <h2 id="why-t" className="h-lg mt-6">Acht <em>beloftes</em></h2>
-          <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {promises.map((p, i) => (
-              <Reveal as="li" key={p} delay={(i % 4) * 0.06} className="rounded-[22px] bg-ivory p-8">
-                <p className="display text-[44px] leading-none text-mauve">{String(i + 1).padStart(2, "0")}</p>
-                <p className="h-sm mt-6 text-[24px]">{p}</p>
-              </Reveal>
+          <SectionHead id="ww-title" eyebrow="Werkwijze" title="Zo werken we samen" intro="Drie fasen, één aanspreekpunt. Tot en met de dag erna." />
+          <ul className="mt-10 grid gap-5 md:grid-cols-3">
+            {phases.map((p) => (
+              <li key={p.name} className="rounded-[var(--radius)] bg-ivory p-7">
+                <h3 className="h3">{p.name}</h3>
+                <p className="body mt-3 text-ink/80">{p.short}</p>
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section aria-labelledby="net-t" className="light section">
-        <div className="wrap grid12 gap-y-10">
-          <div className="col-span-12 md:col-span-5">
-            <p className="label text-mauve">Netwerk</p>
-            <h2 id="net-t" className="h-lg mt-6">Per opdracht het <em>juiste team</em></h2>
-          </div>
-          <ul className="col-span-12 flex flex-wrap content-end gap-3 md:col-span-6 md:col-start-7">
-            {network.map((n) => <li key={n} className="rounded-full px-5 py-3 ring-1 ring-ink/20">{n}</li>)}
+      <section aria-labelledby="why-title" className="section">
+        <div className="wrap grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+          <SectionHead id="why-title" eyebrow="Waarom FEMM" title="Waar je op kunt rekenen" />
+          <ul className="grid gap-x-8 sm:grid-cols-2">
+            {promises.map((p) => (
+              <li key={p} className="body flex gap-3 border-b border-ink/10 py-3.5">
+                <svg viewBox="0 0 16 16" className="mt-[0.35em] h-4 w-4 shrink-0 text-mauve" aria-hidden><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <span>{p}</span>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
 
-      <section className="bg-ink py-24">
+      <section aria-labelledby="net-title" className="sand section">
+        <div className="wrap grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+          <SectionHead id="net-title" eyebrow="Netwerk" title="Per opdracht het juiste team" />
+          <ul className="flex flex-wrap content-start gap-2">
+            {network.map((n) => <li key={n} className="rounded-full bg-ivory px-4 py-2 text-[15px]">{n}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="cta-title" className="section">
         <div className="wrap flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <p className="h-lg max-w-[14ch]">Maak kennis met <em>FEMM.</em></p>
-          <Link to="/contact" className="btn btn-gold">Let’s meet <Arrow /></Link>
+          <div>
+            <h2 id="cta-title" className="h2">Kennismaken met FEMM?</h2>
+            <p className="body mt-3 text-ink/75">Bel <a className="uline whitespace-nowrap" href={site.phoneHref}>{site.phone}</a> of plan een vrijblijvend gesprek.</p>
+          </div>
+          <Link to="/contact" className="btn btn-primary">Plan een kennismaking</Link>
         </div>
       </section>
     </>

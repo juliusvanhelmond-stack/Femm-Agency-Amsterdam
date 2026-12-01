@@ -4,6 +4,36 @@ Onafhankelijke redesign-demo door JUNE Studio voor FEMM Agency (creatief full-se
 Niet de officiële website, niet gepubliceerd op femmagency.nl, `noindex` op elke pagina (meta, `robots.txt`, `X-Robots-Tag` in `vercel.json`).
 Geen tracking, geen analytics, geen cookies, geen backend. Opgesteld op 27 november 2026.
 
+## Ronde "less is more" (1 december 2026)
+
+Briefing: de site was creatief maar te druk, te groot en te donker. Uitgangspunt nu: rust, warmte en een duidelijke
+hiërarchie, met de events en de mensen achter FEMM centraal. Het design ondersteunt, het is niet de hoofdact.
+
+- **Design system** (`src/styles/index.css`): lichte, warme ondergronden (ivoor, lila mist, blush, zand) rond het
+  FEMM-violet en logolila; donker alleen voor header, hero-overlay en footer. Eén rustige typeschaal
+  (h1 34–58px, h2 27–40px, h3 19–22px, body 17px), korte regellengtes, consistente sectiepadding.
+  Knoppen compact (44px, zinsopbouw, geen letterspacing): primair (inkt) en een tekstlink met pijl als secundair.
+- **Weggehaald**: kroon-intro en paginaovergangen, zwevende foto bij Expertise, "Bekijk de case"-cursor, zoom-parallax,
+  stapelkaarten, sticky steps, woord-voor-woord-onthulling, scrollanimaties, parallax in de hero, decoratieve
+  "femm"-woordmerk in de footer. Ook `motion`, `gsap` en `lucide-react` (JS: ca. 169 kB → ca. 72 kB gzip).
+- **Geen cijfers als designelement**: geen nummering (01–04, fase 1–3, beloftes, instapmanieren), geen tellers of
+  kerncijfers; "15+ jaar" en "10-jarig" uitgeschreven. Alleen functionele cijfers blijven (telefoon, aantal gasten
+  als feit, beeldbron, formulieropties).
+- **Structuur**: Home, Diensten (`/diensten`), dienstpagina's (`/diensten/:slug`), Projecten (`/projecten`),
+  casepagina's (`/projecten/:slug`), Over FEMM, Contact. Oude adressen (`/werk`, `/expertise`) sturen door.
+- **Homepage**: hero met rustig wisselende foto's (5,5 s, crossfade, kleine pauzeknop, geen balk eronder), korte
+  persoonlijke introductie, compact dienstenoverzicht, drie uitgelichte projecten (foto los, tekst eronder),
+  namenband "Met trots samengewerkt met", compacte reviews, uitnodigende afsluiting.
+- **Reviews**: alleen tekst, naam en sterren. Sterren staan alleen als de echte score per review bekend is
+  (`rating` in `src/content/reviews.ts`); die is nog niet per review geverifieerd, dus nu zonder sterren.
+- **Nog nodig van FEMM**: authentieke foto's van Mirjam, het team en eigen events (nu sfeer- en locatiebeelden),
+  de sterrenscore per review, en echte logo's voor de namenband (nu namen als tekst).
+- **Gecontroleerd**: `tsc`, `eslint`, `vite build`; `qa/shoot.cjs` op 390, 820 en 1440 px voor alle routes
+  (geen overflow, geen console- of netwerkfouten, één h1 per pagina); scan op zichtbare cijfers en cursor-effecten.
+
+De secties hieronder beschrijven eerdere rondes; wat daar staat over kroon-overgang, zwevende foto, case-label,
+21st-componenten en nummering geldt niet meer.
+
 ## 0a. Extra beleving: kroon-overgang, zwevende foto, case-label
 
 - **Kroon-overgang** (`src/components/CrownTransition.tsx`). Eerste bezoek per sessie (sessionStorage): donker scherm, een lichtpunt in de vorm van de FEMM-kroon groeit versnellend tot het scherm vrij is (0,75 s, start direct, wacht nergens op). Interne links: de kroon sluit (0,45 s), de route wisselt en scrollt naar boven terwijl het scherm donker is, de kroon opent weer (0,45 s). Cmd/ctrl/shift-klik, nieuwe tabbladen, downloads, externe links, links binnen dezelfde pagina en terug/vooruit blijven zonder overgang. Na elke paginawissel krijgt de h1 de focus. Reduced motion: geen intro, pagina's wisselen direct. De kroon is een vereenvoudigde SVG naar de kroon in het logo, met een dunne gouden rand. Deze opening vervangt de volgspot uit de vorige hero-versie, zodat er niet twee intro's na elkaar spelen.

@@ -1,14 +1,13 @@
 import type { ReactNode } from "react";
-import { MaskLines, Reveal } from "./Reveal";
 
-/** Opening of every sub page: label, a large serif title and one sentence. */
-export function PageHead({ label, title, lede, children }: { label: string; title: ReactNode[]; lede?: ReactNode; children?: ReactNode }) {
+/** Opening of every sub page: small eyebrow, a calm h1 and one sentence. Light, compact, consistent. */
+export function PageHead({ eyebrow, title, lede, children, tone = "mist" }: { eyebrow?: ReactNode; title: ReactNode; lede?: ReactNode; children?: ReactNode; tone?: "mist" | "blush" | "ivory" }) {
   return (
-    <section aria-labelledby="page-title" className="relative overflow-hidden bg-ink pb-[clamp(64px,8vw,120px)] pt-[clamp(150px,16vw,220px)]">
+    <section aria-labelledby="page-title" className={`${tone === "ivory" ? "" : tone} pb-[clamp(48px,6vw,80px)] pt-[clamp(128px,13vw,168px)]`}>
       <div className="wrap">
-        <p className="label text-gold">{label}</p>
-        <MaskLines as="h1" id="page-title" className="h-xl mt-6 max-w-[14ch]" lines={title} />
-        {lede ? <Reveal delay={0.2} className="mt-8 max-w-[52ch]"><p className="lead text-ivory/85">{lede}</p></Reveal> : null}
+        {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+        <h1 id="page-title" tabIndex={-1} className="h1 mt-3 max-w-[20ch] outline-none">{title}</h1>
+        {lede ? <p className="lead mt-5 max-w-[56ch] text-ink/75">{lede}</p> : null}
         {children}
       </div>
     </section>

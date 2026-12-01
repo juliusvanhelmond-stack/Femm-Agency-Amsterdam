@@ -1,180 +1,74 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { Arrow } from "../Reveal";
 import { Img, src } from "../Img";
+import { Arrow } from "../Reveal";
 import { usePreferStill } from "../../lib/hooks";
-import { site } from "../../content/site";
 
-/** One sfeerbeeld per kind of event FEMM organises; the label links to that expertise page. */
-const slides = [
-  { id: "stage-yellow", label: "Publieksevenementen", slug: "publieksevenementen" },
-  { id: "conference-audience", label: "Bedrijfsevenementen", slug: "bedrijfsevenementen" },
-  { id: "wedding-tables-lights", label: "Bruiloften", slug: "bruiloften" },
-  { id: "dinner-candles", label: "Privé-evenementen", slug: "prive-evenementen" },
-  { id: "crowd-hearts", label: "Marketing en communicatie", slug: "marketing" },
-];
-const HOLD = 3400; // ms per picture
+/** One sfeerbeeld per kind of event FEMM organises. They fade into each other slowly. */
+const slides = ["stage-yellow", "wedding-tables-lights", "conference-audience", "dinner-candles", "crowd-hearts"];
+const HOLD = 5500; // ms per picture: calm enough to read the headline while the pictures change
 
 /**
- * Opening scene: the headline lands letter by letter (on a first visit the crown transition opens the
- * light on it, see CrownTransition). Then the picture cuts through the five kinds of events
- * FEMM makes, each with its own label and a progress rail you can click. The cycle can be paused; with
- * reduced motion or data saver it is one still picture and nothing moves. All pictures are licensed
- * sfeerbeelden, not FEMM projects, and the caption says so.
+ * Homepage opening. The photography sets the mood; the text says plainly what FEMM does.
+ * One small pause button (moving content longer than five seconds needs one). With reduced motion or
+ * data saver it is one still picture.
  */
 export function Hero() {
-  const reduced = useReducedMotion();
   const still = usePreferStill();
-  const ref = useRef<HTMLElement>(null);
   const [i, setI] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
-  const [playing, setPlaying] = useState(false);
-
-  // scroll: the scene steps back into a framed picture
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const inset = useTransform(scrollYProgress, [0, 0.85], [0, 6]);
-  const radius = useTransform(scrollYProgress, [0, 0.85], [0, 28]);
-  const clip = useTransform([inset, radius], ([a, r]) => `inset(${a}% ${a}% ${a}% ${a}% round ${r}px)`);
-  const textY = useTransform(scrollYProgress, [0, 0.8], [0, -90]);
-  const textO = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-
-  useEffect(() => setPlaying(!still), [still]);
-
-  const go = (n: number) => {
-    setPrev(i);
-    setI((n + slides.length) % slides.length);
-  };
+  const [playing, setPlaying] = useState(true);
+  const run = playing && !still;
 
   useEffect(() => {
-    if (!playing) return;
-    const t = window.setTimeout(() => go(i + 1), HOLD);
+    if (!run) return;
+    const t = window.setTimeout(() => { setPrev(i); setI((i + 1) % slides.length); }, HOLD);
     return () => window.clearTimeout(t);
-  });
+  }, [i, run]);
 
-  // warm the next picture so a cut never shows an empty frame
+  // warm the next picture so a change never shows an empty frame
   useEffect(() => {
+    if (!run) return;
     const img = new Image();
-    img.src = src(slides[(i + 1) % slides.length].id, 1920);
-  }, [i]);
-
-  const word = (w: string, start: number, cls = "") => (
-    <span className={`inline-block overflow-hidden pb-[0.08em] align-bottom ${cls}`}>
-      {[...w].map((ch, k) => (
-        <motion.span
-          key={k}
-          className="inline-block"
-          initial={reduced ? false : { y: "105%" }}
-          animate={{ y: "0%" }}
-          transition={{ duration: 0.8, delay: start + k * 0.03, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {ch}
-        </motion.span>
-      ))}
-    </span>
-  );
-
-  const s = slides[i];
+    img.src = src(slides[(i + 1) % slides.length], 1920);
+  }, [i, run]);
 
   return (
-    <section ref={ref} aria-labelledby="hero-title" className="relative h-[100svh] min-h-[640px] overflow-hidden bg-ink">
-      <motion.div className="absolute inset-0 overflow-hidden" style={reduced ? undefined : { clipPath: clip }}>
-        {prev !== null && prev !== i && (
-          <div key={`p${prev}`} className="absolute inset-0">
-            <Img id={slides[prev].id} alt="" priority className="absolute inset-0" imgClassName="cover scale-100" />
+    <section aria-labelledby="hero-title" className="dark relative h-[86svh] min-h-[560px] max-h-[880px] overflow-hidden">
+      <div aria-hidden className="absolute inset-0">
+        {slides.map((id, k) => (k === i || k === prev ? (
+          <div key={id} className="absolute inset-0 transition-opacity duration-[1400ms] ease-out" style={{ opacity: k === i ? 1 : 0 }}>
+            <Img id={id} alt="" priority={k === 0} sizes="100vw" className="absolute inset-0" />
           </div>
-        )}
-        <motion.div
-          key={i}
-          className="absolute inset-0"
-          initial={prev === null || reduced ? false : { clipPath: "inset(0 0 100% 0)" }}
-          animate={{ clipPath: "inset(0 0 0% 0)" }}
-          transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
-        >
-          <motion.div
-            className="absolute inset-0"
-            initial={reduced ? false : { scale: 1.14 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: (HOLD + 900) / 1000 + (prev === null ? 0.8 : 0), ease: "linear" }}
-          >
-            <Img id={s.id} priority className="absolute inset-0" />
-          </motion.div>
-        </motion.div>
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_0_38/0.6)_0%,rgb(10_0_38/0.12)_38%,rgb(10_0_38/0.9)_100%)]" />
-        <div aria-hidden className="grain absolute inset-0" />
-      </motion.div>
+        ) : null))}
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(10_0_38/0.78)_0%,rgb(10_0_38/0.45)_45%,rgb(10_0_38/0.1)_80%),linear-gradient(0deg,rgb(10_0_38/0.55)_0%,transparent_45%)]" />
+      </div>
 
-      <motion.div className="wrap relative flex h-full flex-col justify-end pb-8 pt-32 md:pb-10" style={reduced ? undefined : { y: textY, opacity: textO }}>
-        <motion.p className="label hidden text-gold sm:block" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}>
-          {site.descriptor}
-        </motion.p>
-        <h1 id="hero-title" className="h-xl max-w-[12ch] sm:mt-5">
-          <span className="sr-only">Events die je voelt.</span>
-          <span aria-hidden className="block">
-            {word("Events", 0.35)} {word("die", 0.53)} {word("je", 0.62)}
-          </span>
-          <span aria-hidden className="block">{word("voelt.", 0.8, "text-gold")}</span>
-        </h1>
+      <div className="wrap relative flex h-full flex-col justify-end pb-[clamp(40px,7vh,72px)] pt-28">
+        <p className="eyebrow">Evenementenbureau in Amsterdam</p>
+        <h1 id="hero-title" tabIndex={-1} className="h1 mt-3 max-w-[16ch] outline-none">Events die je voelt, tot in detail verzorgd.</h1>
+        <p className="lead mt-5 max-w-[46ch] text-ivory/85">Festivals, bedrijfsevents, bruiloften en privéfeesten. Wij bedenken, organiseren en regelen alles, van het eerste idee tot de dag erna.</p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <Link to="/contact" className="btn btn-primary">Plan een kennismaking</Link>
+          <Link to="/projecten" className="tlink">Bekijk projecten <Arrow /></Link>
+        </div>
+      </div>
 
-        <motion.div
-          className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
-          initial={reduced ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: reduced ? 0 : 1.05, duration: 0.7 }}
+      {!still ? (
+        <button
+          type="button"
+          onClick={() => setPlaying((p) => !p)}
+          className="absolute bottom-5 right-[var(--gutter)] grid h-9 w-9 place-items-center rounded-full bg-ink/40 text-ivory ring-1 ring-ivory/30 backdrop-blur-sm transition-colors hover:bg-ink/70"
+          aria-label={playing ? "Pauzeer de wisselende foto’s" : "Speel de wisselende foto’s af"}
+          aria-pressed={!playing}
         >
-          <p className="lead max-w-[36ch] text-ivory/90">Van eerste idee tot the day after. Festivals, bedrijfsevents, bruiloften en privéfeesten, tot in detail verzorgd.</p>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link to="/werk" className="btn btn-gold">Ontdek ons werk <Arrow /></Link>
-            <Link to="/contact" className="btn btn-line text-ivory">Let’s meet</Link>
-          </div>
-        </motion.div>
-
-        {/* what you see now: one of FEMM's five kinds of events */}
-        <motion.div
-          className="mt-10 border-t border-ivory/20 pt-5"
-          initial={reduced ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: reduced ? 0 : 1.3, duration: 0.6 }}
-        >
-          <div className="flex items-center gap-4">
-            <span className="label tabular-nums text-lilac">{String(i + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
-            <Link to={`/expertise/${s.slug}`} className="ulink min-w-0 truncate text-[15px] font-semibold [font-stretch:112%]" aria-live="polite">
-              {s.label} →
-            </Link>
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              className="ml-auto grid h-11 w-11 shrink-0 place-items-center rounded-full ring-1 ring-ivory/40 transition-colors hover:bg-ivory hover:text-ink"
-              aria-label={playing ? "Pauzeer de beeldwissel" : "Speel de beeldwissel af"}
-              aria-pressed={!playing}
-            >
-              {playing ? (
-                <svg viewBox="0 0 18 18" className="h-4 w-4" aria-hidden><path d="M6 4v10M12 4v10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
-              ) : (
-                <svg viewBox="0 0 18 18" className="h-4 w-4" aria-hidden><path d="M6 4l8 5-8 5z" fill="currentColor" /></svg>
-              )}
-            </button>
-          </div>
-          <div className="mt-4 grid grid-cols-5 gap-2" role="group" aria-label="Kies een soort evenement">
-            {slides.map((sl, k) => (
-              <button key={sl.id} type="button" onClick={() => go(k)} className="group py-2" aria-label={`Toon ${sl.label}`} aria-current={k === i}>
-                <span className="block h-[2px] overflow-hidden bg-ivory/25 transition-colors group-hover:bg-ivory/50">
-                  <span
-                    key={k === i ? `${i}-${playing}` : k}
-                    className="block h-full origin-left bg-gold"
-                    style={{
-                      transform: k < i ? "scaleX(1)" : "scaleX(0)",
-                      ...(k === i ? (playing ? { animation: `hero-rail ${HOLD}ms linear forwards` } : { transform: "scaleX(1)" }) : {}),
-                    }}
-                  />
-                </span>
-                <span className="mt-2 hidden truncate text-left text-[12px] text-ivory/60 transition-colors group-hover:text-ivory group-aria-[current=true]:text-ivory lg:block">{sl.label}</span>
-              </button>
-            ))}
-          </div>
-          <p className="mt-3 text-[12px] text-lilac/70">Sfeerbeelden onder licentie, geen FEMM-projecten.</p>
-        </motion.div>
-      </motion.div>
+          {playing ? (
+            <svg viewBox="0 0 18 18" className="h-3.5 w-3.5" aria-hidden><path d="M6 4v10M12 4v10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+          ) : (
+            <svg viewBox="0 0 18 18" className="h-3.5 w-3.5" aria-hidden><path d="M6 4l8 5-8 5z" fill="currentColor" /></svg>
+          )}
+        </button>
+      ) : null}
     </section>
   );
 }

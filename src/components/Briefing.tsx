@@ -58,16 +58,15 @@ export function Briefing({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }
   const H = headingLevel;
 
   return (
-    <section id="briefing" aria-labelledby={id("t")} className="light section scroll-mt-20">
-      <div className="wrap grid12 gap-y-16">
-        <div className="col-span-12 lg:col-span-7">
-          <p className="label text-mauve">Eventbriefing</p>
-          <H id={id("t")} className="h-lg mt-6">Begin je <em>draaiboek.</em></H>
-          <p className="lead mt-6 max-w-[48ch]">Vul in wat je al weet. Een budget hoeft nog niet: dat bespreken we in de kennismaking.</p>
+    <section id="briefing" aria-labelledby={id("t")} className="section scroll-mt-20">
+      <div className="wrap grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+        <div>
+          <H id={id("t")} className="h2">Vertel ons over je event</H>
+          <p className="body mt-3 max-w-[52ch] text-ink/75">Vul in wat je al weet. Een budget hoeft nog niet: dat bespreken we in de kennismaking.</p>
 
-          <form ref={form} noValidate onSubmit={submit} className="mt-12 space-y-9" aria-describedby={id("privacy")}>
+          <form ref={form} noValidate onSubmit={submit} className="mt-10 space-y-7" aria-describedby={id("privacy")}>
             <fieldset aria-describedby={errors.type ? id("type-err") : undefined}>
-              <legend className="mb-4 font-semibold">Wat voor event? <span className="font-normal text-ink/60">(verplicht)</span></legend>
+              <legend className="mb-3 font-medium">Wat voor event? <span className="font-normal text-ink/55">(verplicht)</span></legend>
               <div className="flex flex-wrap gap-2">
                 {types.map((t, i) => (
                   <span key={t} className="relative">
@@ -78,63 +77,63 @@ export function Briefing({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }
               </div>
               {err("type")}
             </fieldset>
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2">
               <div className="field">
-                <label htmlFor={id("date")} className="font-semibold">Gewenste datum <span className="font-normal text-ink/60">(optioneel)</span></label>
+                <label htmlFor={id("date")}>Gewenste datum <span className="font-normal text-ink/55">(optioneel)</span></label>
                 <input id={id("date")} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
               </div>
               <div className="field">
-                <label htmlFor={id("size")} className="font-semibold">Omvang <span className="font-normal text-ink/60">(optioneel)</span></label>
+                <label htmlFor={id("size")}>Aantal gasten <span className="font-normal text-ink/55">(optioneel)</span></label>
                 <select id={id("size")} value={size} onChange={(e) => setSize(e.target.value)}>
                   <option value="">Kies een indicatie…</option>
                   {sizes.map((s) => <option key={s}>{s}</option>)}
                 </select>
               </div>
               <div className="field">
-                <label htmlFor={id("name")} className="font-semibold">Naam <span className="font-normal text-ink/60">(verplicht)</span></label>
-                <input id={id("name")} data-field="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Voornaam Achternaam…" aria-invalid={!!errors.name} aria-describedby={errors.name ? id("name-err") : undefined} />
+                <label htmlFor={id("name")}>Naam <span className="font-normal text-ink/55">(verplicht)</span></label>
+                <input id={id("name")} data-field="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!errors.name} aria-describedby={errors.name ? id("name-err") : undefined} />
                 {err("name")}
               </div>
               <div className="field">
-                <label htmlFor={id("email")} className="font-semibold">E-mail <span className="font-normal text-ink/60">(verplicht)</span></label>
-                <input id={id("email")} data-field="email" type="email" inputMode="email" autoComplete="email" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="naam@bedrijf.nl…" aria-invalid={!!errors.email} aria-describedby={errors.email ? id("email-err") : undefined} />
+                <label htmlFor={id("email")}>E-mail <span className="font-normal text-ink/55">(verplicht)</span></label>
+                <input id={id("email")} data-field="email" type="email" inputMode="email" autoComplete="email" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!errors.email} aria-describedby={errors.email ? id("email-err") : undefined} />
                 {err("email")}
               </div>
             </div>
             <div className="field">
-              <label htmlFor={id("msg")} className="font-semibold">Je idee <span className="font-normal text-ink/60">(verplicht)</span></label>
-              <textarea id={id("msg")} data-field="message" value={message} onChange={(e) => setMessage(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) form.current?.requestSubmit(); }} placeholder="Een jubileum voor ons team, in het najaar, ergens aan het water…" aria-invalid={!!errors.message} aria-describedby={errors.message ? id("message-err") : undefined} />
+              <label htmlFor={id("msg")}>Je idee <span className="font-normal text-ink/55">(verplicht)</span></label>
+              <textarea id={id("msg")} data-field="message" value={message} onChange={(e) => setMessage(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) form.current?.requestSubmit(); }} placeholder="Bijvoorbeeld: een jubileum voor ons team, in het najaar, ergens aan het water." aria-invalid={!!errors.message} aria-describedby={errors.message ? id("message-err") : undefined} />
               {err("message")}
             </div>
-            <p id={id("privacy")} className="small max-w-[62ch] text-ink/70">Privacy: deze demo verstuurt en bewaart niets. De knop opent je eigen e-mailprogramma met je briefing als concept aan {site.email}. Jij beslist of je hem verstuurt.</p>
-            <div className="flex flex-wrap items-center gap-5">
-              <button type="submit" className="btn btn-ink">Open als e-mail <Arrow /></button>
-              <a className="uline" href={site.phoneHref}>of bel {site.phone}</a>
+            <p id={id("privacy")} className="small max-w-[62ch] text-ink/65">Deze demo verstuurt en bewaart niets. De knop opent je eigen e-mailprogramma met je bericht als concept aan {site.email}. Jij beslist of je het verstuurt.</p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <button type="submit" className="btn btn-primary">Open als e-mail</button>
+              <a className="tlink whitespace-nowrap" href={site.phoneHref}>Of bel {site.phone} <Arrow /></a>
             </div>
             <p role="status" aria-live="polite" className="min-h-[1.5em] font-medium">
-              {opened ? `Je e-mailprogramma is geopend met je briefing als concept. Er is niets via deze website verstuurd. Opende er niets? Mail dan naar ${site.email}.` : ""}
+              {opened ? `Je e-mailprogramma is geopend met je bericht als concept. Er is niets via deze website verstuurd. Opende er niets? Mail dan naar ${site.email}.` : ""}
             </p>
           </form>
         </div>
 
-        <aside aria-label="Voorbeeld van je draaiboek" className="col-span-12 lg:col-span-4 lg:col-start-9">
-          <div className="sticky top-28 rounded-[24px] bg-ink p-8 text-ivory md:p-10">
-            <p className="label text-gold">Draaiboek · FEMM Agency</p>
-            <p className="h-md mt-6">{type || "Jouw event"}{first ? <> voor <em>{first}</em></> : null}</p>
-            <p className="small mt-3 text-lilac">{date ? nlDate(date) : "Datum nog open"} · {size || "omvang nog open"}</p>
-            <ol className="mt-10 space-y-6">
+        <aside aria-label="Samenvatting van je aanvraag" className="lg:pt-2">
+          <div className="mist sticky top-24 rounded-[var(--radius)] p-7">
+            <p className="eyebrow">Jouw aanvraag</p>
+            <p className="h3 mt-3">{type || "Jouw event"}{first ? <> voor {first}</> : null}</p>
+            <p className="small mt-1 text-ink/65">{date ? nlDate(date) : "Datum nog open"} · {size ? size.toLowerCase() : "aantal gasten nog open"}</p>
+            <h3 className="small mt-7 font-semibold">Wat er daarna gebeurt</h3>
+            <ul className="mt-3 space-y-4">
               {[
                 ["Inspiratie", `Kennismaking${first ? ` met ${first}` : ""}: doelen, gasten, wensen en budget.`],
-                ["Creatie", `Maatwerkconcept voor ${type ? type.toLowerCase() : "je event"}, met moodboard en offerte.`],
-                ["Organisatie", `Regie, leveranciers en uitvoering${date ? ` op ${nlDate(date)}` : ""}.`],
-                ["The day after", "Nazorg en afronding."],
+                ["Creatie", `Een concept op maat voor ${type ? type.toLowerCase() : "je event"}, met moodboard en offerte.`],
+                ["Organisatie", `Regie, leveranciers en uitvoering${date ? ` op ${nlDate(date)}` : ""}, tot en met de dag erna.`],
               ].map(([t, d]) => (
-                <li key={t} className="border-l border-gold/50 pl-5">
+                <li key={t} className="border-l-2 border-lilac pl-4">
                   <p className="font-semibold">{t}</p>
-                  <p className="small mt-1 text-ivory/75">{d}</p>
+                  <p className="small mt-0.5 text-ink/70">{d}</p>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </aside>
       </div>

@@ -8,6 +8,6 @@ export default defineConfig({
     target: "es2020",
     cssCodeSplit: true,
     // vendor libraries in their own cacheable chunks
-    rollupOptions: { output: { manualChunks: { gsap: ["gsap"], motion: ["motion"], react: ["react", "react-dom", "react-router-dom"] } } },
+    rollupOptions: { output: { manualChunks: { react: ["react", "react-dom", "react-router-dom"] } } },
   },
 });

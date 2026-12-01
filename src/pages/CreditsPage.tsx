@@ -6,8 +6,8 @@ export default function CreditsPage() {
   usePageMeta("Beeldverantwoording", "Bron, maker, licentie en relatie tot FEMM Agency van iedere foto in deze redesign-demo.");
   return (
     <>
-      <PageHead label="Beeldverantwoording" title={["Waar de beelden", <em key="v">vandaan komen.</em>]} lede="Geen AI-beeld. Bijna alle foto’s zijn gelicentieerde sfeer- en locatiebeelden uit open collecties. Ze tonen de wereld rond FEMM, niet FEMM’s eigen events." />
-      <section className="light section">
+      <PageHead eyebrow="Beeldverantwoording" title="Waar de beelden vandaan komen" lede="Geen AI-beeld. Bijna alle foto’s zijn gelicentieerde sfeer- en locatiebeelden uit open collecties. Ze tonen de wereld rond FEMM, niet FEMM’s eigen events." />
+      <section className="section">
         <div className="wrap overflow-x-auto">
           <table className="small w-full min-w-[760px] border-collapse text-left">
             <thead><tr className="border-b-2 border-ink"><th scope="col" className="py-3 pr-4">Beeld</th><th scope="col" className="py-3 pr-4">Maker en licentie</th><th scope="col" className="py-3 pr-4">Relatie tot FEMM</th><th scope="col" className="py-3">Bron</th></tr></thead>
@@ -20,10 +20,10 @@ export default function CreditsPage() {
                   <td className="py-3"><a className="uline break-all" href={m.page}>{m.via ?? "bron"}</a></td>
                 </tr>
               ))}
-              <tr className="align-top"><td className="py-3 pr-4">Beeldwissel op de homepage</td><td className="py-3 pr-4">Vijf van de foto’s hierboven, getoond zoals ze zijn (bijgesneden, met een donkere verloopkleur).</td><td className="py-3 pr-4">Sfeerbeelden, geen FEMM-projecten.</td><td className="py-3">src/components/sections/Hero.tsx</td></tr>
+              <tr className="align-top"><td className="py-3 pr-4">Wisselende foto’s op de homepage</td><td className="py-3 pr-4">Vijf van de foto’s hierboven, getoond zoals ze zijn (bijgesneden, met een donkere verloopkleur).</td><td className="py-3 pr-4">Sfeerbeelden, geen FEMM-projecten.</td><td className="py-3">src/components/sections/Hero.tsx</td></tr>
             </tbody>
           </table>
-          <p className="small mt-8 max-w-[72ch]">Het FEMM-logo is overgenomen van femmagency.nl en niet aangepast. Lettertype: Archivo (SIL Open Font License), lokaal geladen. Interactieve componenten Zoom Parallax (@shaban) en Scroll Stacking Cards (@kedhareswer) via 21st.dev, aangepast aan de huisstijl.</p>
+          <p className="small mt-8 max-w-[72ch]">Het FEMM-logo is overgenomen van femmagency.nl en niet aangepast. Lettertype: Archivo (SIL Open Font License), lokaal geladen.</p>
         </div>
       </section>
     </>

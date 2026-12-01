@@ -18,6 +18,8 @@ export type Case = {
   cover?: string;
   gallery: string[];
   source: string;
+  /** Shown on the homepage as a featured project. */
+  featured?: boolean;
 };
 
 export const caseCategories: { id: CaseCategory; label: string }[] = [
@@ -29,6 +31,7 @@ export const caseCategories: { id: CaseCategory; label: string }[] = [
 export const cases: Case[] = [
   {
     slug: "bruiloft-olofs-kapel-scheepvaartmuseum",
+    featured: true,
     category: "bruiloft",
     categoryLabel: "Bruiloft",
     title: "Olofs Kapel en Het Scheepvaartmuseum",
@@ -61,7 +64,7 @@ export const cases: Case[] = [
     client: "Miss Elegance",
     venues: [],
     role: "Concept en organisatie",
-    lead: "Het 10-jarig jubileumfeest van een wax- en laserkliniek, groot en in stijl.",
+    lead: "Het tienjarig jubileumfeest van een wax- en laserkliniek, groot en in stijl.",
     context: [
       "Eigenaar Esther wilde het tienjarig bestaan van haar kliniek groot en in stijl vieren en schakelde FEMM in om mee te denken.",
     ],
@@ -78,6 +81,7 @@ export const cases: Case[] = [
   },
   {
     slug: "bruiloft-vergulden-eenhoorn",
+    featured: true,
     category: "bruiloft",
     categoryLabel: "Bruiloft",
     title: "Last minute in De Vergulden Eenhoorn",
@@ -103,6 +107,7 @@ export const cases: Case[] = [
   },
   {
     slug: "bruiloft-singelkerk-amstel-boat-house",
+    featured: true,
     category: "bruiloft",
     categoryLabel: "Bruiloft",
     title: "De Singelkerk en Amstel Boat House",

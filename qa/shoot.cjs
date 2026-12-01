@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const base = process.env.BASE || 'http://localhost:4174';
 const out = process.argv[2] || 'qa/shots';
-const routes = (process.env.ROUTES || '/,/werk,/werk/bruiloft-olofs-kapel-scheepvaartmuseum,/werk/jubileum-miss-elegance,/expertise,/expertise/bruiloften,/over-femm,/contact,/beeldverantwoording,/bestaat-niet').split(',');
+const routes = (process.env.ROUTES || '/,/diensten,/diensten/bruiloften,/diensten/marketing,/projecten,/projecten/bruiloft-olofs-kapel-scheepvaartmuseum,/projecten/jubileum-miss-elegance,/over-femm,/contact,/beeldverantwoording,/bestaat-niet').split(',');
 const widths = (process.env.WIDTHS || '375,768,1280,1440').split(',').map(Number);
 (async () => {
   fs.mkdirSync(out, { recursive: true });

@@ -12,12 +12,13 @@ export default {
         plum: c("plum"),
         lilac: c("lilac"),
         mauve: c("mauve"),
+        mist: c("mist"),
+        blush: c("blush"),
         ivory: c("ivory"),
-        bone: c("bone"),
+        sand: c("sand"),
         gold: c("gold"),
       },
       fontFamily: {
-        serif: ["var(--f-serif)"],
         sans: ["var(--f-sans)"],
       },
       transitionTimingFunction: {
