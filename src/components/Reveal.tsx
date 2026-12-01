@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { Img } from "./Img";
 
 export const Arrow = () => (
-  <svg viewBox="0 0 18 18" fill="none" aria-hidden>
+  <svg viewBox="0 0 18 18" fill="none" aria-hidden className="h-4 w-4 shrink-0">
     <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );

@@ -7,7 +7,7 @@ import { usePreferStill } from "../../lib/hooks";
 
 /** One sfeerbeeld per kind of event FEMM organises. */
 const slides = ["stage-yellow", "wedding-tables-lights", "conference-audience", "dinner-candles", "crowd-hearts"];
-const HOLD = 5000; // ms per picture
+const HOLD = 3500; // ms per picture: lively, still time to read
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
@@ -56,12 +56,12 @@ export function Hero() {
     <section ref={ref} aria-labelledby="hero-title" className="dark relative h-[92svh] min-h-[580px] max-h-[940px] overflow-hidden">
       <motion.div aria-hidden className="absolute inset-0 overflow-hidden" style={reduced ? undefined : { clipPath: clip }}>
         {slides.map((id, k) => (k === i || k === prev ? (
-          <div key={id} className="absolute inset-0 transition-opacity duration-[1400ms] ease-out" style={{ opacity: k === i ? 1 : 0, zIndex: k === i ? 1 : 0 }}>
+          <div key={id} className="absolute inset-0 transition-opacity duration-[1000ms] ease-out" style={{ opacity: k === i ? 1 : 0, zIndex: k === i ? 1 : 0 }}>
             <motion.div
               className="absolute inset-0"
-              initial={reduced || still ? false : { scale: 1.1 }}
+              initial={reduced || still ? false : { scale: 1.08 }}
               animate={{ scale: 1 }}
-              transition={{ duration: (HOLD + 1400) / 1000, ease: "linear" }}
+              transition={{ duration: (HOLD + 1000) / 1000, ease: "linear" }}
             >
               <Img id={id} alt="" priority={k === 0} sizes="100vw" className="absolute inset-0" />
             </motion.div>

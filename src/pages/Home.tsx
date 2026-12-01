@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { Hero } from "../components/sections/Hero";
-import { CaseCard, ReviewCard, ServiceCard } from "../components/Cards";
+import { IntroFemm } from "../components/sections/IntroFemm";
+import { CaseSwiper } from "../components/ui/case-swiper";
+import { ReviewCard, ServiceCard } from "../components/Cards";
 import { Marquee } from "../components/ui/marquee";
 import { ParallaxImg, Reveal, SectionHead, TextLink } from "../components/Reveal";
-import { WordReveal } from "../components/ui/word-reveal";
 import { ZoomParallax } from "../components/ui/zoom-parallax";
 import { src } from "../components/Img";
 import { media } from "../content/media";
@@ -28,28 +29,14 @@ const jsonLd = {
 
 export default function Home() {
   usePageMeta("Evenementenbureau in Amsterdam", "FEMM Agency is een creatief full-service evenementenbureau in Amsterdam: publieksevenementen, bedrijfsevenementen, bruiloften, privé-evenementen en marketing. Onafhankelijke redesign-demo.");
-  const featured = cases.filter((c) => c.featured);
+  const featured = [...cases.filter((c) => c.cover), ...cases.filter((c) => !c.cover)];
   const homeReviews = reviews.filter((r) => r.home);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
 
-      {/* Kennismaking */}
-      <section aria-labelledby="intro-title" className="section">
-        <div className="wrap grid items-center gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-16">
-          <div>
-            <p className="eyebrow">Over FEMM</p>
-            <WordReveal as="h2" id="intro-title" className="h2 mt-3 max-w-[22ch]" text="Bij FEMM draait alles om beleving, met jouw gasten in het middelpunt." />
-            <p className="body measure mt-5 text-ink/80">FEMM Agency is een creatief evenementenbureau uit Amsterdam. Mirjam is het gezicht van FEMM en je vaste aanspreekpunt, van de eerste kennismaking tot de dag erna. Voor elke opdracht stelt ze het juiste team samen uit een vertrouwd netwerk van specialisten.</p>
-            <p className="body measure mt-4 text-ink/80">Opdrachtgevers, bruidsparen en leveranciers noemen steeds hetzelfde: rust onder druk, heldere communicatie en oog voor het kleinste detail.</p>
-            <TextLink to="/over-femm" className="mt-7">Leer FEMM kennen</TextLink>
-          </div>
-          <Reveal as="figure" delay={0.1}>
-            <div className="frame aspect-[5/4]"><ParallaxImg id="rings-rose-femm" sizes="(min-width: 768px) 45vw, 100vw" /></div>
-          </Reveal>
-        </div>
-      </section>
+      <IntroFemm />
 
       {/* Signatuurmoment: van losse stukken naar één avond */}
       <section aria-labelledby="spot-title" className="dark">
@@ -89,11 +76,9 @@ export default function Home() {
       {/* Uitgelichte projecten */}
       <section aria-labelledby="work-title" className="section">
         <div className="wrap">
-          <SectionHead id="work-title" eyebrow="Projecten" title="Uitgelichte projecten" intro="Zoals opdrachtgevers en bruidsparen ze zelf beschreven." action={<TextLink to="/projecten">Alle projecten</TextLink>} />
-          <ul className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((c, k) => <Reveal as="li" key={c.slug} delay={k * 0.1}><CaseCard c={c} parallax /></Reveal>)}
-          </ul>
-          <p className="small mt-10 text-ink/55">De foto’s tonen de locaties, niet de events zelf.</p>
+          <SectionHead id="work-title" eyebrow="Projecten" title="Uitgelichte projecten" intro="Swipe door een selectie van bruiloften, jubilea en producties." action={<TextLink to="/projecten">Alle projecten</TextLink>} />
+          <Reveal className="mt-8" delay={0.1}><CaseSwiper items={featured} label="Uitgelichte projecten, swipe voor meer" /></Reveal>
+          <p className="small mt-6 text-ink/55">De foto’s tonen de locaties, niet de events zelf.</p>
         </div>
       </section>
 
